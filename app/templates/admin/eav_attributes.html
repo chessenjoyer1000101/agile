@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Attributes: {{ et.name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ et.name }} <small class="muted">attributes</small></h1><span class="spacer"></span>
+  {% if et.storage == 'eav' %}<a class="btn" href="{{ url_for('admin.records', type_code=et.code) }}">Open records</a>{% endif %}
+  <a class="btn secondary" href="{{ url_for('admin.eav_types') }}">← all types</a></div>
+<div class="table-wrap"><table><tr><th>Code</th><th>Label</th><th>Input → storage</th><th>Rules</th><th>Values</th><th>Edit</th></tr>
+{% for a in attrs %}<tr {% if not a.is_active %}style="opacity:.55"{% endif %}><td><code>{{ a.code }}</code></td><td>{{ a.label }}{% if a.help_text %}<br><small class="muted">{{ a.help_text }}</small>{% endif %}
+  {% if a.options %}<br><small>options: {{ a.options|map(attribute='label')|join(', ') }}</small>
+    <form method="post" class="inline"><input type="hidden" name="action" value="add_option"><input type="hidden" name="attr_id" value="{{ a.id }}"><input name="option_label" placeholder="new option" size="10" required><button class="small secondary">+</button></form>{% endif %}</td>
+  <td>{{ a.frontend_input }} → <code>eav_value_{{ a.backend_type }}</code></td>
+  <td>{% if a.is_required %}{{ badge('required') }}{% endif %}{% if a.is_unique %}{{ badge('unique') }}{% endif %}{% if a.is_visible_in_list %}{{ badge('in list') }}{% endif %}
+    {% if a.min_value is not none or a.max_value is not none %}<br><small>range {{ a.min_value if a.min_value is not none else '-∞' }} … {{ a.max_value if a.max_value is not none else '∞' }}</small>{% endif %}
+    {% if a.validation_regex %}<br><small>regex <code>{{ a.validation_regex }}</code></small>{% endif %}</td>
+  <td>{{ usage.get(a.id, 0) }}</td>
+  <td><details><summary>edit</summary><form method="post" class="stack"><input type="hidden" name="action" value="update"><input type="hidden" name="attr_id" value="{{ a.id }}">
+    <label><span>Label</span><input name="label" value="{{ a.label }}"></label><label><span>Help</span><input name="help_text" value="{{ a.help_text or '' }}"></label>
+    <label><span>Sort</span><input type="number" name="sort_order" value="{{ a.sort_order }}"></label>
+    <label><input type="checkbox" name="is_required" value="1" {% if a.is_required %}checked{% endif %}> required</label>
+    <label><input type="checkbox" name="is_visible_in_list" value="1" {% if a.is_visible_in_list %}checked{% endif %}> show in lists</label>
+    <label><input type="checkbox" name="is_active" value="1" {% if a.is_active %}checked{% endif %}> active</label><button class="small">Save</button></form>
+    {% if not usage.get(a.id) %}<form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="attr_id" value="{{ a.id }}"><button class="small danger">Delete</button></form>{% endif %}</details></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No attributes yet.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Add attribute</h2><form method="post" class="stack"><input type="hidden" name="action" value="create">
+  <div class="row"><label><span>Code *</span><input name="code" required pattern="[a-z][a-z0-9_]+" placeholder="snake_case"></label><label><span>Label *</span><input name="label" required></label>
+    <label><span>Input type *</span><select name="frontend_input">{% for i in inputs %}<option>{{ i }}</option>{% endfor %}</select></label><label><span>Sort</span><input type="number" name="sort_order" value="{{ attrs|length + 1 }}"></label></div>
+  <div class="row"><label><span>Min (numbers)</span><input type="number" step="any" name="min_value"></label><label><span>Max (numbers)</span><input type="number" step="any" name="max_value"></label>
+    <label><span>Validation regex (text)</span><input name="validation_regex"></label><label><span>Options (select, comma separated)</span><input name="options" placeholder="Red, Green, Blue"></label></div>
+  <label><span>Help text</span><input name="help_text"></label>
+  <p><label style="display:inline"><input type="checkbox" name="is_required" value="1"> required</label> &nbsp; <label style="display:inline"><input type="checkbox" name="is_unique" value="1"> unique</label> &nbsp;
+     <label style="display:inline"><input type="checkbox" name="is_visible_in_list" value="1"> show in lists</label> &nbsp; <label style="display:inline"><input type="checkbox" name="is_searchable" value="1" checked> searchable</label></p>
+  <button>Add attribute</button></form></div>
+{% endblock %}

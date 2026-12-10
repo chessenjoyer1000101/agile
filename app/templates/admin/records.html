@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_filter %}{% block title %}{{ et.name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ et.name }}</h1><span class="spacer"></span>
+  {% if has_role('registrar','facilities','hr') %}<a class="btn" href="{{ url_for('admin.record_form', type_code=et.code) }}">+ New record</a>{% endif %}
+  {% if has_role() %}<a class="btn secondary" href="{{ url_for('admin.eav_attributes', type_code=et.code) }}">Design attributes</a>{% endif %}</div>
+<p class="muted">{{ et.description or '' }} — this business object is stored entirely in the EAV model (no dedicated table).</p>
+<div class="card">{{ eav_filter(attrs, url_for('admin.records', type_code=et.code)) }}</div>
+<div class="table-wrap"><table><tr><th>#</th>{% for a in attrs %}<th>{{ a.label }}</th>{% endfor %}<th></th></tr>
+{% for r in data %}<tr><td>{{ r.id }}</td>{% for a in attrs %}<td>{{ r['values'][a.code] }}</td>{% endfor %}
+<td>{% if has_role('registrar','facilities','hr') %}<a href="{{ url_for('admin.record_form', type_code=et.code, entity_id=r.id) }}">edit</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="{{ attrs|length + 2 }}" class="muted">No records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

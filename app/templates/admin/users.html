@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Users &amp; roles</h1>
+<details class="card"><summary>Create user</summary><form method="post" class="stack"><div class="row">
+  <label><span>Username *</span><input name="username" required minlength="3"></label><label><span>Full name *</span><input name="full_name" required></label>
+  <label><span>E-mail *</span><input type="email" name="email" required></label><label><span>Password</span><input name="password" placeholder="changeme"></label></div>
+  <p>Roles: {% for r in roles %}<label style="display:inline"><input type="checkbox" name="roles" value="{{ r.id }}"> {{ r.name }}</label> &nbsp; {% endfor %}</p><button>Create</button></form></details>
+<div class="table-wrap"><table><tr><th>User</th><th>E-mail</th><th>Roles (a user may hold several)</th><th>Status</th><th></th></tr>
+{% for u in rows %}{% set mine = (u.roles or '').split(',') %}<tr><td><b>{{ u.full_name }}</b><br><small class="muted">{{ u.username }}</small></td><td>{{ u.email }}</td>
+<td><form method="post" class="inline"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="roles">
+  {% for r in roles %}<label style="display:inline;font-size:.82rem"><input type="checkbox" name="roles" value="{{ r.id }}" {% if r.code in mine %}checked{% endif %}>{{ r.code }}</label> {% endfor %}<button class="small">Save</button></form></td>
+<td>{{ badge('active' if u.is_active else 'inactive') }}</td>
+<td><form method="post" class="inline"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="small secondary" name="action" value="toggle_active">{{ 'Deactivate' if u.is_active else 'Activate' }}</button>
+  <button class="small secondary" name="action" value="reset">Reset password</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

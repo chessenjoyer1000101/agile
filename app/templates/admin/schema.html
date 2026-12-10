@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Schema{% endblock %}
+{% block content %}<h1>Schema &amp; migrations</h1>
+<div class="grid">
+<div class="card"><h2>Applied migrations</h2>{% for m in migrations %}<p><code>{{ m.version }}</code> <small class="muted">{{ m.applied_at }}</small></p>{% endfor %}</div>
+<div class="card"><h2>Tables ({{ counts|length }})</h2><table>{% for t in tables if t.type == 'table' %}<tr><td><code>{{ t.name }}</code></td><td>{{ counts[t.name] }} rows</td></tr>{% endfor %}</table>
+  <h3>Views</h3>{% for t in tables if t.type == 'view' %}<p><code>{{ t.name }}</code></p>{% endfor %}</div>
+<div class="card"><h2>Business-rule triggers ({{ triggers|length }})</h2>{% for t in triggers %}<p><code>{{ t.name }}</code> <small class="muted">on {{ t.tbl_name }}</small></p>{% endfor %}</div>
+</div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}New assessment{% endblock %}
+{% block content %}
+<h1>New assessment — {{ sec.code }}-{{ sec.section_code }}</h1>
+<form method="post" class="stack card">
+  <div class="row"><label><span>Title *</span><input name="title" required></label>
+    <label><span>Type *</span><select name="kind">{% for k in ['assignment','quiz','midterm','final','project'] %}<option>{{ k }}</option>{% endfor %}</select></label></div>
+  <label><span>Instructions</span><textarea name="description" rows="3"></textarea></label>
+  <div class="row"><label><span>Max score *</span><input type="number" step="any" min="0.1" name="max_score" value="100" required></label>
+    <label><span>Weight % * <small class="muted">({{ 100 - used }}% left)</small></span><input type="number" step="any" min="0.1" max="{{ 100 - used }}" name="weight_percent" required></label>
+    <label><span>Due</span><input type="datetime-local" name="due_at"></label></div>
+  <label><input type="checkbox" name="is_published" value="1"> Publish to students now</label>
+  {{ eav_fields(attrs, values, errors) }}
+  <button>Create</button>
+</form>
+{% endblock %}

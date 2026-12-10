@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge, eav_display %}{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ a.title }} <small class="muted">{{ a.code }} · {{ a.kind }}</small></h1><span class="spacer"></span>
+  <a class="btn secondary" href="{{ url_for('curriculum.section', section_id=a.section_id) }}">← section</a></div>
+<div class="card"><p>{{ a.description or '' }}</p>
+  <p>Max score <b>{{ a.max_score|round(1) }}</b> · weight <b>{{ a.weight_percent|round(1) }}%</b> · due <b>{{ a.due_at or '—' }}</b>
+  {% if teacher %}· {{ badge('published' if a.is_published else 'draft') }} {{ badge('grades released' if a.grades_released else 'grades hidden') }}{% endif %}</p>
+  {{ eav_display(extra) }}
+  {% if teacher %}<form method="post" action="{{ url_for('curriculum.assessment_flags', assessment_id=a.id) }}" class="inline"><input type="hidden" name="field" value="is_published"><input type="hidden" name="value" value="{{ 0 if a.is_published else 1 }}"><button class="small secondary">{{ 'Unpublish' if a.is_published else 'Publish to students' }}</button></form>
+  <form method="post" action="{{ url_for('curriculum.assessment_flags', assessment_id=a.id) }}" class="inline"><input type="hidden" name="field" value="grades_released"><input type="hidden" name="value" value="{{ 0 if a.grades_released else 1 }}"><button class="small secondary">{{ 'Hide grades' if a.grades_released else 'Release grades to students' }}</button></form>{% endif %}
+</div>
+
+{% if teacher %}
+  {% if a.kind == 'quiz' %}<div class="card"><h2>Quiz questions (auto-graded)</h2>
+    {% for item in quiz %}<p><b>{{ loop.index }}. {{ item.q.prompt }}</b> <span class="muted">({{ item.q.points|round(1) }} pt)</span><br>{% for o in item.options %}{{ '✅' if o.is_correct else '▫️' }} {{ o.text }}&nbsp;&nbsp; {% endfor %}</p>
+    {% else %}<p class="muted">No questions yet.</p>{% endfor %}
+    <details><summary>Add question</summary><form method="post" action="{{ url_for('curriculum.question_add', assessment_id=a.id) }}" class="stack">
+      <label><span>Question *</span><input name="prompt" required></label><label><span>Points</span><input type="number" name="points" value="1" step="any"></label>
+      {% for i in range(4) %}<label><input type="radio" name="correct" value="{{ i }}" {% if i == 0 %}checked{% endif %}> correct &nbsp;<input name="option" placeholder="option {{ i + 1 }}"></label>{% endfor %}
+      <button>Add question</button></form></details></div>{% endif %}
+  <div class="card"><h2>Submissions &amp; grading</h2>
+    <div class="table-wrap"><table><tr><th>Student</th><th>Submission</th><th>Score / {{ a.max_score|round(1) }}</th><th>Feedback</th><th></th></tr>
+    {% for s in submissions %}{% set fid = 'g' ~ s.student_id %}<tr>
+      <td>{{ s.full_name }}<br><small class="muted">{{ s.student_number }}</small></td>
+      <td>{% if s.sub_id %}<small class="muted">{{ s.submitted_at }}</small><br>{{ s.content }}{% else %}<span class="muted">not submitted</span>{% endif %}</td>
+      <td><input form="{{ fid }}" type="number" step="any" min="0" max="{{ a.max_score }}" name="score" value="{{ s.score if s.score is not none else '' }}" style="width:90px"></td>
+      <td><textarea form="{{ fid }}" name="feedback" rows="2" cols="30">{{ s.feedback or '' }}</textarea></td>
+      <td><form id="{{ fid }}" method="post" action="{{ url_for('curriculum.grade', assessment_id=a.id) }}"><input type="hidden" name="student_id" value="{{ s.student_id }}"><button class="small">Save</button></form></td></tr>{% endfor %}</table></div>
+  </div>
+{% else %}
+  <div class="card">
+  {% if mine %}<h2>Your submission</h2><p class="muted">Submitted {{ mine.submitted_at }}</p><p>{{ mine.content }}</p>
+    {% if a.grades_released and mine.score is not none %}<p>Score: <b>{{ mine.score|round(2) }} / {{ a.max_score|round(1) }}</b></p><p>Feedback: {{ mine.feedback or '—' }}</p>
+    {% else %}<p class="muted">Not graded yet / grades not released.</p>{% endif %}
+  {% elif a.kind == 'quiz' and quiz %}<h2>Take the quiz</h2>
+    <form method="post">{% for item in quiz %}<p><b>{{ loop.index }}. {{ item.q.prompt }}</b><br>{% for o in item.options %}<label><input type="radio" name="q{{ item.q.id }}" value="{{ o.id }}" required> {{ o.text }}</label><br>{% endfor %}</p>{% endfor %}
+    <button>Submit answers</button></form>
+  {% else %}<h2>Submit your work</h2>
+    <form method="post" class="stack"><label><span>Answer / link to your work</span><textarea name="content" rows="6" required></textarea></label><button>Submit</button></form>
+  {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}My program{% endblock %}
+{% block content %}
+<h1>{{ program.name }}</h1>
+<p class="muted">{{ program.total_credits_required }} credits required. Core subjects are compulsory; choose electives from the list below.</p>
+{% macro course_rows(items) %}
+<div class="table-wrap"><table><tr><th>Code</th><th>Title</th><th>Credits</th><th>Year</th><th>Prerequisites</th><th>My status</th><th>This term</th></tr>
+{% for c in items %}{% set s = sections_by_course.get(c.id) %}
+<tr><td><a href="{{ url_for('curriculum.course_detail', course_id=c.id) }}">{{ c.code }}</a></td><td>{{ c.title }}</td><td>{{ c.credits }}</td><td>{{ c.recommended_year or '' }}</td><td>{{ c.prereqs or '—' }}</td>
+<td>{{ badge(c.my_status) if c.my_status else '—' }}</td>
+<td>{% if s %}{{ s.schedule or '' }} ({{ s.enrolled }}/{{ s.capacity }})
+  {% if c.my_status == 'enrolled' %}<form method="post" action="{{ url_for('curriculum.drop', section_id=s.id) }}" class="inline"><button class="small secondary">Drop</button></form>
+  {% elif not c.my_status %}<form method="post" action="{{ url_for('curriculum.enroll', section_id=s.id) }}" class="inline"><button class="small">Enrol</button></form>{% endif %}
+  {% else %}<span class="muted">not offered</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">None.</td></tr>{% endfor %}</table></div>
+{% endmacro %}
+<h2>Core subjects</h2>{{ course_rows(core) }}
+<h2>Electives</h2>{{ course_rows(electives) }}
+{% endblock %}

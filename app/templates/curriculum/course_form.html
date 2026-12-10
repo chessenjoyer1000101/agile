@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Course{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ course.code if course else 'New course' }}</h1>
+<form method="post" class="stack card">
+  <div class="row"><label><span>Code *</span><input name="code" required value="{{ course.code if course else '' }}"></label>
+    <label><span>Title *</span><input name="title" required value="{{ course.title if course else '' }}"></label>
+    <label><span>Credits *</span><input type="number" min="1" max="12" name="credits" required value="{{ course.credits if course else 3 }}"></label>
+    <label><span>Department *</span><select name="department_id">{% for d in departments %}<option value="{{ d.id }}" {% if course and course.department_id == d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label></div>
+  <label><span>Description</span><textarea name="description" rows="3">{{ course.description if course and course.description else '' }}</textarea></label>
+  <label><input type="checkbox" name="is_active" value="1" {% if not course or course.is_active %}checked{% endif %}> Active in catalogue</label>
+  <h3>Core / elective per program</h3>
+  <table>{% for p in programs %}{% set m = mapping.get(p.id) %}<tr><td>{{ p.name }}</td>
+    <td><select name="kind_{{ p.id }}"><option value="">not offered</option><option value="core" {% if m and m.course_kind == 'core' %}selected{% endif %}>core</option><option value="elective" {% if m and m.course_kind == 'elective' %}selected{% endif %}>elective</option></select></td>
+    <td><input type="number" min="1" max="7" name="year_{{ p.id }}" placeholder="year" value="{{ m.recommended_year if m and m.recommended_year else '' }}" style="width:90px"></td></tr>{% endfor %}</table>
+  <h3>Prerequisites</h3>
+  <select name="prerequisites" multiple size="5">{% for c in all_courses %}<option value="{{ c.id }}" {% if c.id in prereq_ids %}selected{% endif %}>{{ c.code }} {{ c.title }}</option>{% endfor %}</select>
+  <br><br>{{ eav_fields(attrs, values, errors) }}
+  <button>Save course</button>
+</form>
+{% endblock %}

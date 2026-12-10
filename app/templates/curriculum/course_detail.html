@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_display, badge %}{% block title %}{{ course.code }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ course.code }} · {{ course.title }}</h1><span class="spacer"></span>
+  {% if has_role('registrar') %}<a class="btn secondary" href="{{ url_for('curriculum.course_form', course_id=course.id) }}">Edit</a>
+  <a class="btn" href="{{ url_for('curriculum.section_new', course_id=course.id) }}">+ Section</a>{% endif %}</div>
+<div class="grid-2">
+  <div class="card"><p>{{ course.description or '' }}</p>
+    <h2>Sections</h2>
+    <div class="table-wrap"><table><tr><th>Term</th><th>Section</th><th>Instructor</th><th>Schedule</th><th>Mode</th><th>Seats</th><th></th></tr>
+    {% for s in sections %}<tr><td>{{ s.term }}</td><td>{{ s.section_code }}</td><td>{{ s.instructor or 'TBA' }}</td><td>{{ s.schedule or '' }} {{ s.room_code or '' }}</td><td>{{ badge(s.delivery_mode) }}</td>
+      <td>{{ s.enrolled }}/{{ s.capacity }}</td><td><a href="{{ url_for('curriculum.section', section_id=s.id) }}">open</a></td></tr>
+    {% else %}<tr><td colspan="7" class="muted">No sections scheduled.</td></tr>{% endfor %}</table></div>
+  </div>
+  <div class="card"><dl class="eav-display"><dt>Credits</dt><dd>{{ course.credits }}</dd><dt>Department</dt><dd>{{ course.dept }}</dd>
+    <dt>Prerequisites</dt><dd>{% for p in prereqs %}<a href="{{ url_for('curriculum.course_detail', course_id=p.id) }}">{{ p.code }}</a> {% else %}none{% endfor %}</dd></dl>
+    <h3>Program structure</h3>{% for p in programs %}<p>{{ p.code }}: {{ badge(p.course_kind) }} {% if p.recommended_year %}year {{ p.recommended_year }}{% endif %}</p>{% else %}<p class="muted">Not mapped to a program.</p>{% endfor %}
+    <h3>Additional attributes <span class="tag">EAV</span></h3>{{ eav_display(extra) }}</div>
+</div>
+{% endblock %}

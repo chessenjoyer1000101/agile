@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Choose a student</h1>{% for c in children %}<p><a href="{{ url_for('curriculum.grades', student_id=c.id) }}">{{ c.full_name }}</a></p>{% else %}<p class="muted">No verified children linked to your account. Ask the registrar to verify your guardian link.</p>{% endfor %}{% endblock %}

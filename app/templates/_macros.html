@@ -1,0 +1,63 @@
+{# Dynamic EAV form fields: rendered entirely from attribute metadata #}
+{% macro eav_fields(attrs, values, errors) %}
+  {% if attrs %}
+  <fieldset class="eav">
+    <legend>Additional attributes <small title="Defined at runtime by administrators (EAV model)">EAV</small></legend>
+    {% for a in attrs %}
+      {% set v = values.get(a.code) if values else None %}
+      {% set name = 'eav__' ~ a.code %}
+      <label class="{{ 'has-error' if errors and errors.get(a.code) }}">
+        <span>{{ a.label }}{% if a.is_required %} *{% endif %}</span>
+        {% if a.frontend_input == 'textarea' %}
+          <textarea name="{{ name }}" rows="3">{{ v or '' }}</textarea>
+        {% elif a.frontend_input == 'boolean' %}
+          <input type="checkbox" name="{{ name }}" value="1" {% if v %}checked{% endif %}>
+        {% elif a.frontend_input == 'select' %}
+          <select name="{{ name }}">
+            <option value="">—</option>
+            {% for o in a.options %}<option value="{{ o.id }}" {% if v == o.id %}selected{% endif %}>{{ o.label }}</option>{% endfor %}
+          </select>
+        {% elif a.frontend_input == 'number' %}
+          <input type="number" step="1" name="{{ name }}" value="{{ v if v is not none else '' }}"
+                 {% if a.min_value is not none %}min="{{ a.min_value|int }}"{% endif %} {% if a.max_value is not none %}max="{{ a.max_value|int }}"{% endif %}>
+        {% elif a.frontend_input == 'decimal' %}
+          <input type="number" step="any" name="{{ name }}" value="{{ v if v is not none else '' }}">
+        {% elif a.frontend_input == 'date' %}
+          <input type="date" name="{{ name }}" value="{{ v or '' }}">
+        {% elif a.frontend_input == 'datetime' %}
+          <input type="datetime-local" name="{{ name }}" value="{{ (v or '')|replace(' ', 'T') }}">
+        {% elif a.frontend_input == 'email' %}
+          <input type="email" name="{{ name }}" value="{{ v or '' }}">
+        {% elif a.frontend_input == 'url' %}
+          <input type="url" name="{{ name }}" value="{{ v or '' }}" placeholder="https://">
+        {% else %}
+          <input type="text" name="{{ name }}" value="{{ v or '' }}" maxlength="255">
+        {% endif %}
+        {% if a.help_text %}<small class="help">{{ a.help_text }}</small>{% endif %}
+        {% if errors and errors.get(a.code) %}<small class="error">{{ errors[a.code] }}</small>{% endif %}
+      </label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+{% endmacro %}
+
+{% macro eav_display(extra) %}
+  {% if extra %}
+  <dl class="eav-display">
+    {% for label, value in extra %}<dt>{{ label }}</dt><dd>{{ value or '—' }}</dd>{% endfor %}
+  </dl>
+  {% endif %}
+{% endmacro %}
+
+{% macro eav_filter(attrs, action) %}
+  <form method="get" action="{{ action }}" class="inline eav-filter">
+    {% for k, v in request.args.items() if k not in ('attr', 'op', 'val') %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+    <span class="muted">Filter by attribute:</span>
+    <select name="attr">{% for a in attrs if a.is_searchable %}<option value="{{ a.code }}" {% if request.args.get('attr') == a.code %}selected{% endif %}>{{ a.label }}</option>{% endfor %}</select>
+    <select name="op">{% for op, lbl in [('eq','='),('like','contains'),('gt','>'),('lt','<'),('ne','≠')] %}<option value="{{ op }}" {% if request.args.get('op') == op %}selected{% endif %}>{{ lbl }}</option>{% endfor %}</select>
+    <input name="val" value="{{ request.args.get('val', '') }}" placeholder="value (yes/no for flags)" size="14">
+    <button>Filter</button>
+  </form>
+{% endmacro %}
+
+{% macro badge(value) %}<span class="badge b-{{ value|string|lower|replace(' ', '_') }}">{{ value|string|replace('_', ' ') }}</span>{% endmacro %}

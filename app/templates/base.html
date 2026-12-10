@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}University Portal{% endblock %} · UMS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if g.user %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.dashboard') }}">🎓 UMS</a>
+  <nav class="menu">
+    <div class="drop"><span>Facilities</span><div>
+      <a href="{{ url_for('facilities.rooms') }}">Rooms &amp; labs</a>
+      <a href="{{ url_for('facilities.bookings') }}">Bookings</a>
+      <a href="{{ url_for('facilities.maintenance') }}">Maintenance</a>
+      <a href="{{ url_for('facilities.resources') }}">Resources</a>
+      {% if has_role('registrar') %}
+      <hr><a href="{{ url_for('facilities.students') }}">Student records</a>
+      <a href="{{ url_for('facilities.admissions') }}">Admissions</a>
+      {% endif %}
+      {% if has_role('registrar') or g.student %}<a href="{{ url_for('facilities.transcript_requests') }}">Transcript requests</a>{% endif %}
+    </div></div>
+    <div class="drop"><span>Curriculum</span><div>
+      <a href="{{ url_for('curriculum.catalog') }}">Course catalogue</a>
+      {% if g.student %}<a href="{{ url_for('curriculum.my_program') }}">My program (core &amp; electives)</a>{% endif %}
+      {% if g.student or 'parent' in g.roles %}<a href="{{ url_for('curriculum.grades') }}">Grades &amp; feedback</a>{% endif %}
+      {% if has_role('registrar') %}<a href="{{ url_for('curriculum.section_new') }}">New section</a>{% endif %}
+    </div></div>
+    <div class="drop"><span>Staff</span><div>
+      <a href="{{ url_for('staff.directory') }}">Staff directory</a>
+      <a href="{{ url_for('staff.research') }}">Faculty research</a>
+      {% if has_role('professor','ta') %}<a href="{{ url_for('staff.ta_board') }}">TA duties</a>{% endif %}
+      {% if g.staff or has_role('hr') %}
+      <hr><a href="{{ url_for('staff.performance') }}">Performance</a>
+      <a href="{{ url_for('staff.development') }}">Professional development</a>
+      <a href="{{ url_for('staff.payroll') }}">Payroll</a>
+      <a href="{{ url_for('staff.leave') }}">Leave</a>
+      <a href="{{ url_for('staff.benefits') }}">Benefits</a>
+      {% endif %}
+    </div></div>
+    <div class="drop"><span>Community</span><div>
+      <a href="{{ url_for('community.announcements') }}">Announcements</a>
+      <a href="{{ url_for('community.events') }}">Events &amp; deadlines</a>
+      <a href="{{ url_for('community.messages') }}">Messages</a>
+      <a href="{{ url_for('community.meetings') }}">Meetings</a>
+      <a href="{{ url_for('community.forum') }}">Q&amp;A forum</a>
+      {% if 'parent' in g.roles %}<a href="{{ url_for('community.parent_portal') }}">Parent portal</a>{% endif %}
+      {% if has_role('registrar') %}<a href="{{ url_for('community.guardians') }}">Guardian links</a>{% endif %}
+    </div></div>
+    <div class="drop"><span>Custom data</span><div>
+      <a href="{{ url_for('admin.records', type_code='student_club') }}">Student clubs</a>
+      <a href="{{ url_for('admin.records', type_code='lab_safety_check') }}">Lab safety inspections</a>
+      {% if has_role() %}<hr><a href="{{ url_for('admin.eav_types') }}">EAV designer</a>{% endif %}
+    </div></div>
+    {% if has_role() %}
+    <div class="drop"><span>Admin</span><div>
+      <a href="{{ url_for('admin.users') }}">Users &amp; roles</a>
+      <a href="{{ url_for('admin.lookups') }}">Lookups</a>
+      <a href="{{ url_for('admin.eav_types') }}">EAV designer</a>
+      <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
+      <a href="{{ url_for('admin.schema') }}">Schema &amp; migrations</a>
+    </div></div>
+    {% endif %}
+  </nav>
+  <div class="me">
+    <a href="{{ url_for('main.notifications') }}" class="bell">🔔{% if g.unread %}<b>{{ g.unread }}</b>{% endif %}</a>
+    <a href="{{ url_for('main.profile') }}">{{ g.user.full_name }}</a>
+    <span class="roles">{{ g.roles|sort|join(', ') }}</span>
+    <a href="{{ url_for('auth.logout') }}">Log out</a>
+  </div>
+</header>
+{% endif %}
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">University Management System · built with Scrum · <a href="https://github.com/chessenjoyer1000101/agile">source</a></footer>
+</body>
+</html>

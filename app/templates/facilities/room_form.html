@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Room{% endblock %}
+{% block content %}
+<h1>{{ 'Edit room ' ~ room.code if room else 'New room' }}</h1>
+<form method="post" class="stack card">
+  <div class="row">
+    <label><span>Code *</span><input name="code" required value="{{ room.code if room else '' }}"></label>
+    <label><span>Name *</span><input name="name" required value="{{ room.name if room else '' }}"></label>
+  </div>
+  <div class="row">
+    <label><span>Building *</span><select name="building_id">{% for b in buildings %}<option value="{{ b.id }}" {% if room and room.building_id == b.id %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>
+    <label><span>Type *</span><select name="room_type_id">{% for t in types %}<option value="{{ t.id }}" {% if room and room.room_type_id == t.id %}selected{% endif %}>{{ t.label }}</option>{% endfor %}</select></label>
+    <label><span>Capacity *</span><input type="number" min="1" name="capacity" required value="{{ room.capacity if room else '' }}"></label>
+    <label><span>Department</span><select name="department_id"><option value="">Shared</option>{% for d in departments %}<option value="{{ d.id }}" {% if room and room.department_id == d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+  </div>
+  <label><input type="checkbox" name="is_active" value="1" {% if not room or room.is_active %}checked{% endif %}> Active (bookable)</label>
+  {{ eav_fields(attrs, values, errors) }}
+  <button>Save room</button>
+</form>
+{% endblock %}

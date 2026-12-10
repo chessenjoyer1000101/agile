@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Student records{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Student records</h1><span class="spacer"></span>
+  <form class="inline"><input name="q" value="{{ q }}" placeholder="name, number or e-mail"><button>Search</button></form>
+  <a class="btn" href="{{ url_for('facilities.student_form') }}">+ New student</a></div>
+<div class="table-wrap"><table>
+<tr><th>Number</th><th>Name</th><th>E-mail</th><th>Program</th><th>Year</th>{% for a in attrs %}<th>{{ a.label }} <span class="tag">EAV</span></th>{% endfor %}<th>Status</th><th></th></tr>
+{% for s in rows %}<tr><td>{{ s.student_number }}</td><td><a href="{{ url_for('facilities.student_detail', student_id=s.id) }}">{{ s.full_name }}</a></td><td>{{ s.email }}</td>
+<td>{{ s.program }}</td><td>{{ s.enrollment_year }}</td>{% for a in attrs %}<td>{{ extra[s.id].get(a.code, '') }}</td>{% endfor %}<td>{{ badge(s.status) }}</td>
+<td><a href="{{ url_for('facilities.transcript_view', student_id=s.id) }}">transcript</a></td></tr>
+{% else %}<tr><td colspan="12" class="muted">No students.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

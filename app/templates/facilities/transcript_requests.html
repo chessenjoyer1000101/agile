@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Transcript requests{% endblock %}
+{% block content %}
+<h1>Transcript requests</h1>
+{% if g.student %}<form method="post" class="inline card"><input name="purpose" placeholder="Purpose (e.g. scholarship application)" size="40"><button>Request official transcript</button>
+  <a href="{{ url_for('facilities.transcript_view', student_id=g.student.id) }}">view unofficial transcript</a></form>{% endif %}
+<div class="table-wrap"><table><tr><th>Requested</th><th>Student</th><th>Purpose</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.requested_at }}</td><td>{{ r.full_name }} ({{ r.student_number }})</td><td>{{ r.purpose or '' }}</td><td>{{ badge(r.status) }}</td>
+<td>{% if has_role('registrar') and r.status == 'requested' %}<form method="post" action="{{ url_for('facilities.transcript_request_update', req_id=r.id) }}" class="inline">
+  <button class="small ok" name="status" value="issued">Issue</button><button class="small danger" name="status" value="rejected">Reject</button></form>{% endif %}
+  {% if r.status == 'issued' %}<a href="{{ url_for('facilities.transcript_view', student_id=r.student_id) }}">open</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No requests.</td></tr>{% endfor %}</table></div>
+{% endblock %}

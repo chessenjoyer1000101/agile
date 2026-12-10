@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Book a room{% endblock %}
+{% block content %}
+<h1>Reserve a room</h1>
+<form method="post" class="stack card">
+  <label><span>Room *</span><select name="room_id" required>{% for r in rooms %}<option value="{{ r.id }}" {% if r.id == room_id %}selected{% endif %}>{{ r.code }} — {{ r.name }} (cap. {{ r.capacity }})</option>{% endfor %}</select></label>
+  <div class="row">
+    <label><span>Title *</span><input name="title" required></label>
+    <label><span>Purpose *</span><select name="purpose_id">{% for p in purposes %}<option value="{{ p.id }}">{{ p.label }}</option>{% endfor %}</select></label>
+    <label><span>Attendees *</span><input type="number" name="attendees" min="1" value="1" required></label>
+  </div>
+  <div class="row">
+    <label><span>Start *</span><input type="datetime-local" name="start_at" required></label>
+    <label><span>End *</span><input type="datetime-local" name="end_at" required></label>
+    <label><span>Repeat weekly (occurrences)</span><input type="number" name="repeat_weeks" min="1" max="16" value="1"></label>
+  </div>
+  <p class="muted">Double bookings and over-capacity requests are rejected automatically (rules BR-12, BR-13). Class bookings by teaching staff are auto-approved; other requests are approved by Facilities.</p>
+  <button>Submit booking</button>
+</form>
+{% endblock %}

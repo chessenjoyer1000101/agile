@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ 'All room bookings' if has_role('facilities') else 'My bookings' }}</h1><span class="spacer"></span>
+  <form class="inline"><select name="status" onchange="this.form.submit()"><option value="">Any status</option>{% for s in ['pending','approved','rejected','cancelled'] %}<option {% if request.args.get('status')==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form>
+  <a class="btn" href="{{ url_for('facilities.booking_new') }}">+ New booking</a></div>
+<div class="table-wrap"><table>
+<tr><th>Room</th><th>Title</th><th>Purpose</th><th>From</th><th>To</th><th>Attendees</th><th>Booked by</th><th>Status</th><th>Actions</th></tr>
+{% for b in rows %}
+<tr><td><a href="{{ url_for('facilities.room_detail', room_id=b.room_id) }}">{{ b.room_code }}</a></td><td>{{ b.title }}{% if b.recurrence_group %} <span class="tag" title="weekly series {{ b.recurrence_group }}">↻</span>{% endif %}</td>
+  <td>{{ b.purpose }}</td><td>{{ b.start_at }}</td><td>{{ b.end_at }}</td><td>{{ b.attendees }}</td><td>{{ b.full_name }}</td><td>{{ badge(b.status) }}</td>
+  <td>{% if b.status == 'pending' and has_role('facilities') %}
+      <form method="post" action="{{ url_for('facilities.booking_status', booking_id=b.id) }}" class="inline"><button class="small ok" name="status" value="approved">Approve</button><button class="small danger" name="status" value="rejected">Reject</button></form>{% endif %}
+      {% if b.status in ('pending','approved') and (b.booked_by == g.user.id or has_role('facilities')) %}
+      <form method="post" action="{{ url_for('facilities.booking_status', booking_id=b.id) }}" class="inline"><button class="small secondary" name="status" value="cancelled">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">No bookings.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

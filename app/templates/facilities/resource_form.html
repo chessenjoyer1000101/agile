@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Resource{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ res.code if res else 'New resource' }}</h1>
+<form method="post" class="stack card">
+  <div class="row"><label><span>Code *</span><input name="code" required value="{{ res.code if res else '' }}"></label>
+    <label><span>Name *</span><input name="name" required value="{{ res.name if res else '' }}"></label></div>
+  <div class="row"><label><span>Type *</span><select name="resource_type_id">{% for t in types %}<option value="{{ t.id }}" {% if res and res.resource_type_id == t.id %}selected{% endif %}>{{ t.label }}</option>{% endfor %}</select></label>
+    <label><span>Total quantity / seats *</span><input type="number" min="0" name="total_quantity" required value="{{ res.total_quantity if res else '' }}"></label>
+    <label><span>Owner department</span><select name="owner_department_id"><option value="">Central</option>{% for d in departments %}<option value="{{ d.id }}" {% if res and res.owner_department_id == d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label></div>
+  <label><input type="checkbox" name="is_active" value="1" {% if not res or res.is_active %}checked{% endif %}> Active</label>
+  {{ eav_fields(attrs, values, errors) }}
+  <button>Save</button>
+</form>
+{% endblock %}

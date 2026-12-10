@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields, badge %}{% block title %}Application #{{ a.id }}{% endblock %}
+{% block content %}
+<h1>Application #{{ a.id }} — {{ a.applicant_name }} {{ badge(a.status) }}</h1>
+<div class="grid-2">
+  <div class="card">
+    <dl class="eav-display"><dt>Program</dt><dd>{{ a.program }}</dd><dt>E-mail</dt><dd>{{ a.email }}</dd><dt>Phone</dt><dd>{{ a.phone or '—' }}</dd>
+      <dt>Previous GPA</dt><dd>{{ a.previous_gpa or '—' }}</dd><dt>Submitted</dt><dd>{{ a.submitted_at }}</dd><dt>Statement</dt><dd>{{ a.statement or '—' }}</dd>
+      {% if a.student_id %}<dt>Student record</dt><dd><a href="{{ url_for('facilities.student_detail', student_id=a.student_id) }}">open</a></dd>{% endif %}</dl>
+    <form method="post" class="stack"><input type="hidden" name="action" value="attributes">{{ eav_fields(attrs, values, errors) }}<button class="secondary">Update application data</button></form>
+  </div>
+  <div class="card"><h2>Decision</h2>
+    <form method="post" class="stack"><input type="hidden" name="action" value="decision">
+      <label><span>Status</span><select name="status">{% for s in ['submitted','under_review','waitlisted','accepted','rejected'] %}<option {% if a.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+      <label><span>Notes</span><textarea name="decision_notes" rows="3">{{ a.decision_notes or '' }}</textarea></label>
+      <button>Save decision</button>
+      <p class="muted">Accepting creates the student record and login automatically (paper-less onboarding).</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

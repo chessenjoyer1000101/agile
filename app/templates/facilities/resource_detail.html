@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_display, badge %}{% block title %}{{ res.code }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ res.code }} · {{ res.name }}</h1><span class="spacer"></span>
+  {% if has_role('facilities') %}<a class="btn secondary" href="{{ url_for('facilities.resource_form', res_id=res.id) }}">Edit</a>{% endif %}</div>
+<div class="grid-2">
+  <div>
+    <div class="card"><h2>Allocations</h2>
+    <div class="table-wrap"><table><tr><th>To</th><th>Qty</th><th>Allocated</th><th>Due back</th><th>Notes</th><th>Status</th></tr>
+    {% for a in allocations %}<tr><td>{{ a.target_type }}: <b>{{ a.dept or a.holder }}</b></td><td>{{ a.quantity }}</td><td>{{ a.allocated_at[:10] }}<br><small class="muted">by {{ a.by_name }}</small></td>
+      <td>{{ a.due_back or '—' }}</td><td>{{ a.notes or '' }}</td>
+      <td>{% if a.returned_at %}{{ badge('returned') }}{% else %}{{ badge('active') }}{% if has_role('facilities') %}<form method="post" action="{{ url_for('facilities.allocation_return', alloc_id=a.id) }}" class="inline"><button class="small secondary">Mark returned</button></form>{% endif %}{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">Not allocated.</td></tr>{% endfor %}</table></div></div>
+    {% if has_role('facilities') %}
+    <div class="card"><h2>Allocate</h2>
+      <form method="post" class="stack">
+        <div class="row"><label><span>Target type</span><select name="target_type" id="tt" onchange="document.querySelectorAll('[data-t]').forEach(e=>e.style.display=e.dataset.t==this.value?'block':'none')">
+          <option value="department">Department</option><option value="staff">Staff member</option><option value="student">Student</option></select></label>
+          <label><span>Quantity *</span><input type="number" min="1" max="{{ res.total_quantity - res.allocated }}" name="quantity" value="1" required></label>
+          <label><span>Due back</span><input type="date" name="due_back"></label></div>
+        <label data-t="department"><span>Department</span><select name="department_id">{% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></label>
+        <label data-t="staff" style="display:none"><span>Staff member</span><select name="user_id" disabled>{% for u in staff_users %}<option value="{{ u.id }}">{{ u.full_name }}</option>{% endfor %}</select></label>
+        <label data-t="student" style="display:none"><span>Student</span><select name="user_id" disabled>{% for u in student_users %}<option value="{{ u.id }}">{{ u.full_name }}</option>{% endfor %}</select></label>
+        <label><span>Notes</span><input name="notes"></label>
+        <button>Allocate</button>
+      </form>
+      <script>document.getElementById('tt').addEventListener('change',function(){document.querySelectorAll('[data-t] select').forEach(s=>s.disabled=s.closest('[data-t]').dataset.t!==this.value)})</script>
+    </div>{% endif %}
+  </div>
+  <div class="card"><h2>Stock</h2>
+    <dl class="eav-display"><dt>Type</dt><dd>{{ res.rtype }}</dd><dt>Owner</dt><dd>{{ res.dept or 'Central' }}</dd><dt>Total</dt><dd>{{ res.total_quantity }}</dd>
+      <dt>Allocated</dt><dd>{{ res.allocated }}</dd><dt>Available</dt><dd><b>{{ res.total_quantity - res.allocated }}</b></dd></dl>
+    <h3>Additional attributes <span class="tag">EAV</span></h3>{{ eav_display(extra) }}
+  </div>
+</div>
+{% endblock %}

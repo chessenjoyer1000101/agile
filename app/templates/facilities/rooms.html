@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_filter, badge %}{% block title %}Rooms & labs{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Classrooms &amp; laboratories</h1><span class="spacer"></span>
+  <a class="btn" href="{{ url_for('facilities.booking_new') }}">Book a room</a>
+  {% if has_role('facilities') %}<a class="btn secondary" href="{{ url_for('facilities.room_form') }}">+ New room</a>{% endif %}
+</div>
+<div class="card">
+  <form method="get" class="inline">
+    <select name="type"><option value="">All types</option>{% for t in types %}<option value="{{ t.id }}" {% if request.args.get('type')|string == t.id|string %}selected{% endif %}>{{ t.label }}</option>{% endfor %}</select>
+    <input type="number" name="min_capacity" placeholder="min. capacity" value="{{ request.args.get('min_capacity','') }}" style="width:120px">
+    <span class="muted">Free between</span>
+    <input type="datetime-local" name="free_from" value="{{ request.args.get('free_from','') }}">
+    <span class="muted">and</span>
+    <input type="datetime-local" name="free_to" value="{{ request.args.get('free_to','') }}">
+    <button>Search availability</button> <a href="{{ url_for('facilities.rooms') }}">reset</a>
+  </form>
+  <div style="margin-top:.6rem">{{ eav_filter(searchable, url_for('facilities.rooms')) }}</div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>Code</th><th>Name</th><th>Type</th><th>Building</th><th>Capacity</th><th>Dept</th>{% for a in attrs %}<th>{{ a.label }} <span class="tag">EAV</span></th>{% endfor %}<th>Status</th><th></th></tr>
+  {% for r in rows %}
+  <tr><td><a href="{{ url_for('facilities.room_detail', room_id=r.id) }}"><b>{{ r.code }}</b></a></td><td>{{ r.name }}</td><td>{{ r.room_type }}</td><td>{{ r.building }}</td>
+    <td>{{ r.capacity }}</td><td>{{ r.dept or '—' }}</td>
+    {% for a in attrs %}<td>{{ extra[r.id].get(a.code, '') }}</td>{% endfor %}
+    <td>{{ badge('active' if r.is_active else 'inactive') }}</td>
+    <td>{% if r.is_active %}<a class="btn small" href="{{ url_for('facilities.booking_new', room_id=r.id) }}">Book</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="20" class="muted">No rooms match.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

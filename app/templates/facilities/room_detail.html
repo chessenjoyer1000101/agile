@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_display, badge %}{% block title %}{{ room.code }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ room.code }} · {{ room.name }}</h1><span class="spacer"></span>
+  {% if room.is_active %}<a class="btn" href="{{ url_for('facilities.booking_new', room_id=room.id) }}">Book this room</a>{% endif %}
+  <a class="btn secondary" href="{{ url_for('facilities.maintenance', room_id=room.id) }}">Report an issue</a>
+  {% if has_role('facilities') %}<a class="btn secondary" href="{{ url_for('facilities.room_form', room_id=room.id) }}">Edit</a>{% endif %}
+</div>
+<div class="grid-2">
+  <div>
+    <div class="card"><h2>Upcoming bookings</h2>
+      <div class="table-wrap"><table><tr><th>From</th><th>To</th><th>Title</th><th>Purpose</th><th>By</th><th>Status</th></tr>
+      {% for b in bookings %}<tr><td>{{ b.start_at }}</td><td>{{ b.end_at }}</td><td>{{ b.title }}</td><td>{{ b.purpose }}</td><td>{{ b.full_name }}</td><td>{{ badge(b.status) }}</td></tr>
+      {% else %}<tr><td colspan="6" class="muted">Room is free — no upcoming bookings.</td></tr>{% endfor %}</table></div>
+      {% if sections %}<h3>Regular classes</h3>{% for s in sections %}<p>{{ s.code }}-{{ s.section_code }} · {{ s.schedule }}</p>{% endfor %}{% endif %}
+    </div>
+    <div class="card"><h2>Maintenance history</h2>
+      {% for m in issues %}<p>{{ badge(m.priority) }} {{ badge(m.status) }} <b>{{ m.title }}</b> <span class="muted">— {{ m.full_name }}, {{ m.created_at }}</span></p>
+      {% else %}<p class="muted">No issues reported.</p>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="card"><h2>Details</h2>
+      <dl class="eav-display"><dt>Type</dt><dd>{{ room.room_type }}</dd><dt>Building</dt><dd>{{ room.building }}</dd>
+        <dt>Capacity</dt><dd>{{ room.capacity }}</dd><dt>Department</dt><dd>{{ room.dept or 'Shared' }}</dd><dt>Status</dt><dd>{{ badge('active' if room.is_active else 'inactive') }}</dd></dl>
+      <h3>Additional attributes <span class="tag">EAV</span></h3>{{ eav_display(extra) }}
+      {% if history %}<details><summary>Attribute change history ({{ history|length }})</summary>
+        {% for h in history %}<p class="muted">{{ h.changed_at }} · {{ h.label }}: {{ h.old_value }} → {{ h.new_value }}</p>{% endfor %}</details>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

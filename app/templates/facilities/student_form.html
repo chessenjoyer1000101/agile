@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Student{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ st.full_name if st else 'New student record' }}</h1>
+<form method="post" class="stack card">
+  <div class="row">
+    <label><span>Full name *</span><input name="full_name" required value="{{ st.full_name if st else '' }}"></label>
+    <label><span>E-mail *</span><input type="email" name="email" required value="{{ st.email if st else '' }}"></label>
+    <label><span>Phone</span><input name="phone" value="{{ st.phone if st and st.phone else '' }}"></label>
+  </div>
+  <div class="row">
+    <label><span>Program *</span><select name="program_id">{% for p in programs %}<option value="{{ p.id }}" {% if st and st.program_id == p.id %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+    <label><span>Enrollment year *</span><input type="number" name="enrollment_year" required value="{{ st.enrollment_year if st else '' }}"></label>
+    <label><span>Date of birth</span><input type="date" name="date_of_birth" value="{{ st.date_of_birth if st and st.date_of_birth else '' }}"></label>
+    {% if st %}<label><span>Status</span><select name="status">{% for s in ['active','suspended','graduated','withdrawn'] %}<option {% if st.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>{% endif %}
+  </div>
+  {{ eav_fields(attrs, values, errors) }}
+  {% if not st %}<p class="muted">A login is created automatically (initial password <code>changeme</code>) and a student number is generated.</p>{% endif %}
+  <button>Save</button>
+</form>
+{% endblock %}

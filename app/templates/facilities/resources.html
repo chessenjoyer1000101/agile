@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Resources{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Resource allocation</h1><span class="spacer"></span>
+  <form class="inline"><select name="type" onchange="this.form.submit()"><option value="">All types</option>{% for t in types %}<option value="{{ t.id }}" {% if request.args.get('type')|string == t.id|string %}selected{% endif %}>{{ t.label }}</option>{% endfor %}</select></form>
+  {% if has_role('facilities') %}<a class="btn" href="{{ url_for('facilities.resource_form') }}">+ New resource</a>{% endif %}</div>
+{% if mine %}<div class="card"><h2>Allocated to me</h2>{% for m in mine %}<p>{{ m.quantity }} × {{ m.name }} ({{ m.code }}){% if m.due_back %} — return by {{ m.due_back }}{% endif %}</p>{% endfor %}</div>{% endif %}
+<div class="table-wrap"><table><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Total</th><th>Allocated</th><th>Available</th>{% for a in attrs %}<th>{{ a.label }} <span class="tag">EAV</span></th>{% endfor %}</tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('facilities.resource_detail', res_id=r.id) }}"><b>{{ r.code }}</b></a></td><td>{{ r.name }}</td><td>{{ r.rtype }}</td><td>{{ r.dept or 'Central' }}</td>
+<td>{{ r.total_quantity }}</td><td>{{ r.allocated }}</td><td><b>{{ r.total_quantity - r.allocated }}</b><div class="progress"><i style="width:{{ (r.allocated / r.total_quantity * 100) if r.total_quantity else 0 }}%"></i></div></td>
+{% for a in attrs %}<td>{{ extra[r.id].get(a.code, '') }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="10" class="muted">No resources.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Apply for admission{% endblock %}
+{% block content %}
+<h1>Online admission application</h1>
+<form method="post" class="stack card">
+  <div class="row"><label><span>Full name *</span><input name="applicant_name" required></label>
+    <label><span>E-mail *</span><input type="email" name="email" required></label>
+    <label><span>Phone</span><input name="phone"></label></div>
+  <div class="row"><label><span>Program *</span><select name="program_id">{% for p in programs %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+    <label><span>Previous GPA (0-4)</span><input type="number" step="0.01" min="0" max="4" name="previous_gpa"></label></div>
+  <label><span>Personal statement</span><textarea name="statement" rows="4"></textarea></label>
+  {{ eav_fields(attrs, values, errors) }}
+  <button>Submit application</button>
+</form>
+{% endblock %}

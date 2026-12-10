@@ -1,0 +1,5671 @@
+{
+ "project_key": "UMS",
+ "sprints": [
+  {
+   "id": 0,
+   "name": "UMS Sprint 0",
+   "start": "2026-09-28",
+   "end": "2026-10-09",
+   "capacity": 46,
+   "goal": "Walking skeleton: repository, CI, authentication with multi-role access, versioned migrations and a working EAV engine so that every later module can be extended without schema changes.",
+   "review": "Demoed login for all roles, adding a custom attribute to Room from the EAV designer and seeing it on forms immediately. PO accepted all stories; stakeholders asked for room features (smart board, accessibility) -> recorded as CR-01.",
+   "retro": {
+    "well": "Pairing on the EAV engine; agreeing the DoD early.",
+    "improve": "Stories were too big at first (EAV = 13 pts) - split into engine/designer/custom types.",
+    "action": "Split any story > 8 pts during refinement; refinement session every Wednesday."
+   }
+  },
+  {
+   "id": 1,
+   "name": "UMS Sprint 1",
+   "start": "2026-10-12",
+   "end": "2026-10-23",
+   "capacity": 66,
+   "goal": "Facilities module: staff and students can find free rooms, book them without double-booking, report maintenance; the registrar digitises student records, admissions and transcripts; resources are allocated with stock control.",
+   "review": "Registrar processed a real admission end-to-end (apply -> accept -> student account -> transcript). Facilities asked for licence keys/expiry on software resources -> CR-02. Medicine faculty asked for entrance-exam score on applications -> CR-03.",
+   "retro": {
+    "well": "Database triggers caught double bookings that UI checks missed during testing.",
+    "improve": "Late merge conflicts in seed data.",
+    "action": "Each developer owns a seed section; merge to main at least daily."
+   }
+  },
+  {
+   "id": 2,
+   "name": "UMS Sprint 2",
+   "start": "2026-10-26",
+   "end": "2026-11-06",
+   "capacity": 66,
+   "goal": "Curriculum module: a student can see core subjects, choose electives respecting prerequisites, follow LMS content, take auto-graded quizzes and securely view released grades.",
+   "review": "Professor ran a quiz with the CS305 class; grades released and visible only to each student. Accreditation office requested teaching language & accreditation code per course -> CR-04.",
+   "retro": {
+    "well": "Weight rule (<=100%) enforced in DB removed a class of grading bugs.",
+    "improve": "Quiz UX tested late.",
+    "action": "Invite one real student to every Sprint Review; UI review on day 7."
+   }
+  },
+  {
+   "id": 3,
+   "name": "UMS Sprint 3",
+   "start": "2026-11-09",
+   "end": "2026-11-20",
+   "capacity": 48,
+   "goal": "Staff module: a single directory of academic staff with office hours and courses, TA duty tracking, performance & research tracking, and self-service payroll, leave and benefits integrated with HR.",
+   "review": "HR imported the monthly payroll CSV from the HR system; staff saw their payslips. HR requested ORCID iD and LinkedIn on staff profiles -> CR-05 (delivered via EAV in 10 minutes, no deployment).",
+   "retro": {
+    "well": "CSV import with per-line error report impressed HR.",
+    "improve": "Leave-balance rule had an edge case with generated columns.",
+    "action": "Every business rule gets an automated DB test before the story is Done."
+   }
+  },
+  {
+   "id": 4,
+   "name": "UMS Sprint 4",
+   "start": "2026-11-23",
+   "end": "2026-12-04",
+   "capacity": 44,
+   "goal": "Community module: parents follow their child's progress and message teachers securely; students message staff, request meetings and ask questions in a forum; everyone receives targeted announcements and event information.",
+   "review": "Parent persona tested the portal; message privacy verified. Student Affairs asked to register student clubs and Lab Safety asked for inspection records -> CR-08 (new business objects, pure EAV). Events need online meeting links -> CR-07.",
+   "retro": {
+    "well": "Reused notification + EAV components - velocity stayed stable.",
+    "improve": "Announcement targeting rules were ambiguous.",
+    "action": "Write acceptance criteria as Given/When/Then for all rule-heavy stories."
+   }
+  },
+  {
+   "id": 5,
+   "name": "UMS Sprint 5",
+   "start": "2026-12-07",
+   "end": "2026-12-18",
+   "capacity": 32,
+   "goal": "Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.",
+   "review": "All 9 change requests delivered as data-only migration 007 (zero DDL). 48 automated tests green in CI. v1.0 released to stakeholders.",
+   "retro": {
+    "well": "Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.",
+    "improve": "Documentation was left to the end.",
+    "action": "For the next release add docs to the Definition of Done of every story."
+   }
+  }
+ ],
+ "issues": [
+  {
+   "Issue Id": "E0",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Platform] Platform foundation & EAV engine",
+   "Epic Name": "Platform foundation & EAV engine",
+   "Description": "Authentication, multi-role authorisation, versioned migrations, audit/notifications and the Entity-Attribute-Value engine used by every module.\n\nStories: US-01, US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09, US-10",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E1",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Facilities] Classroom and laboratory management",
+   "Epic Name": "Classroom and laboratory management",
+   "Description": "Scheduling, booking and tracking usage of classrooms and labs: availability, reservations for classes/events, maintenance reporting.\n\nStories: US-11, US-12, US-13, US-14, US-15",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E2",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Facilities] Administrative office automation",
+   "Epic Name": "Administrative office automation",
+   "Description": "Digitise paper processes: student records, transcript generation, admission applications.\n\nStories: US-16, US-17, US-18, US-19, US-20",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E3",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Facilities] Resource allocation",
+   "Epic Name": "Resource allocation",
+   "Description": "Allocate and track equipment, software licences and other resources to departments, faculty or students.\n\nStories: US-21, US-22, US-23",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E4",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Curriculum] Core and elective subject management",
+   "Epic Name": "Core and elective subject management",
+   "Description": "Define, organise and manage the course catalogue; students view core subjects and select electives.\n\nStories: US-24, US-25, US-26, US-27, US-28",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E5",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Curriculum] Technology integration (LMS)",
+   "Epic Name": "Technology integration (LMS)",
+   "Description": "Integration with learning management systems for assignments, quizzes and multimedia content delivery.\n\nStories: US-29, US-30, US-31",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E6",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Curriculum] Assessment and evaluation",
+   "Epic Name": "Assessment and evaluation",
+   "Description": "Professors create, administer and grade assignments and exams; students securely view grades and feedback.\n\nStories: US-32, US-33, US-34, US-35, US-36, US-37",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E7",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Staff] Professor and TA management",
+   "Epic Name": "Professor and TA management",
+   "Description": "Central directory of academic staff with contact info, office hours and assigned courses; TA role and responsibility management.\n\nStories: US-38, US-39, US-40, US-41",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E8",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Staff] Performance tracking",
+   "Epic Name": "Performance tracking",
+   "Description": "Track staff performance, publish faculty research, manage professional development activities.\n\nStories: US-42, US-43, US-44",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E9",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Staff] Payroll and HR integration",
+   "Epic Name": "Payroll and HR integration",
+   "Description": "Simplified interface to access payroll information, manage leave requests and view benefits.\n\nStories: US-45, US-46, US-47, US-48",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E10",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Community] Parent-to-teacher communication",
+   "Epic Name": "Parent-to-teacher communication",
+   "Description": "Secure external-facing portal for parents to communicate with teachers, view their child's progress and receive announcements.\n\nStories: US-49, US-50, US-51",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E11",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Community] Student-to-staff communication",
+   "Epic Name": "Student-to-staff communication",
+   "Description": "Messaging and forum for students to ask questions, schedule meetings with professors and receive academic guidance.\n\nStories: US-52, US-53, US-54",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E12",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Community] Announcements and events",
+   "Epic Name": "Announcements and events",
+   "Description": "Centralised hub for university-wide announcements, upcoming events and important deadlines.\n\nStories: US-55, US-56, US-57",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "E13",
+   "Parent Id": "",
+   "Issue Type": "Epic",
+   "Summary": "[Platform] Change requests, API and release hardening",
+   "Epic Name": "Change requests, API and release hardening",
+   "Description": "Change requests raised in Sprint Reviews, REST API for integrations, automated tests and release.\n\nStories: US-58, US-59, US-60, US-61, US-62, US-63, US-64, US-65, US-66, US-67, US-68, US-69",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "epic"
+   ]
+  },
+  {
+   "Issue Id": "US-01",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-01 Project repository, branching strategy and CI",
+   "Epic Name": "",
+   "Description": "As a development team, I want a shared Git repository with a branching strategy and automated tests on every push, so that we integrate continuously and never break main.\n\nAcceptance criteria:\n- Given a push or pull request, when CI runs, then the whole test-suite runs and the result is visible on the PR\n- main is protected: changes arrive through reviewed pull requests from feature branches named feature/UMS-<id>-<slug>\n- README explains how to run the system locally in under 5 minutes\n\nChange anticipation:\n- Anticipated change: CI provider or Python version may change\n- Design response: CI defined as code (.github/workflows/ci.yml) with a version matrix\n\nImplementation: .github/workflows/ci.yml, README.md\nBacklog id: US-01",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-01"
+   ]
+  },
+  {
+   "Issue Id": "US-01-T1",
+   "Parent Id": "US-01",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-01 Project repository, branching strategy and CI",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-01"
+   ]
+  },
+  {
+   "Issue Id": "US-01-T2",
+   "Parent Id": "US-01",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-01 Project repository, branching strategy and CI",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-01"
+   ]
+  },
+  {
+   "Issue Id": "US-01-T3",
+   "Parent Id": "US-01",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-01 Project repository, branching strategy and CI",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-01"
+   ]
+  },
+  {
+   "Issue Id": "US-01-T4",
+   "Parent Id": "US-01",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-01 Project repository, branching strategy and CI",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-01"
+   ]
+  },
+  {
+   "Issue Id": "US-02",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-02 Secure login and role-based access",
+   "Epic Name": "",
+   "Description": "As a university user, I want to log in with my account and only see the functions of my role(s), so that data is protected and the interface is not cluttered.\n\nAcceptance criteria:\n- Given valid credentials, when I log in, then I land on my role-specific dashboard\n- Given invalid credentials, then an error is shown and no session is created\n- Given a user without the required role, when they open a protected URL, then HTTP 403 is returned\n- Passwords are stored as salted hashes only\n\nChange anticipation:\n- Anticipated change: SSO / LDAP login and new roles (e.g. alumni, auditor) will be requested\n- Design response: Roles are rows in `role`; access checks use role codes; authentication isolated in app/auth.py so an SSO provider can replace it\n\nImplementation: app/auth.py, role, user_role\nBacklog id: US-02",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-02"
+   ]
+  },
+  {
+   "Issue Id": "US-02-T1",
+   "Parent Id": "US-02",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-02 Secure login and role-based access",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-02"
+   ]
+  },
+  {
+   "Issue Id": "US-02-T2",
+   "Parent Id": "US-02",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-02 Secure login and role-based access",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-02"
+   ]
+  },
+  {
+   "Issue Id": "US-02-T3",
+   "Parent Id": "US-02",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-02 Secure login and role-based access",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-02"
+   ]
+  },
+  {
+   "Issue Id": "US-02-T4",
+   "Parent Id": "US-02",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-02 Secure login and role-based access",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-02"
+   ]
+  },
+  {
+   "Issue Id": "US-03",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-03 Users with multiple roles",
+   "Epic Name": "",
+   "Description": "As a administrator, I want to create users and give them one or more roles, so that a professor who is also a parent uses a single account.\n\nAcceptance criteria:\n- Given a user, when I tick several roles, then the user gets the union of their permissions\n- I can deactivate a user and reset a password; a deactivated user cannot log in\n\nChange anticipation:\n- Anticipated change: People change roles every semester (TA becomes lecturer)\n- Design response: M:N user_role table, no role column on the user\n\nImplementation: /admin/users\nBacklog id: US-03",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-03"
+   ]
+  },
+  {
+   "Issue Id": "US-03-T1",
+   "Parent Id": "US-03",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-03 Users with multiple roles",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-03"
+   ]
+  },
+  {
+   "Issue Id": "US-03-T2",
+   "Parent Id": "US-03",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-03 Users with multiple roles",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-03"
+   ]
+  },
+  {
+   "Issue Id": "US-03-T3",
+   "Parent Id": "US-03",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-03 Users with multiple roles",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-03"
+   ]
+  },
+  {
+   "Issue Id": "US-03-T4",
+   "Parent Id": "US-03",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-03 Users with multiple roles",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-03"
+   ]
+  },
+  {
+   "Issue Id": "US-04",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-04 Versioned database migrations",
+   "Epic Name": "",
+   "Description": "As a development team, I want schema changes to be applied automatically and exactly once per environment, so that every sprint can evolve the database without data loss.\n\nAcceptance criteria:\n- Numbered SQL files in database/migrations are applied in order and recorded in schema_migration\n- Running the migrator twice applies nothing the second time\n- Admin > Schema shows applied migrations, tables and business-rule triggers\n\nChange anticipation:\n- Anticipated change: Each sprint adds tables; production data must survive\n- Design response: Append-only migrations, never edit an applied one\n\nImplementation: app/db.py::migrate, /admin/schema\nBacklog id: US-04",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-04"
+   ]
+  },
+  {
+   "Issue Id": "US-04-T1",
+   "Parent Id": "US-04",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-04 Versioned database migrations",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-04"
+   ]
+  },
+  {
+   "Issue Id": "US-04-T2",
+   "Parent Id": "US-04",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-04 Versioned database migrations",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-04"
+   ]
+  },
+  {
+   "Issue Id": "US-04-T3",
+   "Parent Id": "US-04",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-04 Versioned database migrations",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-04"
+   ]
+  },
+  {
+   "Issue Id": "US-04-T4",
+   "Parent Id": "US-04",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-04 Versioned database migrations",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-04"
+   ]
+  },
+  {
+   "Issue Id": "US-05",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-05 EAV engine with typed values",
+   "Epic Name": "",
+   "Description": "As a administrator, I want to attach new attributes to rooms, courses, staff, students, ... without changing the database, so that new data requirements are delivered in minutes instead of a release.\n\nAcceptance criteria:\n- Attributes have a type (text, textarea, number, decimal, boolean, select, date, datetime, e-mail, url)\n- Values are stored in typed value tables; the DB rejects a value in the wrong table (EAV-02), invalid booleans (EAV-03), foreign options (EAV-04), out-of-range numbers (EAV-05) and duplicates of unique attributes (EAV-06)\n- Every value change is kept in eav_value_history\n- Entities can be searched by attribute value (=, <>, <, >, contains)\n\nChange anticipation:\n- Anticipated change: Unknown future attributes in every module\n- Design response: Hybrid EAV: stable columns relational, volatile attributes in EAV\n\nImplementation: app/eav.py, 002_eav.sql\nBacklog id: US-05",
+   "Priority": "High",
+   "Story Points": "8",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-05"
+   ]
+  },
+  {
+   "Issue Id": "US-05-T1",
+   "Parent Id": "US-05",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-05 EAV engine with typed values",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-05"
+   ]
+  },
+  {
+   "Issue Id": "US-05-T2",
+   "Parent Id": "US-05",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-05 EAV engine with typed values",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-05"
+   ]
+  },
+  {
+   "Issue Id": "US-05-T3",
+   "Parent Id": "US-05",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-05 EAV engine with typed values",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-05"
+   ]
+  },
+  {
+   "Issue Id": "US-05-T4",
+   "Parent Id": "US-05",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-05 EAV engine with typed values",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-05"
+   ]
+  },
+  {
+   "Issue Id": "US-06",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-06 EAV attribute designer",
+   "Epic Name": "",
+   "Description": "As a administrator, I want a screen to create, edit, deactivate attributes, their validation rules and select options, so that I do not need a developer to add a field.\n\nAcceptance criteria:\n- Given an entity type, when I add an attribute, then it immediately appears on that entity's forms, detail pages and (optionally) list columns\n- I can set required, unique, searchable, show-in-list, min/max, regex, help text and options\n- An attribute with stored values cannot be deleted (only deactivated) and its storage type cannot change (EAV-08)\n\nChange anticipation:\n- Anticipated change: Admins will need grouping/ordering of many attributes\n- Design response: eav_attribute_group + sort_order already in the schema\n\nImplementation: /admin/eav/<type>\nBacklog id: US-06",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-06"
+   ]
+  },
+  {
+   "Issue Id": "US-06-T1",
+   "Parent Id": "US-06",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-06 EAV attribute designer",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-06"
+   ]
+  },
+  {
+   "Issue Id": "US-06-T2",
+   "Parent Id": "US-06",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-06 EAV attribute designer",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-06"
+   ]
+  },
+  {
+   "Issue Id": "US-06-T3",
+   "Parent Id": "US-06",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-06 EAV attribute designer",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-06"
+   ]
+  },
+  {
+   "Issue Id": "US-06-T4",
+   "Parent Id": "US-06",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-06 EAV attribute designer",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-06"
+   ]
+  },
+  {
+   "Issue Id": "US-07",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-07 Custom entity types (pure EAV) with generic screens",
+   "Epic Name": "",
+   "Description": "As a administrator, I want to define a completely new kind of record (e.g. Student Club) and manage its records, so that new business objects need no new table, code or deployment.\n\nAcceptance criteria:\n- Given a new entity type and its attributes, then list/search/create/edit/delete screens work automatically\n- Values of a deleted record are removed (cascade trigger)\n- Values must belong to an existing record of that type (EAV-07)\n\nChange anticipation:\n- Anticipated change: Departments will invent new registers (clubs, inspections, scholarships)\n- Design response: storage='eav' entity types + eav_entity table\n\nImplementation: /admin/records/<type>\nBacklog id: US-07",
+   "Priority": "Medium",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-07"
+   ]
+  },
+  {
+   "Issue Id": "US-07-T1",
+   "Parent Id": "US-07",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-07 Custom entity types (pure EAV) with generic screens",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-07"
+   ]
+  },
+  {
+   "Issue Id": "US-07-T2",
+   "Parent Id": "US-07",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-07 Custom entity types (pure EAV) with generic screens",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-07"
+   ]
+  },
+  {
+   "Issue Id": "US-07-T3",
+   "Parent Id": "US-07",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-07 Custom entity types (pure EAV) with generic screens",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-07"
+   ]
+  },
+  {
+   "Issue Id": "US-07-T4",
+   "Parent Id": "US-07",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-07 Custom entity types (pure EAV) with generic screens",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-07"
+   ]
+  },
+  {
+   "Issue Id": "US-08",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-08 Admin-managed lookup lists",
+   "Epic Name": "",
+   "Description": "As a administrator, I want to add values to code lists such as room types, resource types, staff types and event categories, so that new categories do not require a developer.\n\nAcceptance criteria:\n- New lookup values are available in all drop-downs immediately\n- Values can be disabled without deleting historical references\n\nChange anticipation:\n- Anticipated change: New room/resource/event categories\n- Design response: Generic `lookup` table referenced by FK\n\nImplementation: /admin/lookups\nBacklog id: US-08",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-08"
+   ]
+  },
+  {
+   "Issue Id": "US-08-T1",
+   "Parent Id": "US-08",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-08 Admin-managed lookup lists",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-08"
+   ]
+  },
+  {
+   "Issue Id": "US-08-T2",
+   "Parent Id": "US-08",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-08 Admin-managed lookup lists",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-08"
+   ]
+  },
+  {
+   "Issue Id": "US-08-T3",
+   "Parent Id": "US-08",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-08 Admin-managed lookup lists",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-08"
+   ]
+  },
+  {
+   "Issue Id": "US-08-T4",
+   "Parent Id": "US-08",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-08 Admin-managed lookup lists",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-08"
+   ]
+  },
+  {
+   "Issue Id": "US-09",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-09 Audit log and in-app notifications",
+   "Epic Name": "",
+   "Description": "As a user, I want to be notified about events that concern me and administrators want an audit trail, so that nothing important is missed and actions are traceable.\n\nAcceptance criteria:\n- Important actions (approve, allocate, grade, ...) write to audit_log\n- Notifications show an unread counter and mark as read when opened\n\nChange anticipation:\n- Anticipated change: E-mail/SMS/push channels will be requested\n- Design response: Notifications stored once; delivery channels can be added as consumers\n\nImplementation: audit_log, notification, /notifications\nBacklog id: US-09",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-09"
+   ]
+  },
+  {
+   "Issue Id": "US-09-T1",
+   "Parent Id": "US-09",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-09 Audit log and in-app notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-09"
+   ]
+  },
+  {
+   "Issue Id": "US-09-T2",
+   "Parent Id": "US-09",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-09 Audit log and in-app notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-09"
+   ]
+  },
+  {
+   "Issue Id": "US-09-T3",
+   "Parent Id": "US-09",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-09 Audit log and in-app notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-09"
+   ]
+  },
+  {
+   "Issue Id": "US-09-T4",
+   "Parent Id": "US-09",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-09 Audit log and in-app notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-09"
+   ]
+  },
+  {
+   "Issue Id": "US-10",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "US-10 Role-based dashboard",
+   "Epic Name": "",
+   "Description": "As a user, I want a dashboard with my courses, due work, children, announcements, events and notifications, so that I see what matters to me on one page.\n\nAcceptance criteria:\n- Students see enrolled courses and work due\n- Staff see their teaching\n- Parents see their children\n- Managers see KPIs\n\nChange anticipation:\n- Anticipated change: New widgets per role\n- Design response: Dashboard assembles independent widgets\n\nImplementation: / (app/modules/main.py)\nBacklog id: US-10",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-0",
+    "us-10"
+   ]
+  },
+  {
+   "Issue Id": "US-10-T1",
+   "Parent Id": "US-10",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-10 Role-based dashboard",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-10"
+   ]
+  },
+  {
+   "Issue Id": "US-10-T2",
+   "Parent Id": "US-10",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-10 Role-based dashboard",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-10"
+   ]
+  },
+  {
+   "Issue Id": "US-10-T3",
+   "Parent Id": "US-10",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-10 Role-based dashboard",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-10"
+   ]
+  },
+  {
+   "Issue Id": "US-10-T4",
+   "Parent Id": "US-10",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-10 Role-based dashboard",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 0",
+   "Component": "Platform",
+   "Labels": [
+    "us-10"
+   ]
+  },
+  {
+   "Issue Id": "US-11",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "US-11 Room and lab catalogue",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to maintain rooms and labs with building, type, capacity, department and custom features, so that everyone has accurate information about teaching spaces.\n\nAcceptance criteria:\n- I can create/edit rooms; code is unique; capacity > 0 (BR-10)\n- Inactive rooms cannot be booked (BR-14)\n- Custom attributes (EAV) appear on the room form and list\n\nChange anticipation:\n- Anticipated change: New room features will be requested (smart boards, accessibility...)\n- Design response: Room is a hybrid EAV entity; types in lookup\n\nImplementation: /facilities/rooms\nBacklog id: US-11",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-11"
+   ]
+  },
+  {
+   "Issue Id": "US-11-T1",
+   "Parent Id": "US-11",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-11 Room and lab catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-11"
+   ]
+  },
+  {
+   "Issue Id": "US-11-T2",
+   "Parent Id": "US-11",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-11 Room and lab catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-11"
+   ]
+  },
+  {
+   "Issue Id": "US-11-T3",
+   "Parent Id": "US-11",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-11 Room and lab catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-11"
+   ]
+  },
+  {
+   "Issue Id": "US-11-T4",
+   "Parent Id": "US-11",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-11 Room and lab catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-11"
+   ]
+  },
+  {
+   "Issue Id": "US-12",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "US-12 Room availability search",
+   "Epic Name": "",
+   "Description": "As a lecturer or student, I want to search rooms free in a time window with a minimum capacity and features, so that I can quickly find a suitable room.\n\nAcceptance criteria:\n- Given a time window, then only rooms without overlapping pending/approved bookings are listed\n- I can filter by type, minimum capacity and any EAV attribute (e.g. smart board = yes)\n- An API endpoint returns the same result as JSON\n\nChange anticipation:\n- Anticipated change: Filters on new features\n- Design response: EAV attribute filter is generic\n\nImplementation: /facilities/rooms?free_from=..., /api/rooms/available\nBacklog id: US-12",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-12"
+   ]
+  },
+  {
+   "Issue Id": "US-12-T1",
+   "Parent Id": "US-12",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-12 Room availability search",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-12"
+   ]
+  },
+  {
+   "Issue Id": "US-12-T2",
+   "Parent Id": "US-12",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-12 Room availability search",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-12"
+   ]
+  },
+  {
+   "Issue Id": "US-12-T3",
+   "Parent Id": "US-12",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-12 Room availability search",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-12"
+   ]
+  },
+  {
+   "Issue Id": "US-12-T4",
+   "Parent Id": "US-12",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-12 Room availability search",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-12"
+   ]
+  },
+  {
+   "Issue Id": "US-13",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "US-13 Reserve rooms for classes and events",
+   "Epic Name": "",
+   "Description": "As a lecturer or staff member, I want to book a room once or weekly for a class, exam, meeting or event, so that spaces are reserved without double-booking.\n\nAcceptance criteria:\n- Given an overlapping active booking, when I book, then the request is rejected (BR-12) with a clear message\n- Attendees above capacity are rejected (BR-13); end must be after start (BR-11)\n- Weekly recurrence creates linked occurrences (recurrence_group)\n- Class bookings by teaching staff are auto-approved\n\nChange anticipation:\n- Anticipated change: Recurrence rules (bi-weekly, term-long) and new purposes\n- Design response: Purposes in lookup; recurrence_group column\n\nImplementation: /facilities/bookings/new\nBacklog id: US-13",
+   "Priority": "High",
+   "Story Points": "8",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-13"
+   ]
+  },
+  {
+   "Issue Id": "US-13-T1",
+   "Parent Id": "US-13",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-13 Reserve rooms for classes and events",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-13"
+   ]
+  },
+  {
+   "Issue Id": "US-13-T2",
+   "Parent Id": "US-13",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-13 Reserve rooms for classes and events",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-13"
+   ]
+  },
+  {
+   "Issue Id": "US-13-T3",
+   "Parent Id": "US-13",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-13 Reserve rooms for classes and events",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-13"
+   ]
+  },
+  {
+   "Issue Id": "US-13-T4",
+   "Parent Id": "US-13",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-13 Reserve rooms for classes and events",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-13"
+   ]
+  },
+  {
+   "Issue Id": "US-14",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "US-14 Booking approval workflow",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to approve or reject pending bookings and requesters to cancel their own, so that space usage is controlled.\n\nAcceptance criteria:\n- Pending bookings can be approved/rejected by Facilities\n- The requester is notified of the decision\n- Cancelled bookings free the slot\n\nChange anticipation:\n- Anticipated change: Approval rules per room type\n- Design response: Status with CHECK; approval logic in one function\n\nImplementation: /facilities/bookings\nBacklog id: US-14",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-14"
+   ]
+  },
+  {
+   "Issue Id": "US-14-T1",
+   "Parent Id": "US-14",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-14 Booking approval workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-14"
+   ]
+  },
+  {
+   "Issue Id": "US-14-T2",
+   "Parent Id": "US-14",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-14 Booking approval workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-14"
+   ]
+  },
+  {
+   "Issue Id": "US-14-T3",
+   "Parent Id": "US-14",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-14 Booking approval workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-14"
+   ]
+  },
+  {
+   "Issue Id": "US-14-T4",
+   "Parent Id": "US-14",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-14 Booking approval workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-14"
+   ]
+  },
+  {
+   "Issue Id": "US-15",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "US-15 Report and track maintenance issues",
+   "Epic Name": "",
+   "Description": "As a room user, I want to report a problem in a room and follow its resolution, so that rooms are kept in working order.\n\nAcceptance criteria:\n- Anyone can report an issue with priority\n- Facilities is notified, assigns a technician and updates status\n- resolved_at is set exactly when status is resolved/closed (BR-15)\n- Room page shows maintenance history\n\nChange anticipation:\n- Anticipated change: SLA by priority, external contractors\n- Design response: assigned_to references users; priority CHECK list\n\nImplementation: /facilities/maintenance\nBacklog id: US-15",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-15"
+   ]
+  },
+  {
+   "Issue Id": "US-15-T1",
+   "Parent Id": "US-15",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-15 Report and track maintenance issues",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-15"
+   ]
+  },
+  {
+   "Issue Id": "US-15-T2",
+   "Parent Id": "US-15",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-15 Report and track maintenance issues",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-15"
+   ]
+  },
+  {
+   "Issue Id": "US-15-T3",
+   "Parent Id": "US-15",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-15 Report and track maintenance issues",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-15"
+   ]
+  },
+  {
+   "Issue Id": "US-15-T4",
+   "Parent Id": "US-15",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-15 Report and track maintenance issues",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-15"
+   ]
+  },
+  {
+   "Issue Id": "US-16",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "US-16 Student records management",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to create, search and update student records, so that paper files are no longer needed.\n\nAcceptance criteria:\n- Creating a student creates a login and a unique student number\n- I can search by name, number or e-mail\n- Status (active, suspended, graduated, withdrawn) is controlled\n- Custom attributes (EAV) are supported\n\nChange anticipation:\n- Anticipated change: Ministry requires new student fields every year\n- Design response: Student is a hybrid EAV entity\n\nImplementation: /facilities/students\nBacklog id: US-16",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-16"
+   ]
+  },
+  {
+   "Issue Id": "US-16-T1",
+   "Parent Id": "US-16",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-16 Student records management",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-16"
+   ]
+  },
+  {
+   "Issue Id": "US-16-T2",
+   "Parent Id": "US-16",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-16 Student records management",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-16"
+   ]
+  },
+  {
+   "Issue Id": "US-16-T3",
+   "Parent Id": "US-16",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-16 Student records management",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-16"
+   ]
+  },
+  {
+   "Issue Id": "US-16-T4",
+   "Parent Id": "US-16",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-16 Student records management",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-16"
+   ]
+  },
+  {
+   "Issue Id": "US-17",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "US-17 Online admission application",
+   "Epic Name": "",
+   "Description": "As a applicant, I want to apply online without an account, so that I do not need to submit paper forms.\n\nAcceptance criteria:\n- A public form collects personal data, program, previous GPA (0-4) and statement\n- Only one open application per e-mail and program (BR-17)\n- Program-specific extra fields come from EAV\n\nChange anticipation:\n- Anticipated change: Each faculty wants different application fields\n- Design response: Admission application is a hybrid EAV entity\n\nImplementation: /facilities/admissions/apply\nBacklog id: US-17",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-17"
+   ]
+  },
+  {
+   "Issue Id": "US-17-T1",
+   "Parent Id": "US-17",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-17 Online admission application",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-17"
+   ]
+  },
+  {
+   "Issue Id": "US-17-T2",
+   "Parent Id": "US-17",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-17 Online admission application",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-17"
+   ]
+  },
+  {
+   "Issue Id": "US-17-T3",
+   "Parent Id": "US-17",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-17 Online admission application",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-17"
+   ]
+  },
+  {
+   "Issue Id": "US-17-T4",
+   "Parent Id": "US-17",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-17 Online admission application",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-17"
+   ]
+  },
+  {
+   "Issue Id": "US-18",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "US-18 Admission review and decision",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to review applications and record decisions, so that admitted applicants become students automatically.\n\nAcceptance criteria:\n- Applications can be filtered by status\n- Accepting creates the student record and login (BR-16)\n- Decision and reviewer are recorded\n\nChange anticipation:\n- Anticipated change: Multi-step committee approval\n- Design response: Status workflow in CHECK; decision logic isolated\n\nImplementation: /facilities/admissions/<id>\nBacklog id: US-18",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-18"
+   ]
+  },
+  {
+   "Issue Id": "US-18-T1",
+   "Parent Id": "US-18",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-18 Admission review and decision",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-18"
+   ]
+  },
+  {
+   "Issue Id": "US-18-T2",
+   "Parent Id": "US-18",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-18 Admission review and decision",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-18"
+   ]
+  },
+  {
+   "Issue Id": "US-18-T3",
+   "Parent Id": "US-18",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-18 Admission review and decision",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-18"
+   ]
+  },
+  {
+   "Issue Id": "US-18-T4",
+   "Parent Id": "US-18",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-18 Admission review and decision",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-18"
+   ]
+  },
+  {
+   "Issue Id": "US-19",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "US-19 Generate transcripts",
+   "Epic Name": "",
+   "Description": "As a student or registrar, I want to generate a transcript with grades, credits and GPA, so that transcripts are produced instantly.\n\nAcceptance criteria:\n- Transcript lists terms, courses, credits, letter grades and grade points\n- GPA uses the data-driven grade_scale\n- Printable (save as PDF)\n- Only the student, verified guardians, their teachers and the registrar can open it\n\nChange anticipation:\n- Anticipated change: Grading scale changes\n- Design response: grade_scale table instead of hard-coded scale\n\nImplementation: /facilities/students/<id>/transcript\nBacklog id: US-19",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-19"
+   ]
+  },
+  {
+   "Issue Id": "US-19-T1",
+   "Parent Id": "US-19",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-19 Generate transcripts",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-19"
+   ]
+  },
+  {
+   "Issue Id": "US-19-T2",
+   "Parent Id": "US-19",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-19 Generate transcripts",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-19"
+   ]
+  },
+  {
+   "Issue Id": "US-19-T3",
+   "Parent Id": "US-19",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-19 Generate transcripts",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-19"
+   ]
+  },
+  {
+   "Issue Id": "US-19-T4",
+   "Parent Id": "US-19",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-19 Generate transcripts",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-19"
+   ]
+  },
+  {
+   "Issue Id": "US-20",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "US-20 Transcript request workflow",
+   "Epic Name": "",
+   "Description": "As a student, I want to request an official transcript and be notified when it is issued, so that I can track my request.\n\nAcceptance criteria:\n- Students submit requests with a purpose\n- Registrar issues or rejects; issued_at set iff issued\n- Student is notified\n\nChange anticipation:\n- Anticipated change: Payment for official transcripts\n- Design response: Request table can later reference a payment\n\nImplementation: /facilities/transcript-requests\nBacklog id: US-20",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-20"
+   ]
+  },
+  {
+   "Issue Id": "US-20-T1",
+   "Parent Id": "US-20",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-20 Transcript request workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-20"
+   ]
+  },
+  {
+   "Issue Id": "US-20-T2",
+   "Parent Id": "US-20",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-20 Transcript request workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-20"
+   ]
+  },
+  {
+   "Issue Id": "US-20-T3",
+   "Parent Id": "US-20",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-20 Transcript request workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-20"
+   ]
+  },
+  {
+   "Issue Id": "US-20-T4",
+   "Parent Id": "US-20",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-20 Transcript request workflow",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-20"
+   ]
+  },
+  {
+   "Issue Id": "US-21",
+   "Parent Id": "E3",
+   "Issue Type": "Story",
+   "Summary": "US-21 Resource inventory",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to register equipment, licences and other resources with quantities and owner department, so that we know what the university owns.\n\nAcceptance criteria:\n- Resources have unique code, type (lookup), total quantity >= 0\n- Available = total - active allocations is displayed\n- Custom attributes (EAV) per resource\n\nChange anticipation:\n- Anticipated change: New resource types and attributes (licence key, expiry)\n- Design response: Types in lookup, attributes in EAV\n\nImplementation: /facilities/resources\nBacklog id: US-21",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-21"
+   ]
+  },
+  {
+   "Issue Id": "US-21-T1",
+   "Parent Id": "US-21",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-21 Resource inventory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-21"
+   ]
+  },
+  {
+   "Issue Id": "US-21-T2",
+   "Parent Id": "US-21",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-21 Resource inventory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-21"
+   ]
+  },
+  {
+   "Issue Id": "US-21-T3",
+   "Parent Id": "US-21",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-21 Resource inventory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-21"
+   ]
+  },
+  {
+   "Issue Id": "US-21-T4",
+   "Parent Id": "US-21",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-21 Resource inventory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-21"
+   ]
+  },
+  {
+   "Issue Id": "US-22",
+   "Parent Id": "E3",
+   "Issue Type": "Story",
+   "Summary": "US-22 Allocate resources",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to allocate units of a resource to a department, a staff member or a student, so that resources are distributed fairly and traceably.\n\nAcceptance criteria:\n- Exactly one target consistent with the target type (BR-18)\n- Allocation beyond available stock is rejected (BR-19)\n- Stock cannot drop below what is allocated (BR-20)\n- Holder is notified\n\nChange anticipation:\n- Anticipated change: New target types (projects, clubs)\n- Design response: target_type CHECK + nullable FKs; extendable\n\nImplementation: /facilities/resources/<id>\nBacklog id: US-22",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-22"
+   ]
+  },
+  {
+   "Issue Id": "US-22-T1",
+   "Parent Id": "US-22",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-22 Allocate resources",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-22"
+   ]
+  },
+  {
+   "Issue Id": "US-22-T2",
+   "Parent Id": "US-22",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-22 Allocate resources",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-22"
+   ]
+  },
+  {
+   "Issue Id": "US-22-T3",
+   "Parent Id": "US-22",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-22 Allocate resources",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-22"
+   ]
+  },
+  {
+   "Issue Id": "US-22-T4",
+   "Parent Id": "US-22",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-22 Allocate resources",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-22"
+   ]
+  },
+  {
+   "Issue Id": "US-23",
+   "Parent Id": "E3",
+   "Issue Type": "Story",
+   "Summary": "US-23 Track allocations and returns",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to see who holds what and mark returns, so that nothing gets lost.\n\nAcceptance criteria:\n- Allocation history with due-back date\n- Mark returned frees stock\n- Users see resources allocated to them\n\nChange anticipation:\n- Anticipated change: Reminders for overdue items\n- Design response: due_back stored; reminders can be a scheduled job\n\nImplementation: /facilities/resources\nBacklog id: US-23",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "facilities",
+    "sprint-1",
+    "us-23"
+   ]
+  },
+  {
+   "Issue Id": "US-23-T1",
+   "Parent Id": "US-23",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-23 Track allocations and returns",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-23"
+   ]
+  },
+  {
+   "Issue Id": "US-23-T2",
+   "Parent Id": "US-23",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-23 Track allocations and returns",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-23"
+   ]
+  },
+  {
+   "Issue Id": "US-23-T3",
+   "Parent Id": "US-23",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-23 Track allocations and returns",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-23"
+   ]
+  },
+  {
+   "Issue Id": "US-23-T4",
+   "Parent Id": "US-23",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-23 Track allocations and returns",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 1",
+   "Component": "Facilities",
+   "Labels": [
+    "us-23"
+   ]
+  },
+  {
+   "Issue Id": "US-24",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "US-24 Course catalogue",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to define and maintain courses (code, title, credits, department, description), so that the catalogue is always current.\n\nAcceptance criteria:\n- Course code unique, credits 1-12 (BR-31)\n- Catalogue searchable and filterable by program and department\n- Custom attributes via EAV\n\nChange anticipation:\n- Anticipated change: Accreditation data per course\n- Design response: Course is a hybrid EAV entity\n\nImplementation: /curriculum/catalog\nBacklog id: US-24",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-24"
+   ]
+  },
+  {
+   "Issue Id": "US-24-T1",
+   "Parent Id": "US-24",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-24 Course catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-24"
+   ]
+  },
+  {
+   "Issue Id": "US-24-T2",
+   "Parent Id": "US-24",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-24 Course catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-24"
+   ]
+  },
+  {
+   "Issue Id": "US-24-T3",
+   "Parent Id": "US-24",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-24 Course catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-24"
+   ]
+  },
+  {
+   "Issue Id": "US-24-T4",
+   "Parent Id": "US-24",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-24 Course catalogue",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-24"
+   ]
+  },
+  {
+   "Issue Id": "US-25",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "US-25 Program structure: core and elective",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to mark a course as core or elective per program with a recommended year, so that each program has a clear structure.\n\nAcceptance criteria:\n- Same course can be core in one program and elective in another\n- Catalogue filtered by program shows core/elective\n\nChange anticipation:\n- Anticipated change: Programs restructure frequently\n- Design response: core/elective is an attribute of program_course, not of course\n\nImplementation: /curriculum/courses/<id>/edit\nBacklog id: US-25",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-25"
+   ]
+  },
+  {
+   "Issue Id": "US-25-T1",
+   "Parent Id": "US-25",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-25 Program structure: core and elective",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-25"
+   ]
+  },
+  {
+   "Issue Id": "US-25-T2",
+   "Parent Id": "US-25",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-25 Program structure: core and elective",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-25"
+   ]
+  },
+  {
+   "Issue Id": "US-25-T3",
+   "Parent Id": "US-25",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-25 Program structure: core and elective",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-25"
+   ]
+  },
+  {
+   "Issue Id": "US-25-T4",
+   "Parent Id": "US-25",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-25 Program structure: core and elective",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-25"
+   ]
+  },
+  {
+   "Issue Id": "US-26",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "US-26 Prerequisites",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to define prerequisites, so that students only take courses they are prepared for.\n\nAcceptance criteria:\n- A course cannot be its own prerequisite (BR-32)\n- Enrolment is rejected if prerequisites are not passed (BR-36)\n\nChange anticipation:\n- Anticipated change: Co-requisites / minimum grade\n- Design response: Separate course_prerequisite table can gain a min_grade column\n\nImplementation: course_prerequisite\nBacklog id: US-26",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-26"
+   ]
+  },
+  {
+   "Issue Id": "US-26-T1",
+   "Parent Id": "US-26",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-26 Prerequisites",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-26"
+   ]
+  },
+  {
+   "Issue Id": "US-26-T2",
+   "Parent Id": "US-26",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-26 Prerequisites",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-26"
+   ]
+  },
+  {
+   "Issue Id": "US-26-T3",
+   "Parent Id": "US-26",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-26 Prerequisites",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-26"
+   ]
+  },
+  {
+   "Issue Id": "US-26-T4",
+   "Parent Id": "US-26",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-26 Prerequisites",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-26"
+   ]
+  },
+  {
+   "Issue Id": "US-27",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "US-27 Schedule course sections",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to open sections per term with instructor, TAs, room, schedule, capacity and delivery mode, so that students can enrol.\n\nAcceptance criteria:\n- Section code unique per course and term\n- Delivery mode in_person/online/hybrid\n- Only one current term (BR-30)\n\nChange anticipation:\n- Anticipated change: Hybrid/online delivery\n- Design response: delivery_mode column + LMS integration\n\nImplementation: /curriculum/sections/new\nBacklog id: US-27",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-27"
+   ]
+  },
+  {
+   "Issue Id": "US-27-T1",
+   "Parent Id": "US-27",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-27 Schedule course sections",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-27"
+   ]
+  },
+  {
+   "Issue Id": "US-27-T2",
+   "Parent Id": "US-27",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-27 Schedule course sections",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-27"
+   ]
+  },
+  {
+   "Issue Id": "US-27-T3",
+   "Parent Id": "US-27",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-27 Schedule course sections",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-27"
+   ]
+  },
+  {
+   "Issue Id": "US-27-T4",
+   "Parent Id": "US-27",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-27 Schedule course sections",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-27"
+   ]
+  },
+  {
+   "Issue Id": "US-28",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "US-28 View core subjects and select electives",
+   "Epic Name": "",
+   "Description": "As a student, I want to see my program's core subjects and choose electives offered this term, so that I can plan my studies.\n\nAcceptance criteria:\n- My program page lists core and electives with my status and prerequisites\n- I can enrol/drop with one click\n- Full sections (BR-34), inactive students (BR-35) and duplicates (BR-33) are rejected\n\nChange anticipation:\n- Anticipated change: Waiting lists\n- Design response: Enrollment status CHECK can gain 'waitlisted'\n\nImplementation: /curriculum/my-program\nBacklog id: US-28",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-28"
+   ]
+  },
+  {
+   "Issue Id": "US-28-T1",
+   "Parent Id": "US-28",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-28 View core subjects and select electives",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-28"
+   ]
+  },
+  {
+   "Issue Id": "US-28-T2",
+   "Parent Id": "US-28",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-28 View core subjects and select electives",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-28"
+   ]
+  },
+  {
+   "Issue Id": "US-28-T3",
+   "Parent Id": "US-28",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-28 View core subjects and select electives",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-28"
+   ]
+  },
+  {
+   "Issue Id": "US-28-T4",
+   "Parent Id": "US-28",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-28 View core subjects and select electives",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-28"
+   ]
+  },
+  {
+   "Issue Id": "US-29",
+   "Parent Id": "E5",
+   "Issue Type": "Story",
+   "Summary": "US-29 LMS integration per section",
+   "Epic Name": "",
+   "Description": "As a lecturer, I want to connect my section to Moodle/Canvas/Blackboard/Google Classroom and sync, so that online assignments and quizzes live where students expect them.\n\nAcceptance criteria:\n- Provider, external course id and URL stored per section\n- Sync now updates last_synced_at\n- Students see a link to the LMS course\n\nChange anticipation:\n- Anticipated change: Additional LMS providers / LTI 1.3\n- Design response: Provider CHECK list + JSON export feed decouple the connector\n\nImplementation: /curriculum/sections/<id>\nBacklog id: US-29",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-29"
+   ]
+  },
+  {
+   "Issue Id": "US-29-T1",
+   "Parent Id": "US-29",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-29 LMS integration per section",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-29"
+   ]
+  },
+  {
+   "Issue Id": "US-29-T2",
+   "Parent Id": "US-29",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-29 LMS integration per section",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-29"
+   ]
+  },
+  {
+   "Issue Id": "US-29-T3",
+   "Parent Id": "US-29",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-29 LMS integration per section",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-29"
+   ]
+  },
+  {
+   "Issue Id": "US-29-T4",
+   "Parent Id": "US-29",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-29 LMS integration per section",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-29"
+   ]
+  },
+  {
+   "Issue Id": "US-30",
+   "Parent Id": "E5",
+   "Issue Type": "Story",
+   "Summary": "US-30 Multimedia learning content",
+   "Epic Name": "",
+   "Description": "As a lecturer, I want to publish documents, videos, audio, links and notes per week, so that students find all material in one place.\n\nAcceptance criteria:\n- Content has type and week; URL or text required (BR-37)\n- Only enrolled students and teachers can see content\n- Students are notified\n\nChange anticipation:\n- Anticipated change: New content types (H5P, SCORM)\n- Design response: content_type list extendable\n\nImplementation: learning_content\nBacklog id: US-30",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-30"
+   ]
+  },
+  {
+   "Issue Id": "US-30-T1",
+   "Parent Id": "US-30",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-30 Multimedia learning content",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-30"
+   ]
+  },
+  {
+   "Issue Id": "US-30-T2",
+   "Parent Id": "US-30",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-30 Multimedia learning content",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-30"
+   ]
+  },
+  {
+   "Issue Id": "US-30-T3",
+   "Parent Id": "US-30",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-30 Multimedia learning content",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-30"
+   ]
+  },
+  {
+   "Issue Id": "US-30-T4",
+   "Parent Id": "US-30",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-30 Multimedia learning content",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-30"
+   ]
+  },
+  {
+   "Issue Id": "US-31",
+   "Parent Id": "E5",
+   "Issue Type": "Story",
+   "Summary": "US-31 LMS export feed (API)",
+   "Epic Name": "",
+   "Description": "As a LMS connector, I want a JSON feed with content, assessments and roster, so that the external LMS stays in sync.\n\nAcceptance criteria:\n- GET /api/lms/sections/<id>/export returns section, lms, content, assessments, roster\n- Only teachers/registrar can read it\n\nChange anticipation:\n- Anticipated change: Different LMS payload formats\n- Design response: Stable JSON contract, adapters outside the core\n\nImplementation: /api/lms/sections/<id>/export\nBacklog id: US-31",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-31"
+   ]
+  },
+  {
+   "Issue Id": "US-31-T1",
+   "Parent Id": "US-31",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-31 LMS export feed (API)",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-31"
+   ]
+  },
+  {
+   "Issue Id": "US-31-T2",
+   "Parent Id": "US-31",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-31 LMS export feed (API)",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-31"
+   ]
+  },
+  {
+   "Issue Id": "US-31-T3",
+   "Parent Id": "US-31",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-31 LMS export feed (API)",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-31"
+   ]
+  },
+  {
+   "Issue Id": "US-31-T4",
+   "Parent Id": "US-31",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-31 LMS export feed (API)",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-31"
+   ]
+  },
+  {
+   "Issue Id": "US-32",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-32 Create assessments",
+   "Epic Name": "",
+   "Description": "As a lecturer, I want to create assignments, quizzes, midterms, finals and projects with max score, weight and due date, so that the course assessment plan is explicit.\n\nAcceptance criteria:\n- Total weight per section can never exceed 100% (BR-38)\n- Assessments can be draft or published\n- Custom attributes via EAV\n\nChange anticipation:\n- Anticipated change: Rubrics, late penalties\n- Design response: assessment is a hybrid EAV entity\n\nImplementation: /curriculum/sections/<id>/assessments/new\nBacklog id: US-32",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-32"
+   ]
+  },
+  {
+   "Issue Id": "US-32-T1",
+   "Parent Id": "US-32",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-32 Create assessments",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-32"
+   ]
+  },
+  {
+   "Issue Id": "US-32-T2",
+   "Parent Id": "US-32",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-32 Create assessments",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-32"
+   ]
+  },
+  {
+   "Issue Id": "US-32-T3",
+   "Parent Id": "US-32",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-32 Create assessments",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-32"
+   ]
+  },
+  {
+   "Issue Id": "US-32-T4",
+   "Parent Id": "US-32",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-32 Create assessments",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-32"
+   ]
+  },
+  {
+   "Issue Id": "US-33",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-33 Online auto-graded quizzes",
+   "Epic Name": "",
+   "Description": "As a lecturer, I want to build multiple-choice quizzes that are graded automatically, so that grading effort is reduced.\n\nAcceptance criteria:\n- Questions have points and options with one correct answer\n- Students submit once (BR-39); score is scaled to max score\n- Answers are stored for review\n\nChange anticipation:\n- Anticipated change: Other question types (true/false, short answer)\n- Design response: quiz_question/quiz_option tables are type-agnostic\n\nImplementation: /curriculum/assessments/<id>\nBacklog id: US-33",
+   "Priority": "High",
+   "Story Points": "8",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-33"
+   ]
+  },
+  {
+   "Issue Id": "US-33-T1",
+   "Parent Id": "US-33",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-33 Online auto-graded quizzes",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-33"
+   ]
+  },
+  {
+   "Issue Id": "US-33-T2",
+   "Parent Id": "US-33",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-33 Online auto-graded quizzes",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-33"
+   ]
+  },
+  {
+   "Issue Id": "US-33-T3",
+   "Parent Id": "US-33",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-33 Online auto-graded quizzes",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-33"
+   ]
+  },
+  {
+   "Issue Id": "US-33-T4",
+   "Parent Id": "US-33",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-33 Online auto-graded quizzes",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-33"
+   ]
+  },
+  {
+   "Issue Id": "US-34",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-34 Submit assignments online",
+   "Epic Name": "",
+   "Description": "As a student, I want to submit my work online, so that I do not need to hand in paper.\n\nAcceptance criteria:\n- Only enrolled students can submit (BR-41)\n- One submission per assessment\n\nChange anticipation:\n- Anticipated change: File uploads\n- Design response: content column can hold a link; file storage can be added\n\nImplementation: /curriculum/assessments/<id>\nBacklog id: US-34",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-34"
+   ]
+  },
+  {
+   "Issue Id": "US-34-T1",
+   "Parent Id": "US-34",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-34 Submit assignments online",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-34"
+   ]
+  },
+  {
+   "Issue Id": "US-34-T2",
+   "Parent Id": "US-34",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-34 Submit assignments online",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-34"
+   ]
+  },
+  {
+   "Issue Id": "US-34-T3",
+   "Parent Id": "US-34",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-34 Submit assignments online",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-34"
+   ]
+  },
+  {
+   "Issue Id": "US-34-T4",
+   "Parent Id": "US-34",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-34 Submit assignments online",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-34"
+   ]
+  },
+  {
+   "Issue Id": "US-35",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-35 Grade with feedback",
+   "Epic Name": "",
+   "Description": "As a lecturer or TA, I want to enter scores and written feedback, so that students know how to improve.\n\nAcceptance criteria:\n- Score cannot exceed max score (BR-40)\n- Grader and time recorded\n- TAs of the section can grade\n\nChange anticipation:\n- Anticipated change: Second marking\n- Design response: graded_by recorded; table can gain moderation fields\n\nImplementation: /curriculum/assessments/<id>/grade\nBacklog id: US-35",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-35"
+   ]
+  },
+  {
+   "Issue Id": "US-35-T1",
+   "Parent Id": "US-35",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-35 Grade with feedback",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-35"
+   ]
+  },
+  {
+   "Issue Id": "US-35-T2",
+   "Parent Id": "US-35",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-35 Grade with feedback",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-35"
+   ]
+  },
+  {
+   "Issue Id": "US-35-T3",
+   "Parent Id": "US-35",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-35 Grade with feedback",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-35"
+   ]
+  },
+  {
+   "Issue Id": "US-35-T4",
+   "Parent Id": "US-35",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-35 Grade with feedback",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-35"
+   ]
+  },
+  {
+   "Issue Id": "US-36",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-36 Secure grade release and viewing",
+   "Epic Name": "",
+   "Description": "As a student, I want to see my grades and feedback once released, so that I get feedback securely.\n\nAcceptance criteria:\n- Grades hidden until the lecturer releases them\n- A student only sees their own grades (403 otherwise)\n- Verified guardians can see their child's grades\n\nChange anticipation:\n- Anticipated change: Privacy regulations\n- Design response: Access centralised in services.can_view_student\n\nImplementation: /curriculum/grades\nBacklog id: US-36",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-36"
+   ]
+  },
+  {
+   "Issue Id": "US-36-T1",
+   "Parent Id": "US-36",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-36 Secure grade release and viewing",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-36"
+   ]
+  },
+  {
+   "Issue Id": "US-36-T2",
+   "Parent Id": "US-36",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-36 Secure grade release and viewing",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-36"
+   ]
+  },
+  {
+   "Issue Id": "US-36-T3",
+   "Parent Id": "US-36",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-36 Secure grade release and viewing",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-36"
+   ]
+  },
+  {
+   "Issue Id": "US-36-T4",
+   "Parent Id": "US-36",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-36 Secure grade release and viewing",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-36"
+   ]
+  },
+  {
+   "Issue Id": "US-37",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "US-37 Final grade computation",
+   "Epic Name": "",
+   "Description": "As a lecturer, I want to compute final percentages and letter grades, so that results are consistent.\n\nAcceptance criteria:\n- Only possible when weights total 100%\n- Letter from grade_scale; enrolment becomes completed\n- Students notified\n\nChange anticipation:\n- Anticipated change: Grade scale changes\n- Design response: grade_scale table\n\nImplementation: /curriculum/sections/<id>/finalize\nBacklog id: US-37",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "curriculum",
+    "sprint-2",
+    "us-37"
+   ]
+  },
+  {
+   "Issue Id": "US-37-T1",
+   "Parent Id": "US-37",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-37 Final grade computation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-37"
+   ]
+  },
+  {
+   "Issue Id": "US-37-T2",
+   "Parent Id": "US-37",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-37 Final grade computation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-37"
+   ]
+  },
+  {
+   "Issue Id": "US-37-T3",
+   "Parent Id": "US-37",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-37 Final grade computation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-37"
+   ]
+  },
+  {
+   "Issue Id": "US-37-T4",
+   "Parent Id": "US-37",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-37 Final grade computation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 2",
+   "Component": "Curriculum",
+   "Labels": [
+    "us-37"
+   ]
+  },
+  {
+   "Issue Id": "US-38",
+   "Parent Id": "E7",
+   "Issue Type": "Story",
+   "Summary": "US-38 Academic staff directory",
+   "Epic Name": "",
+   "Description": "As a student, parent or colleague, I want a directory of academic staff with contact info, office hours and courses, so that I know how and when to reach them.\n\nAcceptance criteria:\n- Search by name/title/e-mail and filter by department\n- Each card shows e-mail, phone, office, office hours, current courses\n- Students can request a meeting or send a message from the card\n\nChange anticipation:\n- Anticipated change: Public directory for external visitors\n- Design response: Directory query is read-only and can be exposed via API\n\nImplementation: /staff/directory\nBacklog id: US-38",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-38"
+   ]
+  },
+  {
+   "Issue Id": "US-38-T1",
+   "Parent Id": "US-38",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-38 Academic staff directory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-38"
+   ]
+  },
+  {
+   "Issue Id": "US-38-T2",
+   "Parent Id": "US-38",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-38 Academic staff directory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-38"
+   ]
+  },
+  {
+   "Issue Id": "US-38-T3",
+   "Parent Id": "US-38",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-38 Academic staff directory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-38"
+   ]
+  },
+  {
+   "Issue Id": "US-38-T4",
+   "Parent Id": "US-38",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-38 Academic staff directory",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-38"
+   ]
+  },
+  {
+   "Issue Id": "US-39",
+   "Parent Id": "E7",
+   "Issue Type": "Story",
+   "Summary": "US-39 Staff records",
+   "Epic Name": "",
+   "Description": "As a HR officer, I want to create and update staff records, so that the directory is accurate.\n\nAcceptance criteria:\n- New staff get a login and employee number\n- Staff type from lookup\n- Custom attributes via EAV\n\nChange anticipation:\n- Anticipated change: New HR fields (ORCID, LinkedIn)\n- Design response: Staff is a hybrid EAV entity\n\nImplementation: /staff/new\nBacklog id: US-39",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-39"
+   ]
+  },
+  {
+   "Issue Id": "US-39-T1",
+   "Parent Id": "US-39",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-39 Staff records",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-39"
+   ]
+  },
+  {
+   "Issue Id": "US-39-T2",
+   "Parent Id": "US-39",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-39 Staff records",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-39"
+   ]
+  },
+  {
+   "Issue Id": "US-39-T3",
+   "Parent Id": "US-39",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-39 Staff records",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-39"
+   ]
+  },
+  {
+   "Issue Id": "US-39-T4",
+   "Parent Id": "US-39",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-39 Staff records",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-39"
+   ]
+  },
+  {
+   "Issue Id": "US-40",
+   "Parent Id": "E7",
+   "Issue Type": "Story",
+   "Summary": "US-40 Manage office hours",
+   "Epic Name": "",
+   "Description": "As a professor or TA, I want to publish my weekly office hours, so that students know when to visit.\n\nAcceptance criteria:\n- Day 0-6, end after start (BR-50)\n- Only the staff member or HR can edit\n\nChange anticipation:\n- Anticipated change: Online office hours\n- Design response: location free text accepts links\n\nImplementation: /staff/<id>\nBacklog id: US-40",
+   "Priority": "High",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-40"
+   ]
+  },
+  {
+   "Issue Id": "US-40-T1",
+   "Parent Id": "US-40",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-40 Manage office hours",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-40"
+   ]
+  },
+  {
+   "Issue Id": "US-40-T2",
+   "Parent Id": "US-40",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-40 Manage office hours",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-40"
+   ]
+  },
+  {
+   "Issue Id": "US-40-T3",
+   "Parent Id": "US-40",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-40 Manage office hours",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-40"
+   ]
+  },
+  {
+   "Issue Id": "US-40-T4",
+   "Parent Id": "US-40",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-40 Manage office hours",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-40"
+   ]
+  },
+  {
+   "Issue Id": "US-41",
+   "Parent Id": "E7",
+   "Issue Type": "Story",
+   "Summary": "US-41 TA duty board",
+   "Epic Name": "",
+   "Description": "As a professor, I want to assign duties to the TAs of my sections and TAs to update their status, so that TA responsibilities are clear.\n\nAcceptance criteria:\n- Duty only for a TA assigned to that section (BR-51)\n- TA sees all duties and updates status\n- Instructor notified when done\n\nChange anticipation:\n- Anticipated change: Hour budgets per TA\n- Design response: hours column already stored\n\nImplementation: /staff/ta\nBacklog id: US-41",
+   "Priority": "Medium",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-41"
+   ]
+  },
+  {
+   "Issue Id": "US-41-T1",
+   "Parent Id": "US-41",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-41 TA duty board",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-41"
+   ]
+  },
+  {
+   "Issue Id": "US-41-T2",
+   "Parent Id": "US-41",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-41 TA duty board",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-41"
+   ]
+  },
+  {
+   "Issue Id": "US-41-T3",
+   "Parent Id": "US-41",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-41 TA duty board",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-41"
+   ]
+  },
+  {
+   "Issue Id": "US-41-T4",
+   "Parent Id": "US-41",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-41 TA duty board",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-41"
+   ]
+  },
+  {
+   "Issue Id": "US-42",
+   "Parent Id": "E8",
+   "Issue Type": "Story",
+   "Summary": "US-42 Performance reviews",
+   "Epic Name": "",
+   "Description": "As a HR officer, I want to record yearly reviews (teaching, research, service), so that staff performance is tracked.\n\nAcceptance criteria:\n- Scores 1-5; overall computed by the DB\n- One review per staff per period (BR-52)\n- No self-review (BR-53)\n- Overview with publications, PD hours and last score\n\nChange anticipation:\n- Anticipated change: New review dimensions\n- Design response: New dimensions can be EAV attributes on staff\n\nImplementation: /staff/performance\nBacklog id: US-42",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-42"
+   ]
+  },
+  {
+   "Issue Id": "US-42-T1",
+   "Parent Id": "US-42",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-42 Performance reviews",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-42"
+   ]
+  },
+  {
+   "Issue Id": "US-42-T2",
+   "Parent Id": "US-42",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-42 Performance reviews",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-42"
+   ]
+  },
+  {
+   "Issue Id": "US-42-T3",
+   "Parent Id": "US-42",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-42 Performance reviews",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-42"
+   ]
+  },
+  {
+   "Issue Id": "US-42-T4",
+   "Parent Id": "US-42",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-42 Performance reviews",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-42"
+   ]
+  },
+  {
+   "Issue Id": "US-43",
+   "Parent Id": "E8",
+   "Issue Type": "Story",
+   "Summary": "US-43 Publish faculty research",
+   "Epic Name": "",
+   "Description": "As a professor, I want to publish my publications, so that research is visible to the community.\n\nAcceptance criteria:\n- Publication type from lookup; DOI unique\n- Public list searchable; private drafts only visible to the author\n\nChange anticipation:\n- Anticipated change: Integration with ORCID/Scopus\n- Design response: DOI stored; ORCID on staff via EAV\n\nImplementation: /staff/research\nBacklog id: US-43",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-43"
+   ]
+  },
+  {
+   "Issue Id": "US-43-T1",
+   "Parent Id": "US-43",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-43 Publish faculty research",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-43"
+   ]
+  },
+  {
+   "Issue Id": "US-43-T2",
+   "Parent Id": "US-43",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-43 Publish faculty research",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-43"
+   ]
+  },
+  {
+   "Issue Id": "US-43-T3",
+   "Parent Id": "US-43",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-43 Publish faculty research",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-43"
+   ]
+  },
+  {
+   "Issue Id": "US-43-T4",
+   "Parent Id": "US-43",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-43 Publish faculty research",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-43"
+   ]
+  },
+  {
+   "Issue Id": "US-44",
+   "Parent Id": "E8",
+   "Issue Type": "Story",
+   "Summary": "US-44 Professional development",
+   "Epic Name": "",
+   "Description": "As a staff member, I want to plan and record training activities, so that my development is documented.\n\nAcceptance criteria:\n- Activities with provider, dates (end >= start), hours and status\n- HR sees all activities\n\nChange anticipation:\n- Anticipated change: Mandatory training plans\n- Design response: Status workflow extendable\n\nImplementation: /staff/development\nBacklog id: US-44",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-44"
+   ]
+  },
+  {
+   "Issue Id": "US-44-T1",
+   "Parent Id": "US-44",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-44 Professional development",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-44"
+   ]
+  },
+  {
+   "Issue Id": "US-44-T2",
+   "Parent Id": "US-44",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-44 Professional development",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-44"
+   ]
+  },
+  {
+   "Issue Id": "US-44-T3",
+   "Parent Id": "US-44",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-44 Professional development",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-44"
+   ]
+  },
+  {
+   "Issue Id": "US-44-T4",
+   "Parent Id": "US-44",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-44 Professional development",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-44"
+   ]
+  },
+  {
+   "Issue Id": "US-45",
+   "Parent Id": "E9",
+   "Issue Type": "Story",
+   "Summary": "US-45 Payroll self-service",
+   "Epic Name": "",
+   "Description": "As a staff member, I want to see my payroll history and payslips, so that I do not have to ask HR.\n\nAcceptance criteria:\n- Net = gross + allowances - deductions (DB generated)\n- Deductions <= gross + allowances (BR-55)\n- Staff can only open their own payslips\n\nChange anticipation:\n- Anticipated change: Tax rule changes\n- Design response: Payroll is calculated by HR system; UMS stores results\n\nImplementation: /staff/payroll\nBacklog id: US-45",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-45"
+   ]
+  },
+  {
+   "Issue Id": "US-45-T1",
+   "Parent Id": "US-45",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-45 Payroll self-service",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-45"
+   ]
+  },
+  {
+   "Issue Id": "US-45-T2",
+   "Parent Id": "US-45",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-45 Payroll self-service",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-45"
+   ]
+  },
+  {
+   "Issue Id": "US-45-T3",
+   "Parent Id": "US-45",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-45 Payroll self-service",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-45"
+   ]
+  },
+  {
+   "Issue Id": "US-45-T4",
+   "Parent Id": "US-45",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-45 Payroll self-service",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-45"
+   ]
+  },
+  {
+   "Issue Id": "US-46",
+   "Parent Id": "E9",
+   "Issue Type": "Story",
+   "Summary": "US-46 Import payroll from the HR system",
+   "Epic Name": "",
+   "Description": "As a HR officer, I want to import the monthly payroll export (CSV), so that payroll data is integrated without retyping.\n\nAcceptance criteria:\n- Valid lines are upserted per staff/period (BR-54)\n- Invalid lines are reported with line numbers, valid ones still imported\n- Records are marked source = hr_import\n\nChange anticipation:\n- Anticipated change: HR system will move to an API\n- Design response: Import isolated in one function; source column\n\nImplementation: /staff/payroll\nBacklog id: US-46",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-46"
+   ]
+  },
+  {
+   "Issue Id": "US-46-T1",
+   "Parent Id": "US-46",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-46 Import payroll from the HR system",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-46"
+   ]
+  },
+  {
+   "Issue Id": "US-46-T2",
+   "Parent Id": "US-46",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-46 Import payroll from the HR system",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-46"
+   ]
+  },
+  {
+   "Issue Id": "US-46-T3",
+   "Parent Id": "US-46",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-46 Import payroll from the HR system",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-46"
+   ]
+  },
+  {
+   "Issue Id": "US-46-T4",
+   "Parent Id": "US-46",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-46 Import payroll from the HR system",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-46"
+   ]
+  },
+  {
+   "Issue Id": "US-47",
+   "Parent Id": "E9",
+   "Issue Type": "Story",
+   "Summary": "US-47 Leave requests",
+   "Epic Name": "",
+   "Description": "As a staff member, I want to request leave and see my remaining balance, so that leave is managed transparently.\n\nAcceptance criteria:\n- Days computed by the DB; end >= start (BR-56)\n- Overlapping requests rejected (BR-57)\n- HR approves/rejects; no self-approval\n- Approval beyond yearly entitlement rejected (BR-58)\n\nChange anticipation:\n- Anticipated change: Leave policy changes\n- Design response: leave_type table holds entitlement\n\nImplementation: /staff/leave\nBacklog id: US-47",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-47"
+   ]
+  },
+  {
+   "Issue Id": "US-47-T1",
+   "Parent Id": "US-47",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-47 Leave requests",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-47"
+   ]
+  },
+  {
+   "Issue Id": "US-47-T2",
+   "Parent Id": "US-47",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-47 Leave requests",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-47"
+   ]
+  },
+  {
+   "Issue Id": "US-47-T3",
+   "Parent Id": "US-47",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-47 Leave requests",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-47"
+   ]
+  },
+  {
+   "Issue Id": "US-47-T4",
+   "Parent Id": "US-47",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-47 Leave requests",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-47"
+   ]
+  },
+  {
+   "Issue Id": "US-48",
+   "Parent Id": "E9",
+   "Issue Type": "Story",
+   "Summary": "US-48 Benefits",
+   "Epic Name": "",
+   "Description": "As a staff member, I want to view and enrol in benefits, so that I know what I am entitled to.\n\nAcceptance criteria:\n- Catalogue of benefits with provider\n- Enrol with coverage level or opt out\n- HR sees all enrolments\n\nChange anticipation:\n- Anticipated change: New benefits\n- Design response: benefit table\n\nImplementation: /staff/benefits\nBacklog id: US-48",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "staff",
+    "sprint-3",
+    "us-48"
+   ]
+  },
+  {
+   "Issue Id": "US-48-T1",
+   "Parent Id": "US-48",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-48 Benefits",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-48"
+   ]
+  },
+  {
+   "Issue Id": "US-48-T2",
+   "Parent Id": "US-48",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-48 Benefits",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-48"
+   ]
+  },
+  {
+   "Issue Id": "US-48-T3",
+   "Parent Id": "US-48",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-48 Benefits",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-48"
+   ]
+  },
+  {
+   "Issue Id": "US-48-T4",
+   "Parent Id": "US-48",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-48 Benefits",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 3",
+   "Component": "Staff",
+   "Labels": [
+    "us-48"
+   ]
+  },
+  {
+   "Issue Id": "US-49",
+   "Parent Id": "E10",
+   "Issue Type": "Story",
+   "Summary": "US-49 Link and verify parents",
+   "Epic Name": "",
+   "Description": "As a registrar, I want to link parent accounts to students and verify the relationship, so that only real guardians see student data.\n\nAcceptance criteria:\n- A parent can have several children and a child several guardians\n- Unverified links grant no access\n\nChange anticipation:\n- Anticipated change: Sponsors/guardians other than parents\n- Design response: relationship column + M:N table\n\nImplementation: /community/guardians\nBacklog id: US-49",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-49"
+   ]
+  },
+  {
+   "Issue Id": "US-49-T1",
+   "Parent Id": "US-49",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-49 Link and verify parents",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-49"
+   ]
+  },
+  {
+   "Issue Id": "US-49-T2",
+   "Parent Id": "US-49",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-49 Link and verify parents",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-49"
+   ]
+  },
+  {
+   "Issue Id": "US-49-T3",
+   "Parent Id": "US-49",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-49 Link and verify parents",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-49"
+   ]
+  },
+  {
+   "Issue Id": "US-49-T4",
+   "Parent Id": "US-49",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-49 Link and verify parents",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-49"
+   ]
+  },
+  {
+   "Issue Id": "US-50",
+   "Parent Id": "E10",
+   "Issue Type": "Story",
+   "Summary": "US-50 Parent portal: child progress",
+   "Epic Name": "",
+   "Description": "As a parent, I want to see my child's courses, teachers and progress, so that I can support my child.\n\nAcceptance criteria:\n- Only verified children are shown\n- Progress uses released grades only\n- Links to grades and transcript\n\nChange anticipation:\n- Anticipated change: Attendance and behaviour reports\n- Design response: Portal is composed of independent sections\n\nImplementation: /community/parent\nBacklog id: US-50",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-50"
+   ]
+  },
+  {
+   "Issue Id": "US-50-T1",
+   "Parent Id": "US-50",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-50 Parent portal: child progress",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-50"
+   ]
+  },
+  {
+   "Issue Id": "US-50-T2",
+   "Parent Id": "US-50",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-50 Parent portal: child progress",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-50"
+   ]
+  },
+  {
+   "Issue Id": "US-50-T3",
+   "Parent Id": "US-50",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-50 Parent portal: child progress",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-50"
+   ]
+  },
+  {
+   "Issue Id": "US-50-T4",
+   "Parent Id": "US-50",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-50 Parent portal: child progress",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-50"
+   ]
+  },
+  {
+   "Issue Id": "US-51",
+   "Parent Id": "E10",
+   "Issue Type": "Story",
+   "Summary": "US-51 Secure parent-teacher messaging",
+   "Epic Name": "",
+   "Description": "As a parent, I want to message my child's teachers, so that communication is easy and private.\n\nAcceptance criteria:\n- Parents can only contact teachers of their verified children (BR-62)\n- Only participants can read or post (BR-61)\n- Recipients are notified; unread counters\n\nChange anticipation:\n- Anticipated change: Translation, attachments\n- Design response: conversation/message model is channel-agnostic\n\nImplementation: /community/messages\nBacklog id: US-51",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-51"
+   ]
+  },
+  {
+   "Issue Id": "US-51-T1",
+   "Parent Id": "US-51",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-51 Secure parent-teacher messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-51"
+   ]
+  },
+  {
+   "Issue Id": "US-51-T2",
+   "Parent Id": "US-51",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-51 Secure parent-teacher messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-51"
+   ]
+  },
+  {
+   "Issue Id": "US-51-T3",
+   "Parent Id": "US-51",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-51 Secure parent-teacher messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-51"
+   ]
+  },
+  {
+   "Issue Id": "US-51-T4",
+   "Parent Id": "US-51",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-51 Secure parent-teacher messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-51"
+   ]
+  },
+  {
+   "Issue Id": "US-52",
+   "Parent Id": "E11",
+   "Issue Type": "Story",
+   "Summary": "US-52 Student-staff messaging",
+   "Epic Name": "",
+   "Description": "As a student, I want to message academic staff, so that I get answers to my questions.\n\nAcceptance criteria:\n- Students can start conversations with any academic staff\n- Threads with read status\n\nChange anticipation:\n- Anticipated change: Group conversations\n- Design response: conversation_participant supports N participants\n\nImplementation: /community/messages\nBacklog id: US-52",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-52"
+   ]
+  },
+  {
+   "Issue Id": "US-52-T1",
+   "Parent Id": "US-52",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-52 Student-staff messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-52"
+   ]
+  },
+  {
+   "Issue Id": "US-52-T2",
+   "Parent Id": "US-52",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-52 Student-staff messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-52"
+   ]
+  },
+  {
+   "Issue Id": "US-52-T3",
+   "Parent Id": "US-52",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-52 Student-staff messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-52"
+   ]
+  },
+  {
+   "Issue Id": "US-52-T4",
+   "Parent Id": "US-52",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-52 Student-staff messaging",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-52"
+   ]
+  },
+  {
+   "Issue Id": "US-53",
+   "Parent Id": "E11",
+   "Issue Type": "Story",
+   "Summary": "US-53 Request meetings with professors",
+   "Epic Name": "",
+   "Description": "As a student, I want to request a meeting slot shown next to the professor's office hours, so that I can get academic guidance.\n\nAcceptance criteria:\n- Request with topic, time, duration (10-180), mode\n- Only the professor confirms/declines/completes; both can cancel\n- Both parties are notified\n\nChange anticipation:\n- Anticipated change: Calendar integration\n- Design response: requested_start stored as ISO datetime\n\nImplementation: /community/meetings\nBacklog id: US-53",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-53"
+   ]
+  },
+  {
+   "Issue Id": "US-53-T1",
+   "Parent Id": "US-53",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-53 Request meetings with professors",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-53"
+   ]
+  },
+  {
+   "Issue Id": "US-53-T2",
+   "Parent Id": "US-53",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-53 Request meetings with professors",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-53"
+   ]
+  },
+  {
+   "Issue Id": "US-53-T3",
+   "Parent Id": "US-53",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-53 Request meetings with professors",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-53"
+   ]
+  },
+  {
+   "Issue Id": "US-53-T4",
+   "Parent Id": "US-53",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-53 Request meetings with professors",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-53"
+   ]
+  },
+  {
+   "Issue Id": "US-54",
+   "Parent Id": "E11",
+   "Issue Type": "Story",
+   "Summary": "US-54 Q&A and academic guidance forum",
+   "Epic Name": "",
+   "Description": "As a student, I want to ask questions per course or general guidance, so that everybody benefits from answers.\n\nAcceptance criteria:\n- Threads per course or general\n- Staff or author marks an accepted answer which resolves the thread (BR-63)\n\nChange anticipation:\n- Anticipated change: Moderation, voting\n- Design response: forum_post can gain a votes table\n\nImplementation: /community/forum\nBacklog id: US-54",
+   "Priority": "Medium",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-54"
+   ]
+  },
+  {
+   "Issue Id": "US-54-T1",
+   "Parent Id": "US-54",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-54 Q&A and academic guidance forum",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-54"
+   ]
+  },
+  {
+   "Issue Id": "US-54-T2",
+   "Parent Id": "US-54",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-54 Q&A and academic guidance forum",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-54"
+   ]
+  },
+  {
+   "Issue Id": "US-54-T3",
+   "Parent Id": "US-54",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-54 Q&A and academic guidance forum",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-54"
+   ]
+  },
+  {
+   "Issue Id": "US-54-T4",
+   "Parent Id": "US-54",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-54 Q&A and academic guidance forum",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-54"
+   ]
+  },
+  {
+   "Issue Id": "US-55",
+   "Parent Id": "E12",
+   "Issue Type": "Story",
+   "Summary": "US-55 Targeted announcements",
+   "Epic Name": "",
+   "Description": "As a registrar or lecturer, I want to post announcements to everyone, a role, a department or a course section, so that the right people are informed.\n\nAcceptance criteria:\n- Priority, pinning, scheduled publish and expiry (expiry after publish, BR-64)\n- Users only see announcements targeted to them\n- Lecturers can target only their own sections\n\nChange anticipation:\n- Anticipated change: New audiences (programs, year groups)\n- Design response: Audience columns nullable = wildcard; new column per dimension\n\nImplementation: /community/announcements\nBacklog id: US-55",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-55"
+   ]
+  },
+  {
+   "Issue Id": "US-55-T1",
+   "Parent Id": "US-55",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-55 Targeted announcements",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-55"
+   ]
+  },
+  {
+   "Issue Id": "US-55-T2",
+   "Parent Id": "US-55",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-55 Targeted announcements",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-55"
+   ]
+  },
+  {
+   "Issue Id": "US-55-T3",
+   "Parent Id": "US-55",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-55 Targeted announcements",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-55"
+   ]
+  },
+  {
+   "Issue Id": "US-55-T4",
+   "Parent Id": "US-55",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-55 Targeted announcements",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-55"
+   ]
+  },
+  {
+   "Issue Id": "US-56",
+   "Parent Id": "E12",
+   "Issue Type": "Story",
+   "Summary": "US-56 Events and deadlines calendar",
+   "Epic Name": "",
+   "Description": "As a member of the community, I want a calendar of events and important deadlines with RSVP, so that I never miss what matters.\n\nAcceptance criteria:\n- Categories from lookup; deadlines marked\n- RSVP going/interested/not going; capacity enforced (BR-66)\n- Custom attributes via EAV\n\nChange anticipation:\n- Anticipated change: Online events\n- Design response: Event is a hybrid EAV entity\n\nImplementation: /community/events\nBacklog id: US-56",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-56"
+   ]
+  },
+  {
+   "Issue Id": "US-56-T1",
+   "Parent Id": "US-56",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-56 Events and deadlines calendar",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-56"
+   ]
+  },
+  {
+   "Issue Id": "US-56-T2",
+   "Parent Id": "US-56",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-56 Events and deadlines calendar",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-56"
+   ]
+  },
+  {
+   "Issue Id": "US-56-T3",
+   "Parent Id": "US-56",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-56 Events and deadlines calendar",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-56"
+   ]
+  },
+  {
+   "Issue Id": "US-56-T4",
+   "Parent Id": "US-56",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-56 Events and deadlines calendar",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-56"
+   ]
+  },
+  {
+   "Issue Id": "US-57",
+   "Parent Id": "E12",
+   "Issue Type": "Story",
+   "Summary": "US-57 Urgent notifications",
+   "Epic Name": "",
+   "Description": "As a registrar, I want urgent announcements to notify every targeted user, so that critical information is seen immediately.\n\nAcceptance criteria:\n- Urgent announcements create notifications for the target audience\n\nChange anticipation:\n- Anticipated change: SMS/e-mail push\n- Design response: notification table as outbox\n\nImplementation: /community/announcements\nBacklog id: US-57",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "community",
+    "sprint-4",
+    "us-57"
+   ]
+  },
+  {
+   "Issue Id": "US-57-T1",
+   "Parent Id": "US-57",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-57 Urgent notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-57"
+   ]
+  },
+  {
+   "Issue Id": "US-57-T2",
+   "Parent Id": "US-57",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-57 Urgent notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-57"
+   ]
+  },
+  {
+   "Issue Id": "US-57-T3",
+   "Parent Id": "US-57",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-57 Urgent notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-57"
+   ]
+  },
+  {
+   "Issue Id": "US-57-T4",
+   "Parent Id": "US-57",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-57 Urgent notifications",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 4",
+   "Component": "Community",
+   "Labels": [
+    "us-57"
+   ]
+  },
+  {
+   "Issue Id": "US-58",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-58 CR-01 Room features",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want to record smart boards, wheelchair access and number of computers per room, so that lecturers can choose suitable rooms.\n\nAcceptance criteria:\n- Three new room attributes visible on forms, lists and filters\n- No DDL in the migration\n\nChange anticipation:\n- Anticipated change: More features later\n- Design response: EAV attributes (data-only migration 007)\n- Origin: change request CR-01 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-58",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-58",
+    "change-request",
+    "cr-01"
+   ]
+  },
+  {
+   "Issue Id": "US-58-T1",
+   "Parent Id": "US-58",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-01 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-58 CR-01 Room features",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-58"
+   ]
+  },
+  {
+   "Issue Id": "US-58-T2",
+   "Parent Id": "US-58",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-58 CR-01 Room features",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-58"
+   ]
+  },
+  {
+   "Issue Id": "US-58-T3",
+   "Parent Id": "US-58",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-58 CR-01 Room features",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-58"
+   ]
+  },
+  {
+   "Issue Id": "US-59",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-59 CR-02 Licence data",
+   "Epic Name": "",
+   "Description": "As a IT administrator, I want to store licence key (unique), expiry and asset tag on resources, so that licences are audited.\n\nAcceptance criteria:\n- license_key and asset_tag unique (EAV-06)\n- Expiry shown in resource list\n\nChange anticipation:\n- Anticipated change: Other asset data\n- Design response: EAV attributes\n- Origin: change request CR-02 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-59",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-59",
+    "change-request",
+    "cr-02"
+   ]
+  },
+  {
+   "Issue Id": "US-59-T1",
+   "Parent Id": "US-59",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-02 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-59 CR-02 Licence data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-59"
+   ]
+  },
+  {
+   "Issue Id": "US-59-T2",
+   "Parent Id": "US-59",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-59 CR-02 Licence data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-59"
+   ]
+  },
+  {
+   "Issue Id": "US-59-T3",
+   "Parent Id": "US-59",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-59 CR-02 Licence data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-59"
+   ]
+  },
+  {
+   "Issue Id": "US-60",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-60 CR-03 Medicine admission data",
+   "Epic Name": "",
+   "Description": "As a admissions officer, I want entrance-exam score (0-100) and interview date on applications, so that Medicine can select candidates.\n\nAcceptance criteria:\n- Fields on the public form and review page\n- Score range enforced by DB (EAV-05)\n\nChange anticipation:\n- Anticipated change: Other faculties' fields\n- Design response: EAV attributes\n- Origin: change request CR-03 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-60",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-60",
+    "change-request",
+    "cr-03"
+   ]
+  },
+  {
+   "Issue Id": "US-60-T1",
+   "Parent Id": "US-60",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-03 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-60 CR-03 Medicine admission data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-60"
+   ]
+  },
+  {
+   "Issue Id": "US-60-T2",
+   "Parent Id": "US-60",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-60 CR-03 Medicine admission data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-60"
+   ]
+  },
+  {
+   "Issue Id": "US-60-T3",
+   "Parent Id": "US-60",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-60 CR-03 Medicine admission data",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-60"
+   ]
+  },
+  {
+   "Issue Id": "US-61",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-61 CR-04 Course language & accreditation",
+   "Epic Name": "",
+   "Description": "As a accreditation officer, I want teaching language (select) and accreditation code per course, so that accreditation reports are possible.\n\nAcceptance criteria:\n- Language options English/Arabic/French\n- Shown in catalogue\n\nChange anticipation:\n- Anticipated change: More languages\n- Design response: EAV select attribute with options\n- Origin: change request CR-04 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-61",
+   "Priority": "Medium",
+   "Story Points": "2",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-61",
+    "change-request",
+    "cr-04"
+   ]
+  },
+  {
+   "Issue Id": "US-61-T1",
+   "Parent Id": "US-61",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-04 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-61 CR-04 Course language & accreditation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-61"
+   ]
+  },
+  {
+   "Issue Id": "US-61-T2",
+   "Parent Id": "US-61",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-61 CR-04 Course language & accreditation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-61"
+   ]
+  },
+  {
+   "Issue Id": "US-61-T3",
+   "Parent Id": "US-61",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-61 CR-04 Course language & accreditation",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-61"
+   ]
+  },
+  {
+   "Issue Id": "US-62",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-62 CR-05 ORCID & LinkedIn",
+   "Epic Name": "",
+   "Description": "As a HR officer, I want ORCID iD (validated, unique) and LinkedIn on staff, so that research profiles are linked.\n\nAcceptance criteria:\n- ORCID regex validated\n\nChange anticipation:\n- Anticipated change: Other identifiers\n- Design response: EAV with validation_regex\n- Origin: change request CR-05 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-62",
+   "Priority": "Low",
+   "Story Points": "1",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-62",
+    "change-request",
+    "cr-05"
+   ]
+  },
+  {
+   "Issue Id": "US-62-T1",
+   "Parent Id": "US-62",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-05 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-62 CR-05 ORCID & LinkedIn",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-62"
+   ]
+  },
+  {
+   "Issue Id": "US-62-T2",
+   "Parent Id": "US-62",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-62 CR-05 ORCID & LinkedIn",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-62"
+   ]
+  },
+  {
+   "Issue Id": "US-62-T3",
+   "Parent Id": "US-62",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-62 CR-05 ORCID & LinkedIn",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-62"
+   ]
+  },
+  {
+   "Issue Id": "US-63",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-63 CR-06 Student emergency contact & scholarship",
+   "Epic Name": "",
+   "Description": "As a registrar, I want emergency contact and scholarship flag on students, so that student welfare data is available.\n\nAcceptance criteria:\n- Fields on student form; scholarship visible in list\n\nChange anticipation:\n- Anticipated change: More welfare data\n- Design response: EAV attributes\n- Origin: change request CR-06 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-63",
+   "Priority": "Low",
+   "Story Points": "1",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-63",
+    "change-request",
+    "cr-06"
+   ]
+  },
+  {
+   "Issue Id": "US-63-T1",
+   "Parent Id": "US-63",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-06 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-63 CR-06 Student emergency contact & scholarship",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-63"
+   ]
+  },
+  {
+   "Issue Id": "US-63-T2",
+   "Parent Id": "US-63",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-63 CR-06 Student emergency contact & scholarship",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-63"
+   ]
+  },
+  {
+   "Issue Id": "US-63-T3",
+   "Parent Id": "US-63",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-63 CR-06 Student emergency contact & scholarship",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-63"
+   ]
+  },
+  {
+   "Issue Id": "US-64",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-64 CR-07 Online event link",
+   "Epic Name": "",
+   "Description": "As a event organiser, I want an online meeting link on events, so that hybrid events are possible.\n\nAcceptance criteria:\n- URL validated; shown as link on calendar\n\nChange anticipation:\n- Anticipated change: Streaming platforms\n- Design response: EAV url attribute\n- Origin: change request CR-07 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-64",
+   "Priority": "Low",
+   "Story Points": "1",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-64",
+    "change-request",
+    "cr-07"
+   ]
+  },
+  {
+   "Issue Id": "US-64-T1",
+   "Parent Id": "US-64",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-07 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-64 CR-07 Online event link",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-64"
+   ]
+  },
+  {
+   "Issue Id": "US-64-T2",
+   "Parent Id": "US-64",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-64 CR-07 Online event link",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-64"
+   ]
+  },
+  {
+   "Issue Id": "US-64-T3",
+   "Parent Id": "US-64",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-64 CR-07 Online event link",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-64"
+   ]
+  },
+  {
+   "Issue Id": "US-65",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-65 CR-08 Student clubs & lab safety inspections",
+   "Epic Name": "",
+   "Description": "As a student affairs / lab safety officer, I want registers for student clubs and lab safety inspections, so that these processes are digitised too.\n\nAcceptance criteria:\n- Two new entity types with attributes, generic screens and search\n- Zero tables created\n\nChange anticipation:\n- Anticipated change: More registers\n- Design response: Pure EAV entity types\n- Origin: change request CR-08 (see docs/04_Change_Anticipation.md)\n\nImplementation: /admin/records/student_club\nBacklog id: US-65",
+   "Priority": "Medium",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-65",
+    "change-request",
+    "cr-08"
+   ]
+  },
+  {
+   "Issue Id": "US-65-T1",
+   "Parent Id": "US-65",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-08 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-65 CR-08 Student clubs & lab safety inspections",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-65"
+   ]
+  },
+  {
+   "Issue Id": "US-65-T2",
+   "Parent Id": "US-65",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-65 CR-08 Student clubs & lab safety inspections",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-65"
+   ]
+  },
+  {
+   "Issue Id": "US-65-T3",
+   "Parent Id": "US-65",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-65 CR-08 Student clubs & lab safety inspections",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-65"
+   ]
+  },
+  {
+   "Issue Id": "US-66",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-66 CR-09 New room and resource types",
+   "Epic Name": "",
+   "Description": "As a facilities manager, I want 'Recording Studio' room type and 'Vehicle' resource type, so that new facilities can be managed.\n\nAcceptance criteria:\n- Values selectable in forms\n\nChange anticipation:\n- Anticipated change: More categories\n- Design response: Lookup rows\n- Origin: change request CR-09 (see docs/04_Change_Anticipation.md)\n\nImplementation: 007_change_requests.sql\nBacklog id: US-66",
+   "Priority": "Low",
+   "Story Points": "1",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-66",
+    "change-request",
+    "cr-09"
+   ]
+  },
+  {
+   "Issue Id": "US-66-T1",
+   "Parent Id": "US-66",
+   "Issue Type": "Sub-task",
+   "Summary": "Data-only migration for CR-09 (no DDL)",
+   "Epic Name": "",
+   "Description": "Sub-task of US-66 CR-09 New room and resource types",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-66"
+   ]
+  },
+  {
+   "Issue Id": "US-66-T2",
+   "Parent Id": "US-66",
+   "Issue Type": "Sub-task",
+   "Summary": "Verify attributes on forms, lists and filters",
+   "Epic Name": "",
+   "Description": "Sub-task of US-66 CR-09 New room and resource types",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-66"
+   ]
+  },
+  {
+   "Issue Id": "US-66-T3",
+   "Parent Id": "US-66",
+   "Issue Type": "Sub-task",
+   "Summary": "Automated test",
+   "Epic Name": "",
+   "Description": "Sub-task of US-66 CR-09 New room and resource types",
+   "Priority": "Low",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-66"
+   ]
+  },
+  {
+   "Issue Id": "US-67",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-67 REST API for integrations",
+   "Epic Name": "",
+   "Description": "As a integration developer, I want JSON endpoints for EAV, rooms, courses, grades, announcements and events, so that mobile apps and external systems can integrate.\n\nAcceptance criteria:\n- Authenticated JSON endpoints\n- EAV values can be read/updated with validation (400 on invalid)\n\nChange anticipation:\n- Anticipated change: Mobile app\n- Design response: Stable /api contract\n\nImplementation: app/modules/api.py\nBacklog id: US-67",
+   "Priority": "Medium",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-67"
+   ]
+  },
+  {
+   "Issue Id": "US-67-T1",
+   "Parent Id": "US-67",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-67 REST API for integrations",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-67"
+   ]
+  },
+  {
+   "Issue Id": "US-67-T2",
+   "Parent Id": "US-67",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-67 REST API for integrations",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-67"
+   ]
+  },
+  {
+   "Issue Id": "US-67-T3",
+   "Parent Id": "US-67",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-67 REST API for integrations",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-67"
+   ]
+  },
+  {
+   "Issue Id": "US-67-T4",
+   "Parent Id": "US-67",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-67 REST API for integrations",
+   "Priority": "Medium",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-67"
+   ]
+  },
+  {
+   "Issue Id": "US-68",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-68 Automated test suite",
+   "Epic Name": "",
+   "Description": "As a development team, I want automated tests for every business rule, the EAV model and every user story, so that regressions are caught by CI.\n\nAcceptance criteria:\n- Rule tests per BR/EAV rule\n- Workflow test per epic\n- Every page renders for every role\n\nChange anticipation:\n- Anticipated change: New rules\n- Design response: One test per rule convention\n\nImplementation: tests/\nBacklog id: US-68",
+   "Priority": "High",
+   "Story Points": "5",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-68"
+   ]
+  },
+  {
+   "Issue Id": "US-68-T1",
+   "Parent Id": "US-68",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-68 Automated test suite",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-68"
+   ]
+  },
+  {
+   "Issue Id": "US-68-T2",
+   "Parent Id": "US-68",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-68 Automated test suite",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-68"
+   ]
+  },
+  {
+   "Issue Id": "US-68-T3",
+   "Parent Id": "US-68",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-68 Automated test suite",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-68"
+   ]
+  },
+  {
+   "Issue Id": "US-68-T4",
+   "Parent Id": "US-68",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-68 Automated test suite",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-68"
+   ]
+  },
+  {
+   "Issue Id": "US-69",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "US-69 Documentation and release v1.0",
+   "Epic Name": "",
+   "Description": "As a stakeholder, I want user, architecture and process documentation, so that the system can be operated and evolved.\n\nAcceptance criteria:\n- README quick start\n- Backlog, sprint plans, change anticipation, DB architecture, EAV, Jira and teamwork docs\n\nChange anticipation:\n- Anticipated change: Docs drift\n- Design response: Backlog docs generated from scrum/backlog.py\n\nImplementation: docs/\nBacklog id: US-69",
+   "Priority": "High",
+   "Story Points": "3",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "platform",
+    "sprint-5",
+    "us-69"
+   ]
+  },
+  {
+   "Issue Id": "US-69-T1",
+   "Parent Id": "US-69",
+   "Issue Type": "Sub-task",
+   "Summary": "DB: tables, constraints/triggers and migration",
+   "Epic Name": "",
+   "Description": "Sub-task of US-69 Documentation and release v1.0",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-69"
+   ]
+  },
+  {
+   "Issue Id": "US-69-T2",
+   "Parent Id": "US-69",
+   "Issue Type": "Sub-task",
+   "Summary": "Backend: routes and service logic",
+   "Epic Name": "",
+   "Description": "Sub-task of US-69 Documentation and release v1.0",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-69"
+   ]
+  },
+  {
+   "Issue Id": "US-69-T3",
+   "Parent Id": "US-69",
+   "Issue Type": "Sub-task",
+   "Summary": "UI: templates and forms",
+   "Epic Name": "",
+   "Description": "Sub-task of US-69 Documentation and release v1.0",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-69"
+   ]
+  },
+  {
+   "Issue Id": "US-69-T4",
+   "Parent Id": "US-69",
+   "Issue Type": "Sub-task",
+   "Summary": "Tests: automated tests for acceptance criteria and rules",
+   "Epic Name": "",
+   "Description": "Sub-task of US-69 Documentation and release v1.0",
+   "Priority": "High",
+   "Story Points": "",
+   "Sprint": "UMS Sprint 5",
+   "Component": "Platform",
+   "Labels": [
+    "us-69"
+   ]
+  },
+  {
+   "Issue Id": "FB-01",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "FB-01 Single sign-on (SAML/OIDC) with the university identity provider",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: auth isolated in app/auth.py; users keyed by username/e-mail",
+   "Priority": "Low",
+   "Story Points": "8",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-02",
+   "Parent Id": "E13",
+   "Issue Type": "Story",
+   "Summary": "FB-02 Native mobile app for students and parents",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: REST API (US-67) already exposes the core data",
+   "Priority": "Low",
+   "Story Points": "13",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-03",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "FB-03 E-mail / SMS / push delivery of notifications",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: notification table acts as an outbox",
+   "Priority": "Low",
+   "Story Points": "5",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-04",
+   "Parent Id": "E2",
+   "Issue Type": "Story",
+   "Summary": "FB-04 Online tuition-fee payment",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: transcript_request/admission can reference a future payment table",
+   "Priority": "Low",
+   "Story Points": "13",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-05",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "FB-05 Attendance tracking per class session",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: booking + section + enrollment already link students to sessions",
+   "Priority": "Low",
+   "Story Points": "8",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-06",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "FB-06 Automatic timetable generation",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: rooms, capacities, sections and bookings are normalised inputs",
+   "Priority": "Low",
+   "Story Points": "13",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-07",
+   "Parent Id": "E0",
+   "Issue Type": "Story",
+   "Summary": "FB-07 Multi-language user interface (Arabic/English)",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: texts in templates; course language already stored via EAV",
+   "Priority": "Low",
+   "Story Points": "8",
+   "Sprint": "",
+   "Component": "Platform",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-08",
+   "Parent Id": "E1",
+   "Issue Type": "Story",
+   "Summary": "FB-08 Multi-campus support",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: building table can gain a campus_id via migration",
+   "Priority": "Low",
+   "Story Points": "5",
+   "Sprint": "",
+   "Component": "Facilities",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-09",
+   "Parent Id": "E4",
+   "Issue Type": "Story",
+   "Summary": "FB-09 Waiting lists for full sections",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: enrollment.status CHECK can gain 'waitlisted'",
+   "Priority": "Low",
+   "Story Points": "5",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  },
+  {
+   "Issue Id": "FB-10",
+   "Parent Id": "E6",
+   "Issue Type": "Story",
+   "Summary": "FB-10 File uploads for submissions and content",
+   "Epic Name": "",
+   "Description": "Anticipated future requirement (icebox).\n\nWhy the current design is ready: submission.content / learning_content.url can point to storage",
+   "Priority": "Low",
+   "Story Points": "5",
+   "Sprint": "",
+   "Component": "Curriculum",
+   "Labels": [
+    "icebox",
+    "change-anticipation"
+   ]
+  }
+ ]
+}

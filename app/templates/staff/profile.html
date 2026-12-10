@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_display %}{% block title %}{{ s.full_name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ s.full_name }} <small class="muted">{{ s.employee_number }}</small></h1><span class="spacer"></span>
+  {% if has_role('hr') %}<a class="btn secondary" href="{{ url_for('staff.staff_form', staff_id=s.id) }}">Edit</a>{% endif %}
+  <a class="btn secondary" href="{{ url_for('community.messages', to=s.user_id) }}">Message</a></div>
+<div class="grid-2">
+  <div>
+    <div class="card"><h2>Assigned courses</h2>
+      {% for c in sections %}<p><a href="{{ url_for('curriculum.section', section_id=c.section_id) }}"><b>{{ c.code }}</b> {{ c.title }}</a> — {{ c.role }} <span class="muted">{{ c.term }} · {{ c.schedule or '' }}</span></p>
+      {% else %}<p class="muted">No courses assigned.</p>{% endfor %}</div>
+    <div class="card"><h2>Research</h2>
+      {% for p in pubs %}<p><b>{{ p.title }}</b> <span class="muted">{{ p.ptype }}, {{ p.venue or '' }} {{ p.year }}</span>{% if p.doi %} · doi:{{ p.doi }}{% endif %}{% if not p.is_public %} <span class="badge">private</span>{% endif %}</p>
+      {% else %}<p class="muted">No publications listed.</p>{% endfor %}</div>
+  </div>
+  <div class="card">
+    <dl class="eav-display"><dt>Position</dt><dd>{{ s.title or s.staff_type }}</dd><dt>Type</dt><dd>{{ s.staff_type }}</dd><dt>Department</dt><dd>{{ s.dept or '—' }}</dd>
+      <dt>E-mail</dt><dd>{{ s.email }}</dd><dt>Phone</dt><dd>{{ s.phone or '—' }}</dd><dt>Office</dt><dd>{{ s.office_location or '—' }}</dd><dt>Hired</dt><dd>{{ s.hire_date or '—' }}</dd></dl>
+    <h3>Additional attributes <span class="tag">EAV</span></h3>{{ eav_display(extra) }}
+    <h3>Office hours</h3>
+    {% for h in hours %}<p>{{ days[h.day_of_week] }} {{ h.start_time }}–{{ h.end_time }} {{ h.location or '' }}
+      {% if can_manage %}<form method="post" action="{{ url_for('staff.office_hours', staff_id=s.id) }}" class="inline"><button class="small secondary" name="delete" value="{{ h.id }}">✕</button></form>{% endif %}</p>
+    {% else %}<p class="muted">None published.</p>{% endfor %}
+    {% if can_manage %}<form method="post" action="{{ url_for('staff.office_hours', staff_id=s.id) }}" class="inline">
+      <select name="day_of_week">{% for d in days %}<option value="{{ loop.index0 }}">{{ d }}</option>{% endfor %}</select>
+      <input type="time" name="start_time" required><input type="time" name="end_time" required><input name="location" placeholder="room" size="8"><button class="small">Add</button></form>{% endif %}
+  </div>
+</div>
+{% endblock %}

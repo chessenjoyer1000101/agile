@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Payslip {{ p.period }}{% endblock %}
+{% block content %}
+<p class="noprint"><button onclick="window.print()">🖨 Print</button></p>
+<div class="transcript"><h1>Payslip — {{ p.period }}</h1>
+<dl class="eav-display"><dt>Employee</dt><dd>{{ p.full_name }} ({{ p.employee_number }})</dd><dt>Position</dt><dd>{{ p.title or '' }}</dd><dt>Department</dt><dd>{{ p.dept or '—' }}</dd><dt>Paid on</dt><dd>{{ p.paid_on or 'pending' }}</dd></dl>
+<table><tr><td>Gross salary</td><td>{{ '%.2f'|format(p.gross) }}</td></tr><tr><td>Allowances</td><td>+ {{ '%.2f'|format(p.allowances) }}</td></tr>
+<tr><td>Deductions (tax, insurance, pension)</td><td>− {{ '%.2f'|format(p.deductions) }}</td></tr><tr><th>Net pay</th><th>{{ '%.2f'|format(p.net) }}</th></tr></table></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Faculty research{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Faculty research publications</h1><span class="spacer"></span><form class="inline"><input name="q" value="{{ q }}" placeholder="search title, author, venue"><button>Search</button></form></div>
+{% for p in rows %}<div class="card"><b>{{ p.title }}</b>{% if not p.is_public %} <span class="badge">private draft</span>{% endif %}<br>
+  <a href="{{ url_for('staff.profile', staff_id=p.staff_id) }}">{{ p.full_name }}</a> <span class="muted">({{ p.dept or '' }}) · {{ p.ptype }} · {{ p.venue or '' }} {{ p.year }}</span>
+  {% if p.doi %}· <a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">doi:{{ p.doi }}</a>{% endif %}{% if p.url %} · <a href="{{ p.url }}" target="_blank" rel="noopener">link</a>{% endif %}
+  {% if p.abstract %}<p><small>{{ p.abstract }}</small></p>{% endif %}</div>
+{% else %}<p class="muted">No publications.</p>{% endfor %}
+{% if g.staff %}<details class="card"><summary>Publish my research</summary><form method="post" class="stack">
+  <label><span>Title *</span><input name="title" required></label>
+  <div class="row"><label><span>Type</span><select name="pub_type_id">{% for t in types %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}</select></label>
+    <label><span>Venue</span><input name="venue"></label><label><span>Year *</span><input type="number" name="year" value="{{ year }}" required></label><label><span>DOI</span><input name="doi"></label></div>
+  <label><span>URL</span><input type="url" name="url"></label><label><span>Abstract</span><textarea name="abstract" rows="3"></textarea></label>
+  <label><input type="checkbox" name="is_public" value="1" checked> Public</label><button>Publish</button></form></details>{% endif %}
+{% endblock %}

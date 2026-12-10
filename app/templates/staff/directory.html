@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Staff directory{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Academic staff directory</h1><span class="spacer"></span>
+  {% if has_role('hr') %}<a class="btn" href="{{ url_for('staff.staff_form') }}">+ New staff member</a>{% endif %}</div>
+<form class="inline card"><input name="q" value="{{ q }}" placeholder="name, title, e-mail">
+  <select name="dept"><option value="">All departments</option>{% for d in departments %}<option value="{{ d.id }}" {% if d.id == dept %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+  <select name="scope"><option value="academic">Academic staff</option><option value="all" {% if request.args.get('scope') == 'all' %}selected{% endif %}>All staff</option></select><button>Search</button></form>
+<div class="grid">
+{% for s in rows %}
+  <div class="card"><h3><a href="{{ url_for('staff.profile', staff_id=s.id) }}">{{ s.full_name }}</a></h3>
+    <p class="muted">{{ s.title or s.staff_type }} · {{ s.dept or '' }}</p>
+    <p>✉ <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% if s.phone %}<br>☎ {{ s.phone }}{% endif %}{% if s.office_location %}<br>🚪 {{ s.office_location }}{% endif %}</p>
+    {% if hours[s.id] %}<p><b>Office hours</b><br>{% for h in hours[s.id] %}{{ days[h.day_of_week] }} {{ h.start_time }}–{{ h.end_time }}{{ ' @ ' ~ h.location if h.location }}<br>{% endfor %}</p>{% endif %}
+    {% if courses[s.id] %}<p><b>Courses this term</b><br>{% for c in courses[s.id] %}<a href="{{ url_for('curriculum.section', section_id=c.section_id) }}">{{ c.code }}</a> <small class="muted">{{ c.role }}</small>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    {% if g.student %}<a class="btn small" href="{{ url_for('community.meetings', to=s.user_id) }}">Request meeting</a> <a class="btn small secondary" href="{{ url_for('community.messages', to=s.user_id) }}">Message</a>{% endif %}
+  </div>
+{% else %}<p class="muted">No staff found.</p>{% endfor %}
+</div>
+{% endblock %}

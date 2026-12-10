@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}Staff{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ s.full_name if s else 'New staff member' }}</h1>
+<form method="post" class="stack card">
+  <div class="row">{% if not s %}<label><span>Username *</span><input name="username" required minlength="3"></label>{% endif %}
+    <label><span>Full name *</span><input name="full_name" required value="{{ s.full_name if s else '' }}"></label>
+    <label><span>E-mail *</span><input type="email" name="email" required value="{{ s.email if s else '' }}"></label>
+    <label><span>Phone</span><input name="phone" value="{{ s.phone if s and s.phone else '' }}"></label></div>
+  <div class="row"><label><span>Staff type *</span><select name="staff_type_id">{% for t in types %}<option value="{{ t.id }}" {% if s and s.staff_type_id == t.id %}selected{% endif %}>{{ t.label }}</option>{% endfor %}</select></label>
+    <label><span>Department</span><select name="department_id"><option value="">—</option>{% for d in departments %}<option value="{{ d.id }}" {% if s and s.department_id == d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+    <label><span>Title</span><input name="title" value="{{ s.title if s and s.title else '' }}"></label></div>
+  <div class="row"><label><span>Office</span><input name="office_location" value="{{ s.office_location if s and s.office_location else '' }}"></label>
+    <label><span>Hire date</span><input type="date" name="hire_date" value="{{ s.hire_date if s and s.hire_date else '' }}"></label></div>
+  <label><input type="checkbox" name="is_active" value="1" {% if not s or s.is_active %}checked{% endif %}> Active</label>
+  {{ eav_fields(attrs, values, errors) }}
+  <button>Save</button>
+</form>
+{% endblock %}

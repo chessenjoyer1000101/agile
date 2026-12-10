@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Meetings{% endblock %}
+{% block content %}
+<h1>Meetings with professors</h1>
+{% if g.student %}<div class="card"><h2>Request a meeting</h2><form method="post" class="stack">
+  <div class="row"><label><span>With</span><select name="staff_user_id">{% for s in staff %}<option value="{{ s.id }}" {% if s.id == to %}selected{% endif %}>{{ s.full_name }}{% if hours[s.id] %} — office hours: {% for h in hours[s.id] %}{{ days[h.day_of_week] }} {{ h.start_time }}-{{ h.end_time }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</option>{% endfor %}</select></label></div>
+  <div class="row"><label><span>Topic *</span><input name="topic" required></label><label><span>Preferred start *</span><input type="datetime-local" name="requested_start" required></label>
+    <label><span>Minutes</span><input type="number" name="duration_minutes" min="10" max="180" value="30"></label><label><span>Mode</span><select name="mode"><option>in_person</option><option>online</option></select></label></div>
+  <button>Send request</button></form></div>{% endif %}
+<div class="table-wrap"><table><tr><th>When</th><th>Student</th><th>Staff</th><th>Topic</th><th>Mode</th><th>Status</th><th>Note</th><th></th></tr>
+{% for m in rows %}<tr><td>{{ m.requested_start }}<br><small class="muted">{{ m.duration_minutes }} min</small></td><td>{{ m.student_name }}</td><td>{{ m.staff_name }}</td><td>{{ m.topic }}</td><td>{{ m.mode }}</td><td>{{ badge(m.status) }}</td><td>{{ m.response_note or '' }}</td>
+<td>{% if m.staff_user_id == g.user.id and m.status == 'requested' %}<form method="post" class="inline"><input type="hidden" name="meeting_id" value="{{ m.id }}"><input name="response_note" placeholder="note (optional)" size="14">
+  <button class="small ok" name="status" value="confirmed">Confirm</button><button class="small danger" name="status" value="declined">Decline</button></form>{% endif %}
+  {% if m.status in ('requested','confirmed') %}<form method="post" class="inline"><input type="hidden" name="meeting_id" value="{{ m.id }}"><button class="small secondary" name="status" value="cancelled">Cancel</button>
+  {% if m.staff_user_id == g.user.id and m.status == 'confirmed' %}<button class="small" name="status" value="completed">Done</button>{% endif %}</form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No meetings.</td></tr>{% endfor %}</table></div>
+{% endblock %}

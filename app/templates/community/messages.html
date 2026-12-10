@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Messages{% endblock %}
+{% block content %}
+<h1>Secure messages</h1>
+<div class="grid-2">
+  <div class="card"><h2>Conversations</h2>
+    {% for c in convs %}<p><a href="{{ url_for('community.conversation', conv_id=c.id) }}"><b>{{ c.subject }}</b></a> {% if c.unread %}<span class="badge b-urgent">{{ c.unread }} new</span>{% endif %}<br>
+      <small class="muted">{{ c.kind.replace('_',' ') }} · with {{ c.others }} · {{ c.last_at }}</small></p>
+    {% else %}<p class="muted">No conversations yet.</p>{% endfor %}</div>
+  <div class="card"><h2>New message</h2>
+    <form method="post" class="stack">
+      <label><span>To</span><select name="to_user" required>{% for c in contacts %}<option value="{{ c.id }}" {% if c.id == to %}selected{% endif %}>{{ c.full_name }} — {{ c.context }}</option>{% else %}<option value="">no contacts available</option>{% endfor %}</select></label>
+      {% if children %}<label><span>About child</span><select name="student_id">{% for ch in children %}<option value="{{ ch.id }}">{{ ch.full_name }}</option>{% endfor %}</select></label>{% endif %}
+      <label><span>Subject *</span><input name="subject" required></label><label><span>Message *</span><textarea name="body" rows="5" required></textarea></label>
+      <button>Send</button>
+      <p class="muted">{% if 'parent' in g.roles %}You can contact the teachers of your verified children.{% elif g.student %}You can contact any member of academic staff. For a face-to-face slot use <a href="{{ url_for('community.meetings') }}">meeting requests</a>.{% endif %}</p>
+    </form></div>
+</div>
+{% endblock %}

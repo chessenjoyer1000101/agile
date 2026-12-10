@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Forum{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Q&amp;A and academic guidance forum</h1><span class="spacer"></span>
+  <form class="inline"><select name="course" onchange="this.form.submit()"><option value="">All topics</option>{% for c in courses %}<option value="{{ c.id }}" {% if c.id == course_id %}selected{% endif %}>{{ c.code }}</option>{% endfor %}</select></form></div>
+<details class="card"><summary>Ask a question</summary><form method="post" class="stack">
+  <div class="row"><label><span>Title *</span><input name="title" required></label><label><span>Course</span><select name="course_id"><option value="">General academic guidance</option>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} {{ c.title }}</option>{% endfor %}</select></label></div>
+  <label><span>Question *</span><textarea name="body" rows="4" required></textarea></label><button>Post</button></form></details>
+<div class="table-wrap"><table><tr><th>Topic</th><th>Course</th><th>Asked by</th><th>Replies</th><th>Last activity</th><th></th></tr>
+{% for t in rows %}<tr><td><a href="{{ url_for('community.thread', thread_id=t.id) }}"><b>{{ t.title }}</b></a></td><td>{{ t.course or 'General' }}</td><td>{{ t.full_name }}</td><td>{{ t.replies }}</td><td>{{ t.last_at }}</td><td>{% if t.is_resolved %}{{ badge('resolved') }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No questions yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

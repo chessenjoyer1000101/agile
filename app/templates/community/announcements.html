@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Announcements{% endblock %}
+{% block content %}
+<h1>Announcements</h1>
+{% if can_post %}<details class="card"><summary>Post an announcement</summary><form method="post" class="stack">
+  <label><span>Title *</span><input name="title" required></label><label><span>Message *</span><textarea name="body" rows="4" required></textarea></label>
+  <div class="row"><label><span>Audience (role)</span><select name="audience_role"><option value="">Everyone</option>{% for r in roles %}<option value="{{ r.code }}">{{ r.name }}</option>{% endfor %}</select></label>
+    <label><span>Department</span><select name="department_id"><option value="">All</option>{% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></label>
+    <label><span>Course section</span><select name="section_id"><option value="">All</option>{% for s in sections %}<option value="{{ s.id }}">{{ s.code }}-{{ s.section_code }}</option>{% endfor %}</select></label>
+    <label><span>Priority</span><select name="priority"><option>normal</option><option>important</option><option>urgent</option></select></label></div>
+  <div class="row"><label><span>Publish at (optional)</span><input type="datetime-local" name="publish_at"></label><label><span>Expires at (optional)</span><input type="datetime-local" name="expires_at"></label></div>
+  <label><input type="checkbox" name="is_pinned" value="1"> Pin to top</label><button>Publish</button>
+  <p class="muted">Urgent announcements also create a notification for every targeted user.</p></form></details>{% endif %}
+{% for a in rows %}<div class="card ann {{ a.priority }}">
+  <b>{% if a.is_pinned %}📌 {% endif %}{{ a.title }}</b> {% if a.priority != 'normal' %}{{ badge(a.priority) }}{% endif %}
+  <span class="muted">— {{ a.author }} · {{ a.publish_at[:16] }} · to {{ a.audience_role or 'everyone' }}{{ ' / ' ~ a.dept if a.dept }}{{ ' / ' ~ a.course if a.course }}{% if a.expires_at %} · until {{ a.expires_at }}{% endif %}</span>
+  <p>{{ a.body }}</p>
+  {% if a.author_id == g.user.id or has_role() %}<form method="post" action="{{ url_for('community.announcement_delete', ann_id=a.id) }}"><button class="small secondary">Delete</button></form>{% endif %}
+</div>{% else %}<p class="muted">No announcements.</p>{% endfor %}
+{% endblock %}

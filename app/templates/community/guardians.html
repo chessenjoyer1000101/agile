@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Guardian links{% endblock %}
+{% block content %}
+<h1>Parent / guardian links</h1>
+<form method="post" class="inline card"><select name="parent_user_id">{% for p in parents %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}</select> is
+  <select name="relationship"><option>parent</option><option>guardian</option><option>sponsor</option></select> of
+  <select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.student_number }})</option>{% endfor %}</select><button>Link &amp; verify</button></form>
+<div class="table-wrap"><table><tr><th>Parent</th><th>Relationship</th><th>Student</th><th>Status</th><th></th></tr>
+{% for l in links %}<tr><td>{{ l.parent }}</td><td>{{ l.relationship }}</td><td>{{ l.student }} ({{ l.student_number }})</td><td>{{ badge('verified' if l.is_verified else 'pending') }}</td>
+<td>{% if not l.is_verified %}<form method="post"><button class="small" name="verify" value="{{ l.parent_user_id }}:{{ l.student_id }}">Verify</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -132,7 +132,7 @@ Change anticipation:
 Implementation: app/eav.py, 002_eav.sql
 Backlog id: US-05
 
-Owner: AbdulRahman AlSaeed",High,8,UMS Sprint 0,Platform,platform,sprint-0,us-05,owner-abdulrahman-alsaeed,,
+Owner: Ahmed Hesham",High,8,UMS Sprint 0,Platform,platform,sprint-0,us-05,owner-ahmed-hesham,,
 US-05-T1,US-05,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
 US-05-T2,US-05,Sub-task,Backend: routes and service logic,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
 US-05-T3,US-05,Sub-task,UI: templates and forms,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
@@ -151,7 +151,7 @@ Change anticipation:
 Implementation: /admin/eav/<type>
 Backlog id: US-06
 
-Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-06,owner-abdulrahman-alsaeed,,
+Owner: Ahmed Hesham",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-06,owner-ahmed-hesham,,
 US-06-T1,US-06,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
 US-06-T2,US-06,Sub-task,Backend: routes and service logic,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
 US-06-T3,US-06,Sub-task,UI: templates and forms,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
@@ -170,7 +170,7 @@ Change anticipation:
 Implementation: /admin/records/<type>
 Backlog id: US-07
 
-Owner: AbdulRahman AlSaeed",Medium,5,UMS Sprint 0,Platform,platform,sprint-0,us-07,owner-abdulrahman-alsaeed,,
+Owner: Ahmed Hesham",Medium,5,UMS Sprint 0,Platform,platform,sprint-0,us-07,owner-ahmed-hesham,,
 US-07-T1,US-07,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
 US-07-T2,US-07,Sub-task,Backend: routes and service logic,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
 US-07-T3,US-07,Sub-task,UI: templates and forms,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
@@ -1023,7 +1023,7 @@ Change anticipation:
 Implementation: /community/messages
 Backlog id: US-52
 
-Owner: Ahmed Hesham",High,3,UMS Sprint 4,Community,community,sprint-4,us-52,owner-ahmed-hesham,,
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 4,Community,community,sprint-4,us-52,owner-abdulrahman-alsaeed,,
 US-52-T1,US-52,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
 US-52-T2,US-52,Sub-task,Backend: routes and service logic,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
 US-52-T3,US-52,Sub-task,UI: templates and forms,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
@@ -1042,7 +1042,7 @@ Change anticipation:
 Implementation: /community/meetings
 Backlog id: US-53
 
-Owner: Ahmed Hesham",High,5,UMS Sprint 4,Community,community,sprint-4,us-53,owner-ahmed-hesham,,
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 4,Community,community,sprint-4,us-53,owner-abdulrahman-alsaeed,,
 US-53-T1,US-53,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
 US-53-T2,US-53,Sub-task,Backend: routes and service logic,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
 US-53-T3,US-53,Sub-task,UI: templates and forms,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
@@ -1060,7 +1060,7 @@ Change anticipation:
 Implementation: /community/forum
 Backlog id: US-54
 
-Owner: Ahmed Hesham",Medium,5,UMS Sprint 4,Community,community,sprint-4,us-54,owner-ahmed-hesham,,
+Owner: AbdulRahman AlSaeed",Medium,5,UMS Sprint 4,Community,community,sprint-4,us-54,owner-abdulrahman-alsaeed,,
 US-54-T1,US-54,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
 US-54-T2,US-54,Sub-task,Backend: routes and service logic,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
 US-54-T3,US-54,Sub-task,UI: templates and forms,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,

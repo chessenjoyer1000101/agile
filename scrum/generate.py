@@ -101,9 +101,8 @@ def sprint_plans_md():
         out += [f"## {sp['name']} ({sp['start']} -> {sp['end']})", "", f"**Sprint goal:** {sp['goal']}", "",
                 f"**Capacity:** {sp['capacity']} pts (incl. ~15% buffer for change requests and bugs) · **Committed:** {pts} pts", "",
                 "### Sprint backlog", "", "| ID | Story | Pts | Owner | Tasks | Status |", "|---|---|---|---|---|---|"]
-        owners = B.OWNERS
         for s in stories:
-            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {owners[s['epic']]} | {len(default_tasks(s))} | Done |")
+            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {B.owner(s)} | {len(default_tasks(s))} | Done |")
         days = working_days(sp["start"])
         out += ["", "### Burndown (ideal remaining story points per day)", "", "| Day | " + " | ".join(d.strftime("%d %b") for d in days) + " |",
                 "|---" * (len(days) + 1) + "|",
@@ -125,15 +124,15 @@ def jira_rows():
                      "Labels": [e["module"].lower(), "epic"]})
     for s in B.STORIES:
         labels = [EPIC[s["epic"]]["module"].lower(), f"sprint-{s['sprint']}", s["id"].lower(),
-                  "owner-" + B.OWNERS[s["epic"]].lower().replace(" ", "-")]
+                  "owner-" + B.owner(s).lower().replace(" ", "-")]
         if s.get("cr"):
             labels += ["change-request", s["cr"].lower()]
         rows.append({"Issue Id": s["id"], "Parent Id": s["epic"], "Issue Type": "Story", "Summary": f"{s['id']} {s['title']}",
-                     "Epic Name": "", "Description": story_text(s) + f"\n\nOwner: {B.OWNERS[s['epic']]}", "Owner": B.OWNERS[s["epic"]], "Priority": PRIORITY[s["priority"]],
+                     "Epic Name": "", "Description": story_text(s) + f"\n\nOwner: {B.owner(s)}", "Owner": B.owner(s), "Priority": PRIORITY[s["priority"]],
                      "Story Points": str(s["points"]), "Sprint": SPRINT[s["sprint"]]["name"], "Component": EPIC[s["epic"]]["module"],
                      "Labels": labels})
         for i, t in enumerate(default_tasks(s), start=1):
-            rows.append({"Issue Id": f"{s['id']}-T{i}", "Parent Id": s["id"], "Issue Type": "Sub-task", "Summary": t, "Owner": B.OWNERS[s["epic"]],
+            rows.append({"Issue Id": f"{s['id']}-T{i}", "Parent Id": s["id"], "Issue Type": "Sub-task", "Summary": t, "Owner": B.owner(s),
                          "Epic Name": "", "Description": f"Sub-task of {s['id']} {s['title']}", "Priority": PRIORITY[s["priority"]],
                          "Story Points": "", "Sprint": SPRINT[s["sprint"]]["name"], "Component": EPIC[s["epic"]]["module"],
                          "Labels": [s["id"].lower()]})

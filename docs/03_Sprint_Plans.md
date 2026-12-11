@@ -258,7 +258,7 @@ _Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)
 
 ### Sprint Review
 
-All 9 change requests delivered as data-only migration 007 (zero DDL). 49 automated tests green in CI. v1.0 released to stakeholders.
+All 9 change requests delivered as data-only migration 007 (zero DDL). 50 automated tests green in CI. v1.0 released to stakeholders.
 
 ### Retrospective
 

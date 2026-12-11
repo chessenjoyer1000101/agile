@@ -50,7 +50,7 @@ Review and retrospective outcomes for every sprint are in [03_Sprint_Plans.md](0
 
 | Need | Tool |
 |---|---|
-| Backlog, sprints, burndown | Jira (project SCRUM) |
+| Backlog, sprints, burndown | Jira project SCRUM: https://chessaccountako1.atlassian.net/jira/software/projects/SCRUM/boards/1 |
 | Code, reviews, CI | GitHub repository + Actions |
 | Chat / quick questions | Team channel (Slack/Teams/WhatsApp) |
 | Documentation | `docs/` in the repository (versioned with the code) |

@@ -109,6 +109,40 @@ def room_detail(room_id):
                            extra=eav.get_display("room", room_id), history=eav.history("room", room_id))
 
 
+@bp.route("/usage")
+@roles_required("facilities")
+def usage():
+    """Room & lab usage report: approved booked hours vs. teaching hours available (Mon-Fri 08:00-20:00)."""
+    today = datetime.now().date()
+    try:
+        start = datetime.fromisoformat(request.args.get("from") or str(today - timedelta(days=30))).date()
+        end = datetime.fromisoformat(request.args.get("to") or str(today + timedelta(days=30))).date()
+    except ValueError:
+        flash("Invalid date range.", "error")
+        return redirect(url_for("facilities.usage"))
+    if end < start:
+        start, end = end, start
+    lo, hi = f"{start} 00:00", f"{end + timedelta(days=1)} 00:00"
+    weekdays = sum(1 for i in range((end - start).days + 1) if (start + timedelta(days=i)).weekday() < 5)
+    available = weekdays * 12.0
+    rows = query(
+        "SELECT r.id, r.code, r.name, r.capacity, l.label AS room_type, b.name AS building,"
+        " COUNT(bk.id) AS bookings,"
+        " COALESCE(SUM((julianday(MIN(bk.end_at, ?)) - julianday(MAX(bk.start_at, ?))) * 24), 0) AS hours,"
+        " COALESCE(AVG(bk.attendees * 1.0 / r.capacity), 0) AS occupancy,"
+        " (SELECT COUNT(*) FROM maintenance_request m WHERE m.room_id = r.id AND m.status NOT IN ('resolved','closed')) AS open_issues"
+        " FROM room r JOIN lookup l ON l.id = r.room_type_id JOIN building b ON b.id = r.building_id"
+        " LEFT JOIN booking bk ON bk.room_id = r.id AND bk.status = 'approved' AND bk.start_at < ? AND bk.end_at > ?"
+        " WHERE r.is_active = 1 GROUP BY r.id ORDER BY hours DESC, r.code", (hi, lo, hi, lo))
+    purposes = query(
+        "SELECT l.label, COUNT(*) AS n, SUM((julianday(MIN(bk.end_at, ?)) - julianday(MAX(bk.start_at, ?))) * 24) AS hours"
+        " FROM booking bk JOIN lookup l ON l.id = bk.purpose_id WHERE bk.status = 'approved' AND bk.start_at < ? AND bk.end_at > ?"
+        " GROUP BY l.label ORDER BY hours DESC", (hi, lo, hi, lo))
+    total = sum(r["hours"] for r in rows)
+    return render_template("facilities/usage.html", rows=rows, purposes=purposes, start=start, end=end,
+                           available=available, total=total)
+
+
 # =========================================================================
 # Bookings
 # =========================================================================

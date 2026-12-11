@@ -61,7 +61,7 @@ Priorities use MoSCoW (Must / Should / Could) and map to Jira priorities High / 
 | US-11 | Room and lab catalogue | E1 | 1 | 3 | Must | Done |
 | US-12 | Room availability search | E1 | 1 | 5 | Must | Done |
 | US-13 | Reserve rooms for classes and events | E1 | 1 | 8 | Must | Done |
-| US-14 | Booking approval workflow | E1 | 1 | 3 | Should | Done |
+| US-14 | Booking approval workflow and usage tracking | E1 | 1 | 3 | Should | Done |
 | US-15 | Report and track maintenance issues | E1 | 1 | 5 | Must | Done |
 | US-16 | Student records management | E2 | 1 | 5 | Must | Done |
 | US-17 | Online admission application | E2 | 1 | 5 | Must | Done |
@@ -646,7 +646,7 @@ _Scheduling, booking and tracking usage of classrooms and labs: availability, re
 
 **Implemented in:** `/facilities/bookings/new`
 
-#### US-14 · Booking approval workflow
+#### US-14 · Booking approval workflow and usage tracking
 
 **Sprint** 1 · **Points** 3 · **Priority** Should
 
@@ -657,6 +657,7 @@ _Scheduling, booking and tracking usage of classrooms and labs: availability, re
 - [x] Pending bookings can be approved/rejected by Facilities
 - [x] The requester is notified of the decision
 - [x] Cancelled bookings free the slot
+- [x] Facilities sees a usage report per room for a date range: bookings, hours booked, utilisation and occupancy
 
 **Change anticipation**
 
@@ -665,7 +666,7 @@ _Scheduling, booking and tracking usage of classrooms and labs: availability, re
 
 **Tasks:** DB: tables, constraints/triggers and migration; Backend: routes and service logic; UI: templates and forms; Tests: automated tests for acceptance criteria and rules
 
-**Implemented in:** `/facilities/bookings`
+**Implemented in:** `/facilities/bookings, /facilities/usage`
 
 #### US-15 · Report and track maintenance issues
 

@@ -16,6 +16,7 @@
       <a href="{{ url_for('facilities.bookings') }}">Bookings</a>
       <a href="{{ url_for('facilities.maintenance') }}">Maintenance</a>
       <a href="{{ url_for('facilities.resources') }}">Resources</a>
+      {% if has_role('facilities') %}<a href="{{ url_for('facilities.usage') }}">Usage report</a>{% endif %}
       {% if has_role('registrar') %}
       <hr><a href="{{ url_for('facilities.students') }}">Student records</a>
       <a href="{{ url_for('facilities.admissions') }}">Admissions</a>

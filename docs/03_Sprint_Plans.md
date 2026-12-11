@@ -75,7 +75,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 | US-11 | Room and lab catalogue | 3 | Galal Soheib | 4 | Done |
 | US-12 | Room availability search | 5 | Galal Soheib | 4 | Done |
 | US-13 | Reserve rooms for classes and events | 8 | Galal Soheib | 4 | Done |
-| US-14 | Booking approval workflow | 3 | Galal Soheib | 4 | Done |
+| US-14 | Booking approval workflow and usage tracking | 3 | Galal Soheib | 4 | Done |
 | US-15 | Report and track maintenance issues | 5 | Galal Soheib | 4 | Done |
 | US-16 | Student records management | 5 | Galal Soheib | 4 | Done |
 | US-17 | Online admission application | 5 | Galal Soheib | 4 | Done |

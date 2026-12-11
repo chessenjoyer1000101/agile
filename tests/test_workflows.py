@@ -30,6 +30,19 @@ def test_room_booking_flow(as_user, conn):
     assert b"M-MR1" not in r.data and b"M-101" in r.data
 
 
+def test_room_usage_report(as_user, conn):
+    c = as_user("facilities")
+    room = q(conn, "SELECT id FROM room WHERE code='M-201'")[0]
+    purpose = q(conn, "SELECT id FROM lookup WHERE category='booking_purpose' AND code='meeting'")[0]
+    c.post("/facilities/bookings/new", data={"room_id": room, "title": "Usage check", "purpose_id": purpose,
+           "attendees": 100, "start_at": future(3, 9), "end_at": future(3, 12), "repeat_weeks": 1})
+    conn.execute("UPDATE booking SET status='approved' WHERE title='Usage check'")
+    conn.commit()
+    r = c.get("/facilities/usage")
+    assert r.status_code == 200 and b"M-201" in r.data and b"Hours by purpose" in r.data
+    assert as_user("student.sara").get("/facilities/usage").status_code == 403
+
+
 def test_maintenance_flow(as_user, conn):
     c = as_user("prof.nour")
     room = q(conn, "SELECT id FROM room WHERE code='M-101'")[0]

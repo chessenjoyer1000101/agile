@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block title %}Room usage{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Room &amp; lab usage <small class="muted">{{ start }} → {{ end }}</small></h1></div>
+<div class="card">
+  <form method="get" class="inline">
+    <span class="muted">From</span> <input type="date" name="from" value="{{ start }}">
+    <span class="muted">to</span> <input type="date" name="to" value="{{ end }}">
+    <button>Show</button> <a href="{{ url_for('facilities.usage') }}">reset</a>
+  </form>
+  <p class="muted" style="margin:.6rem 0 0">Utilisation = approved booked hours ÷ {{ '%.0f'|format(available) }} teaching hours available per room
+    (Mon–Fri, 08:00–20:00). Occupancy = average attendees ÷ room capacity. Total booked: <b>{{ '%.1f'|format(total) }} h</b>.</p>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>Room</th><th>Type</th><th>Building</th><th>Capacity</th><th>Bookings</th><th>Hours booked</th><th>Utilisation</th><th>Avg occupancy</th><th>Open issues</th></tr>
+  {% for r in rows %}{% set u = (r.hours / available * 100) if available else 0 %}
+  <tr><td><a href="{{ url_for('facilities.room_detail', room_id=r.id) }}"><b>{{ r.code }}</b></a> {{ r.name }}</td>
+    <td>{{ r.room_type }}</td><td>{{ r.building }}</td><td>{{ r.capacity }}</td><td>{{ r.bookings }}</td>
+    <td>{{ '%.1f'|format(r.hours) }}</td>
+    <td style="min-width:150px">{{ '%.1f'|format(u) }}%<div class="progress"><i style="width:{{ [u, 100]|min }}%"></i></div></td>
+    <td>{{ '%.0f'|format(r.occupancy * 100) }}%</td>
+    <td>{% if r.open_issues %}<span class="badge b-open">{{ r.open_issues }} open</span>{% else %}—{% endif %}</td></tr>
+  {% else %}<tr><td colspan="9" class="muted">No active rooms.</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Hours by purpose</h2>
+  {% if purposes %}<table>
+  <tr><th>Purpose</th><th>Bookings</th><th>Hours</th></tr>
+  {% for p in purposes %}<tr><td>{{ p.label }}</td><td>{{ p.n }}</td><td>{{ '%.1f'|format(p.hours) }}</td></tr>{% endfor %}
+  </table>{% else %}<p class="muted">No approved bookings in this period.</p>{% endif %}
+</div>
+{% endblock %}

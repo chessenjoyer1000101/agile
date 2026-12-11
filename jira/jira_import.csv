@@ -289,25 +289,26 @@ US-13-T1,US-13,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-ta
 US-13-T2,US-13,Sub-task,Backend: routes and service logic,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
 US-13-T3,US-13,Sub-task,UI: templates and forms,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
 US-13-T4,US-13,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
-US-14,E1,Story,US-14 Booking approval workflow,,"As a facilities manager, I want to approve or reject pending bookings and requesters to cancel their own, so that space usage is controlled.
+US-14,E1,Story,US-14 Booking approval workflow and usage tracking,,"As a facilities manager, I want to approve or reject pending bookings and requesters to cancel their own, so that space usage is controlled.
 
 Acceptance criteria:
 - Pending bookings can be approved/rejected by Facilities
 - The requester is notified of the decision
 - Cancelled bookings free the slot
+- Facilities sees a usage report per room for a date range: bookings, hours booked, utilisation and occupancy
 
 Change anticipation:
 - Anticipated change: Approval rules per room type
 - Design response: Status with CHECK; approval logic in one function
 
-Implementation: /facilities/bookings
+Implementation: /facilities/bookings, /facilities/usage
 Backlog id: US-14
 
 Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-14,owner-galal-soheib,,
-US-14-T1,US-14,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
-US-14-T2,US-14,Sub-task,Backend: routes and service logic,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
-US-14-T3,US-14,Sub-task,UI: templates and forms,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
-US-14-T4,US-14,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T1,US-14,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T2,US-14,Sub-task,Backend: routes and service logic,,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T3,US-14,Sub-task,UI: templates and forms,,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T4,US-14,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
 US-15,E1,Story,US-15 Report and track maintenance issues,,"As a room user, I want to report a problem in a room and follow its resolution, so that rooms are kept in working order.
 
 Acceptance criteria:

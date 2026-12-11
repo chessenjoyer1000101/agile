@@ -75,10 +75,11 @@ R = responsible, A = accountable, C = consulted, I = informed.
 
 ## 7. Contribution log
 
-Fill this in at the end of each sprint (story points completed per member, from Jira). It gives evidence of balanced teamwork.
+Story points of the stories each member owned, taken from the backlog (`scrum/backlog.py`, `OWNERS`). Sprint 5 (28 pts: change requests, REST API and release) was shared by all three.
 
-| Member | S0 | S1 | S2 | S3 | S4 | S5 | Total | Reviews done |
-|---|---|---|---|---|---|---|---|---|
-| AbdulRahman AlSaeed (PO) | | | | | | | | |
-| Galal Shoeib (SM) | | | | | | | | |
-| Ahmed Hesham | | | | | | | | |
+| Member | S0 | S1 | S2 | S3 | S4 | S5 | Owned total |
+|---|---|---|---|---|---|---|---|
+| AbdulRahman AlSaeed (PO) | 40 | - | - | 42 | - | shared | 82 |
+| Galal Shoeib (SM) | - | 58 | - | - | 12 | shared | 70 |
+| Ahmed Hesham | - | - | 57 | - | 26 | shared | 83 |
+| **Team** | 40 | 58 | 57 | 42 | 38 | 28 | **263** |

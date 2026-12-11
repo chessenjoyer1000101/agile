@@ -22,7 +22,7 @@ The database side of change anticipation is described in [05_Database_Architectu
 | **Sprint Review as change intake** | Every review ends by asking stakeholders: "what would you change?" Answers become change requests (CR-xx) with impact analysis. |
 | **Continuous refinement** | Weekly refinement re-orders the backlog. Items keep a backlog id (US-xx), so history stays traceable even when they are re-prioritised. |
 | **Small, vertical stories** | Stories are ≤ 8 points and vertical (DB + backend + UI + tests), so each can be re-planned on its own. |
-| **Automated tests as a change safety-net** | 48 tests, one per rule and story, run in CI. A change that breaks an earlier story is caught immediately. |
+| **Automated tests as a change safety-net** | 49 tests, one per rule and story, run in CI. A change that breaks an earlier story is caught immediately. |
 
 ## 2. Volatility assessment
 

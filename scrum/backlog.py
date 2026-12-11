@@ -51,7 +51,7 @@ SPRINTS = [
                "action": "Write acceptance criteria as Given/When/Then for all rule-heavy stories."}},
     {"id": 5, "name": "UMS Sprint 5", "start": "2026-12-07", "end": "2026-12-18", "capacity": 32,
      "goal": "Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.",
-     "review": "All 9 change requests delivered as data-only migration 007 (zero DDL). 48 automated tests green in CI. v1.0 released to stakeholders.",
+     "review": "All 9 change requests delivered as data-only migration 007 (zero DDL). 49 automated tests green in CI. v1.0 released to stakeholders.",
      "retro": {"well": "Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.", "improve": "Documentation was left to the end.",
                "action": "For the next release add docs to the Definition of Done of every story."}},
 ]

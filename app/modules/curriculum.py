@@ -35,10 +35,17 @@ def catalog():
         sql += " AND (c.code LIKE ? OR c.title LIKE ?)"
         params += [f"%{q}%", f"%{q}%"]
     rows = query(sql + " ORDER BY c.code", params)
+    if request.args.get("attr") and request.args.get("val"):
+        try:
+            ids = set(eav.search("course", request.args["attr"], request.args.get("op", "eq"), request.args["val"]))
+            rows = [r for r in rows if r["id"] in ids]
+        except eav.EAVError as exc:
+            flash(str(exc), "error")
     attrs, extra = eav.bulk_display("course", [r["id"] for r in rows])
     return render_template("curriculum/catalog.html", rows=rows, attrs=attrs, extra=extra, program_id=program_id,
                            dept_id=dept_id, q=q, programs=query("SELECT * FROM program ORDER BY name"),
-                           departments=query("SELECT * FROM department ORDER BY name"))
+                           departments=query("SELECT * FROM department ORDER BY name"),
+                           searchable=eav.attributes("course"))
 
 
 @bp.route("/courses/<int:course_id>")

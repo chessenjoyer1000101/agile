@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}{{ et.name }}{% endblock %}
 {% block content %}
-<h1>{{ et.name }} {{ '#' ~ entity_id if entity_id else '— new record' }}</h1>
+<h1>{{ et.name }} {{ '#' ~ entity_id if entity_id else '- new record' }}</h1>
 <form method="post" class="stack card">{{ eav_fields(attrs, values, errors) }}<button>Save</button></form>
 {% if entity_id %}<form method="post" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="action" value="delete"><button class="danger small">Delete record</button></form>
 {% if history %}<div class="card"><h3>Change history</h3>{% for h in history %}<p class="muted">{{ h.changed_at }} · {{ h.label }}: {{ h.old_value }} → {{ h.new_value }}</p>{% endfor %}</div>{% endif %}{% endif %}

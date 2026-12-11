@@ -1,12 +1,3 @@
-"""Community module (Sprint 4).
-
-* Parent-to-teacher communication: parent portal (children, progress,
-  teachers), secure conversations restricted to participants.
-* Student-to-staff communication: direct messages, meeting requests based
-  on office hours, Q&A / academic guidance forum.
-* Announcements & events: targeted announcements (role / department /
-  section, priority, pinning, expiry), events & deadlines with RSVP.
-"""
 from datetime import datetime
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
@@ -23,11 +14,8 @@ def _dt(value):
     return datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M") if value else None
 
 
-# =========================================================================
 # Announcements
-# =========================================================================
 def visible_announcements(limit=None, include_all=False):
-    """Announcements targeted at the current user (role, department, enrolled/taught section)."""
     if g.get("user") is None:
         return []
     roles = list(g.roles) or ["-"]
@@ -108,9 +96,7 @@ def announcement_delete(ann_id):
     return redirect(url_for("community.announcements"))
 
 
-# =========================================================================
 # Events & deadlines
-# =========================================================================
 @bp.route("/events", methods=["GET", "POST"])
 @login_required
 def events():
@@ -157,11 +143,8 @@ def rsvp(event_id):
     return redirect(url_for("community.events"))
 
 
-# =========================================================================
-# Secure messaging (parent<->teacher, student<->staff)
-# =========================================================================
+# Messaging
 def _contacts():
-    """Users the current user is allowed to start a conversation with."""
     uid = g.user["id"]
     if "parent" in g.roles and not has_role():
         # teachers (instructors + TAs) of the parent's verified children
@@ -245,9 +228,7 @@ def conversation(conv_id):
                                               " WHERE p.conversation_id = ?", (conv_id,)))
 
 
-# =========================================================================
 # Parent portal
-# =========================================================================
 @bp.route("/parent")
 @roles_required("parent")
 def parent_portal():
@@ -272,7 +253,6 @@ def parent_portal():
 @bp.route("/guardians", methods=["GET", "POST"])
 @roles_required("registrar")
 def guardians():
-    """Registrar links parents to students and verifies the relationship."""
     db = get_db()
     if request.method == "POST":
         f = request.form
@@ -295,9 +275,7 @@ def guardians():
         students=query("SELECT s.id, u.full_name, s.student_number FROM student s JOIN app_user u ON u.id = s.user_id ORDER BY u.full_name"))
 
 
-# =========================================================================
 # Meetings with professors
-# =========================================================================
 @bp.route("/meetings", methods=["GET", "POST"])
 @login_required
 def meetings():
@@ -336,9 +314,7 @@ def meetings():
                            days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], to=request.args.get("to", type=int))
 
 
-# =========================================================================
-# Forum (Q&A / academic guidance)
-# =========================================================================
+# Forum
 @bp.route("/forum", methods=["GET", "POST"])
 @login_required
 def forum():

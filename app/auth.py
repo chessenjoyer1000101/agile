@@ -1,4 +1,3 @@
-"""Authentication and role-based access control."""
 from functools import wraps
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
@@ -43,7 +42,6 @@ def login_required(view):
 
 
 def roles_required(*roles):
-    """Allow the view for users holding any of the given roles (admin always allowed)."""
     def deco(view):
         @wraps(view)
         @login_required

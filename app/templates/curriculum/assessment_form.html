@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% from '_macros.html' import eav_fields %}{% block title %}New assessment{% endblock %}
 {% block content %}
-<h1>New assessment — {{ sec.code }}-{{ sec.section_code }}</h1>
+<h1>New assessment - {{ sec.code }}-{{ sec.section_code }}</h1>
 <form method="post" class="stack card">
   <div class="row"><label><span>Title *</span><input name="title" required></label>
     <label><span>Type *</span><select name="kind">{% for k in ['assignment','quiz','midterm','final','project'] %}<option>{{ k }}</option>{% endfor %}</select></label></div>

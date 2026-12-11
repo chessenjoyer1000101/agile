@@ -1,4 +1,4 @@
-# Product Vision — University Management System (UMS)
+# Product Vision: University Management System (UMS)
 
 ## Vision statement
 
@@ -38,7 +38,7 @@
 | 2 | **Curriculum** | core & elective subject management · technology (LMS) integration · assessment & evaluation | E4–E6 |
 | 3 | **Staff** | professor & TA management · performance tracking · payroll & HR integration | E7–E9 |
 | 4 | **Community** | parent-to-teacher · student-to-staff · announcements & events | E10–E12 |
-| — | Platform | auth, roles, EAV engine, migrations, notifications, API | E0, E13 |
+| - | Platform | auth, roles, EAV engine, migrations, notifications, API | E0, E13 |
 
 Out of scope for v1.0 (kept in the icebox): SSO, mobile app, payments, attendance, timetabling, multi-language UI.
 

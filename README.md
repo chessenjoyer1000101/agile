@@ -1,4 +1,4 @@
-# University Management System (UMS) — Agile Software Engineering Project
+# University Management System (UMS)
 
 A university management system built with **Scrum**. It is a centralised web platform covering four product areas: **Facilities, Curriculum, Staff and Community**. The database is built for change: an **EAV (Entity-Attribute-Value) model**, data-driven code lists and versioned migrations.
 
@@ -81,7 +81,7 @@ app/                    Flask application
   modules/              facilities | curriculum | staff | community | admin | api | main
   templates/, static/   Jinja templates (one macro renders any EAV attribute set), CSS
 database/
-  migrations/001..007   versioned schema (one per sprint) — 007 = change requests, data only
+  migrations/001..007   versioned schema (one per sprint), 007 = change requests, data only
   seed.py               demo data
 scrum/backlog.py        single source of truth of the Product Backlog
 scrum/generate.py       → docs/02, docs/03, jira/jira_import.csv, jira/backlog.json

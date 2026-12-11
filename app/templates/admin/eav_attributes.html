@@ -2,14 +2,14 @@
 {% block content %}
 <div class="toolbar"><h1>{{ et.name }} <small class="muted">attributes</small></h1><span class="spacer"></span>
   {% if et.storage == 'eav' %}<a class="btn" href="{{ url_for('admin.records', type_code=et.code) }}">Open records</a>{% endif %}
-  <a class="btn secondary" href="{{ url_for('admin.eav_types') }}">← all types</a></div>
+  <a class="btn secondary" href="{{ url_for('admin.eav_types') }}">Back to all types</a></div>
 <div class="table-wrap"><table><tr><th>Code</th><th>Label</th><th>Input → storage</th><th>Rules</th><th>Values</th><th>Edit</th></tr>
 {% for a in attrs %}<tr {% if not a.is_active %}style="opacity:.55"{% endif %}><td><code>{{ a.code }}</code></td><td>{{ a.label }}{% if a.help_text %}<br><small class="muted">{{ a.help_text }}</small>{% endif %}
   {% if a.options %}<br><small>options: {{ a.options|map(attribute='label')|join(', ') }}</small>
     <form method="post" class="inline"><input type="hidden" name="action" value="add_option"><input type="hidden" name="attr_id" value="{{ a.id }}"><input name="option_label" placeholder="new option" size="10" required><button class="small secondary">+</button></form>{% endif %}</td>
   <td>{{ a.frontend_input }} → <code>eav_value_{{ a.backend_type }}</code></td>
   <td>{% if a.is_required %}{{ badge('required') }}{% endif %}{% if a.is_unique %}{{ badge('unique') }}{% endif %}{% if a.is_visible_in_list %}{{ badge('in list') }}{% endif %}
-    {% if a.min_value is not none or a.max_value is not none %}<br><small>range {{ a.min_value if a.min_value is not none else '-∞' }} … {{ a.max_value if a.max_value is not none else '∞' }}</small>{% endif %}
+    {% if a.min_value is not none or a.max_value is not none %}<br><small>range {{ a.min_value if a.min_value is not none else '-∞' }} ... {{ a.max_value if a.max_value is not none else '∞' }}</small>{% endif %}
     {% if a.validation_regex %}<br><small>regex <code>{{ a.validation_regex }}</code></small>{% endif %}</td>
   <td>{{ usage.get(a.id, 0) }}</td>
   <td><details><summary>edit</summary><form method="post" class="stack"><input type="hidden" name="action" value="update"><input type="hidden" name="attr_id" value="{{ a.id }}">

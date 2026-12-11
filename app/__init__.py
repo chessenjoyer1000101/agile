@@ -1,4 +1,3 @@
-"""University Management System - Flask application factory."""
 import os
 import sqlite3
 
@@ -49,7 +48,6 @@ def create_app(test_config=None):
 
     @app.errorhandler(sqlite3.IntegrityError)
     def integrity_error(exc):
-        """Business rules enforced by the database surface as friendly messages."""
         dbmod.get_db().rollback()
         msg = str(exc)
         if "UNIQUE constraint failed" in msg:
@@ -65,7 +63,6 @@ def create_app(test_config=None):
 
     @app.cli.command("init-db")
     def init_db_command():
-        """Apply migrations and load demo data."""
         from database.seed import seed
 
         conn = dbmod.connect(app.config["DATABASE"])
@@ -76,7 +73,6 @@ def create_app(test_config=None):
 
     @app.cli.command("migrate")
     def migrate_command():
-        """Apply pending migrations only."""
         conn = dbmod.connect(app.config["DATABASE"])
         print("Applied:", dbmod.migrate(conn) or "nothing (up to date)")
         conn.close()

@@ -1,13 +1,13 @@
 {% extends 'base.html' %}{% block title %}EAV designer{% endblock %}
 {% block content %}
-<h1>EAV designer — entity types</h1>
+<h1>EAV designer - entity types</h1>
 <div class="card"><p><b>Entity–Attribute–Value model.</b> Every entity type below can receive new attributes at runtime.
   <b>Hybrid</b> types keep stable core columns in a normal table and store extra attributes in EAV;
-  <b>pure EAV</b> types have no table at all — they are created here and are immediately usable with generic screens and API.</p></div>
+  <b>pure EAV</b> types have no table at all - they are created here and are immediately usable with generic screens and API.</p></div>
 <div class="table-wrap"><table><tr><th>Entity type</th><th>Code</th><th>Storage</th><th>Base table</th><th>Attributes</th><th>Records (pure EAV)</th><th></th></tr>
 {% for t in types %}<tr><td><b>{{ t.name }}</b><br><small class="muted">{{ t.description or '' }}</small></td><td><code>{{ t.code }}</code></td>
-<td><span class="badge {{ 'b-approved' if t.storage == 'eav' else '' }}">{{ 'pure EAV' if t.storage == 'eav' else 'hybrid' }}</span></td><td>{{ t.base_table or '—' }}</td><td>{{ t.attr_count }}</td>
-<td>{% if t.storage == 'eav' %}<a href="{{ url_for('admin.records', type_code=t.code) }}">{{ t.entity_count }} records</a>{% else %}—{% endif %}</td>
+<td><span class="badge {{ 'b-approved' if t.storage == 'eav' else '' }}">{{ 'pure EAV' if t.storage == 'eav' else 'hybrid' }}</span></td><td>{{ t.base_table or '-' }}</td><td>{{ t.attr_count }}</td>
+<td>{% if t.storage == 'eav' %}<a href="{{ url_for('admin.records', type_code=t.code) }}">{{ t.entity_count }} records</a>{% else %}-{% endif %}</td>
 <td><a class="btn small" href="{{ url_for('admin.eav_attributes', type_code=t.code) }}">Attributes</a></td></tr>{% endfor %}</table></div>
 <div class="card"><h2>Create a new entity type (no DDL)</h2><form method="post" class="stack"><div class="row">
   <label><span>Name *</span><input name="name" required placeholder="e.g. Scholarship"></label><label><span>Code *</span><input name="code" required pattern="[a-z][a-z0-9_]+" placeholder="scholarship"></label></div>

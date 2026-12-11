@@ -1,9 +1,7 @@
--- =====================================================================
 -- Migration 006 - Community module (Sprint 4)
 --   * Parent-to-teacher communication (guardian links, secure conversations)
 --   * Student-to-staff communication (messages, meeting requests, Q&A forum)
 --   * Announcements & events (targeted announcements, events, deadlines, RSVP)
--- =====================================================================
 
 -- Change anticipation: M:N so a parent can have several children and a
 -- child several guardians.

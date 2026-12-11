@@ -14,7 +14,7 @@
           <input type="checkbox" name="{{ name }}" value="1" {% if v %}checked{% endif %}>
         {% elif a.frontend_input == 'select' %}
           <select name="{{ name }}">
-            <option value="">—</option>
+            <option value="">-</option>
             {% for o in a.options %}<option value="{{ o.id }}" {% if v == o.id %}selected{% endif %}>{{ o.label }}</option>{% endfor %}
           </select>
         {% elif a.frontend_input == 'number' %}
@@ -44,7 +44,7 @@
 {% macro eav_display(extra) %}
   {% if extra %}
   <dl class="eav-display">
-    {% for label, value in extra %}<dt>{{ label }}</dt><dd>{{ value or '—' }}</dd>{% endfor %}
+    {% for label, value in extra %}<dt>{{ label }}</dt><dd>{{ value or '-' }}</dd>{% endfor %}
   </dl>
   {% endif %}
 {% endmacro %}

@@ -8,7 +8,7 @@
     {% else %}<p class="muted">No conversations yet.</p>{% endfor %}</div>
   <div class="card"><h2>New message</h2>
     <form method="post" class="stack">
-      <label><span>To</span><select name="to_user" required>{% for c in contacts %}<option value="{{ c.id }}" {% if c.id == to %}selected{% endif %}>{{ c.full_name }} — {{ c.context }}</option>{% else %}<option value="">no contacts available</option>{% endfor %}</select></label>
+      <label><span>To</span><select name="to_user" required>{% for c in contacts %}<option value="{{ c.id }}" {% if c.id == to %}selected{% endif %}>{{ c.full_name }} - {{ c.context }}</option>{% else %}<option value="">no contacts available</option>{% endfor %}</select></label>
       {% if children %}<label><span>About child</span><select name="student_id">{% for ch in children %}<option value="{{ ch.id }}">{{ ch.full_name }}</option>{% endfor %}</select></label>{% endif %}
       <label><span>Subject *</span><input name="subject" required></label><label><span>Message *</span><textarea name="body" rows="5" required></textarea></label>
       <button>Send</button>

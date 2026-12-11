@@ -1,12 +1,12 @@
 ## Jira issue
-SCRUM-<key> — <story title>
+SCRUM-<key>, <story title>
 
 ## What changed
 -
 
 ## Database
 - [ ] No schema change
-- [ ] New migration `database/migrations/NNN_*.sql` (never edit an applied one) — DDL / data-only (circle one)
+- [ ] New migration `database/migrations/NNN_*.sql` (never edit an applied one), DDL / data-only (circle one)
 - [ ] Business rules added/changed (list BR-xx / EAV-xx):
 
 ## Definition of Done

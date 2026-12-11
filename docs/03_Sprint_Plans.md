@@ -1,4 +1,4 @@
-# Sprint Plans, Reviews and Retrospectives — University Management System (UMS)
+# Sprint Plans, Reviews and Retrospectives - University Management System (UMS)
 
 > Generated from `scrum/backlog.py`. Sprints are 2 weeks (10 working days). Events: Sprint Planning (day 1), Daily Scrum (15 min), Backlog Refinement (Wednesday), Sprint Review and Retrospective (day 10).
 
@@ -14,16 +14,16 @@
 
 | Sprint | Dates | Goal (short) | Committed pts | Velocity |
 |---|---|---|---|---|
-| 0 | 2026-09-28 → 2026-10-09 | Walking skeleton | 40 | 40 |
-| 1 | 2026-10-12 → 2026-10-23 | Facilities module | 58 | 58 |
-| 2 | 2026-10-26 → 2026-11-06 | Curriculum module | 57 | 57 |
-| 3 | 2026-11-09 → 2026-11-20 | Staff module | 42 | 42 |
-| 4 | 2026-11-23 → 2026-12-04 | Community module | 38 | 38 |
-| 5 | 2026-12-07 → 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 28 |
+| 0 | 2026-09-28 -> 2026-10-09 | Walking skeleton | 40 | 40 |
+| 1 | 2026-10-12 -> 2026-10-23 | Facilities module | 58 | 58 |
+| 2 | 2026-10-26 -> 2026-11-06 | Curriculum module | 57 | 57 |
+| 3 | 2026-11-09 -> 2026-11-20 | Staff module | 42 | 42 |
+| 4 | 2026-11-23 -> 2026-12-04 | Community module | 38 | 38 |
+| 5 | 2026-12-07 -> 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 28 |
 
-Total delivered: **263 points** — average velocity **43.8 points/sprint**.
+Total delivered: **263 points** - average velocity **43.8 points/sprint**.
 
-## UMS Sprint 0 (2026-09-28 → 2026-10-09)
+## UMS Sprint 0 (2026-09-28 -> 2026-10-09)
 
 **Sprint goal:** Walking skeleton: repository, CI, authentication with multi-role access, versioned migrations and a working EAV engine so that every later module can be extended without schema changes.
 
@@ -50,7 +50,7 @@ Total delivered: **263 points** — average velocity **43.8 points/sprint**.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 36 | 32 | 28 | 24 | 20 | 16 | 12 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -62,7 +62,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 - **To improve:** Stories were too big at first (EAV = 13 pts) - split into engine/designer/custom types.
 - **Action item:** Split any story > 8 pts during refinement; refinement session every Wednesday.
 
-## UMS Sprint 1 (2026-10-12 → 2026-10-23)
+## UMS Sprint 1 (2026-10-12 -> 2026-10-23)
 
 **Sprint goal:** Facilities module: staff and students can find free rooms, book them without double-booking, report maintenance; the registrar digitises student records, admissions and transcripts; resources are allocated with stock control.
 
@@ -92,7 +92,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 52 | 46 | 41 | 35 | 29 | 23 | 17 | 12 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -104,7 +104,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 - **To improve:** Late merge conflicts in seed data.
 - **Action item:** Each developer owns a seed section; merge to main at least daily.
 
-## UMS Sprint 2 (2026-10-26 → 2026-11-06)
+## UMS Sprint 2 (2026-10-26 -> 2026-11-06)
 
 **Sprint goal:** Curriculum module: a student can see core subjects, choose electives respecting prerequisites, follow LMS content, take auto-graded quizzes and securely view released grades.
 
@@ -135,7 +135,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 51 | 46 | 40 | 34 | 28 | 23 | 17 | 11 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -147,7 +147,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 - **To improve:** Quiz UX tested late.
 - **Action item:** Invite one real student to every Sprint Review; UI review on day 7.
 
-## UMS Sprint 3 (2026-11-09 → 2026-11-20)
+## UMS Sprint 3 (2026-11-09 -> 2026-11-20)
 
 **Sprint goal:** Staff module: a single directory of academic staff with office hours and courses, TA duty tracking, performance & research tracking, and self-service payroll, leave and benefits integrated with HR.
 
@@ -175,7 +175,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 38 | 34 | 29 | 25 | 21 | 17 | 13 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -187,7 +187,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 - **To improve:** Leave-balance rule had an edge case with generated columns.
 - **Action item:** Every business rule gets an automated DB test before the story is Done.
 
-## UMS Sprint 4 (2026-11-23 → 2026-12-04)
+## UMS Sprint 4 (2026-11-23 -> 2026-12-04)
 
 **Sprint goal:** Community module: parents follow their child's progress and message teachers securely; students message staff, request meetings and ask questions in a forum; everyone receives targeted announcements and event information.
 
@@ -213,7 +213,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 34 | 30 | 27 | 23 | 19 | 15 | 11 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -225,7 +225,7 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 - **To improve:** Announcement targeting rules were ambiguous.
 - **Action item:** Write acceptance criteria as Given/When/Then for all rule-heavy stories.
 
-## UMS Sprint 5 (2026-12-07 → 2026-12-18)
+## UMS Sprint 5 (2026-12-07 -> 2026-12-18)
 
 **Sprint goal:** Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.
 
@@ -254,7 +254,7 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 25 | 22 | 20 | 17 | 14 | 11 | 8 | 6 | 3 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 

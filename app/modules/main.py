@@ -1,4 +1,3 @@
-"""Dashboard, notifications and profile."""
 from flask import Blueprint, g, redirect, render_template, request, url_for
 
 from ..auth import login_required

@@ -1,9 +1,9 @@
 {% extends 'base.html' %}{% block title %}{{ conv.subject }}{% endblock %}
 {% block content %}
-<div class="toolbar"><h1>{{ conv.subject }}</h1><span class="spacer"></span><a class="btn secondary" href="{{ url_for('community.messages') }}">← inbox</a></div>
-<p class="muted">{{ conv.kind.replace('_', ' ') }}{% if conv.child %} · about {{ conv.child }}{% endif %} · participants: {% for p in participants %}{{ p.full_name }}{{ ', ' if not loop.last }}{% endfor %} · 🔒 visible to participants only</p>
+<div class="toolbar"><h1>{{ conv.subject }}</h1><span class="spacer"></span><a class="btn secondary" href="{{ url_for('community.messages') }}">Back to inbox</a></div>
+<p class="muted">{{ conv.kind.replace('_', ' ') }}{% if conv.child %} · about {{ conv.child }}{% endif %} · participants: {% for p in participants %}{{ p.full_name }}{{ ', ' if not loop.last }}{% endfor %} · visible to participants only</p>
 <div class="card">
 {% for m in msgs %}<div class="msg {{ 'mine' if m.sender_id == g.user.id }}"><small>{{ m.full_name }} · {{ m.sent_at }}</small>{{ m.body }}</div>{% endfor %}
-<form method="post" class="stack" style="margin-top:1rem"><textarea name="body" rows="3" required placeholder="Write a reply…"></textarea><button>Reply</button></form>
+<form method="post" class="stack" style="margin-top:1rem"><textarea name="body" rows="3" required placeholder="Write a reply..."></textarea><button>Reply</button></form>
 </div>
 {% endblock %}

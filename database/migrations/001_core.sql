@@ -1,4 +1,3 @@
--- =====================================================================
 -- Migration 001 - Core platform (Sprint 0)
 -- Users, roles, departments, generic lookups, audit log, notifications.
 -- Change anticipation:
@@ -7,7 +6,6 @@
 --   * "Type" style values live in the generic `lookup` table so that the
 --     business can add room types, resource types, ... from the admin UI.
 --   * Soft delete (deleted_at) keeps history and referential integrity.
--- =====================================================================
 
 CREATE TABLE role (
     id          INTEGER PRIMARY KEY,

@@ -4,7 +4,7 @@
 <details class="card" {% if room_id %}open{% endif %}><summary>Report a maintenance issue</summary>
 <form method="post" class="stack" style="margin-top:.6rem">
   <div class="row">
-    <label><span>Room *</span><select name="room_id">{% for r in rooms %}<option value="{{ r.id }}" {% if r.id == room_id %}selected{% endif %}>{{ r.code }} — {{ r.name }}</option>{% endfor %}</select></label>
+    <label><span>Room *</span><select name="room_id">{% for r in rooms %}<option value="{{ r.id }}" {% if r.id == room_id %}selected{% endif %}>{{ r.code }} - {{ r.name }}</option>{% endfor %}</select></label>
     <label><span>Priority</span><select name="priority">{% for p in ['low','medium','high','critical'] %}<option {% if p=='medium' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
   </div>
   <label><span>Title *</span><input name="title" required></label>
@@ -15,7 +15,7 @@
 <tr><th>#</th><th>Room</th><th>Issue</th><th>Priority</th><th>Reported</th><th>Status</th><th>Assignee</th>{% if has_role('facilities') %}<th>Update</th>{% endif %}</tr>
 {% for m in rows %}
 <tr><td>{{ m.id }}</td><td>{{ m.room_code }}</td><td><b>{{ m.title }}</b><br><small class="muted">{{ m.description or '' }}</small></td><td>{{ badge(m.priority) }}</td>
-  <td>{{ m.reporter }}<br><small class="muted">{{ m.created_at }}</small></td><td>{{ badge(m.status) }}{% if m.resolved_at %}<br><small class="muted">{{ m.resolved_at }}</small>{% endif %}</td><td>{{ m.assignee or '—' }}</td>
+  <td>{{ m.reporter }}<br><small class="muted">{{ m.created_at }}</small></td><td>{{ badge(m.status) }}{% if m.resolved_at %}<br><small class="muted">{{ m.resolved_at }}</small>{% endif %}</td><td>{{ m.assignee or '-' }}</td>
   {% if has_role('facilities') %}<td><form method="post" action="{{ url_for('facilities.maintenance_update', req_id=m.id) }}" class="inline">
     <select name="status">{% for s in ['open','in_progress','resolved','closed'] %}<option {% if s == m.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
     <select name="assigned_to"><option value="">unassigned</option>{% for t in techs %}<option value="{{ t.id }}" {% if t.id == m.assigned_to %}selected{% endif %}>{{ t.full_name }}</option>{% endfor %}</select>

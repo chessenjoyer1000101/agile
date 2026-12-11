@@ -5,7 +5,7 @@
   {% if has_role('registrar') %}<a class="btn secondary" href="{{ url_for('facilities.student_form', student_id=st.id) }}">Edit record</a>{% endif %}</div>
 <div class="grid-2">
   <div class="card"><h2>Academic record</h2>
-    <p>GPA: <b>{{ gpa if gpa is not none else '—' }}</b> · Credits earned: <b>{{ earned }}</b></p>
+    <p>GPA: <b>{{ gpa if gpa is not none else '-' }}</b> · Credits earned: <b>{{ earned }}</b></p>
     <div class="table-wrap"><table><tr><th>Term</th><th>Course</th><th>Credits</th><th>Status</th><th>%</th><th>Grade</th></tr>
     {% for l in lines %}<tr><td>{{ l.term }}</td><td>{{ l.code }} {{ l.title }}</td><td>{{ l.credits }}</td><td>{{ badge(l.status) }}</td><td>{{ l.final_percent if l.final_percent is not none else '' }}</td><td>{{ l.letter_grade or '' }}</td></tr>
     {% else %}<tr><td colspan="6" class="muted">No courses yet.</td></tr>{% endfor %}</table></div>
@@ -14,7 +14,7 @@
   </div>
   <div class="card"><h2>Personal data</h2>
     <dl class="eav-display"><dt>Program</dt><dd>{{ st.program }}</dd><dt>Enrolled</dt><dd>{{ st.enrollment_year }}</dd><dt>Status</dt><dd>{{ badge(st.status) }}</dd>
-      <dt>E-mail</dt><dd>{{ st.email }}</dd><dt>Phone</dt><dd>{{ st.phone or '—' }}</dd><dt>Date of birth</dt><dd>{{ st.date_of_birth or '—' }}</dd><dt>Login</dt><dd>{{ st.username }}</dd></dl>
+      <dt>E-mail</dt><dd>{{ st.email }}</dd><dt>Phone</dt><dd>{{ st.phone or '-' }}</dd><dt>Date of birth</dt><dd>{{ st.date_of_birth or '-' }}</dd><dt>Login</dt><dd>{{ st.username }}</dd></dl>
     <h3>Additional attributes <span class="tag">EAV</span></h3>{{ eav_display(extra) }}
     <h3>Guardians</h3>{% for gd in guardians %}<p>{{ gd.full_name }} ({{ gd.relationship }}) {{ badge('verified' if gd.is_verified else 'pending') }}</p>{% else %}<p class="muted">None linked.</p>{% endfor %}
   </div>

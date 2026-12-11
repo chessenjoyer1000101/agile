@@ -1,4 +1,3 @@
-"""EAV model: metadata, typed storage, validation, DB-level integrity, search, history, pure EAV entities."""
 import sqlite3
 
 import pytest

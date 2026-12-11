@@ -1,12 +1,3 @@
-"""Facilities module (Sprint 1).
-
-* Classroom & laboratory management: rooms, availability search, bookings
-  (single + weekly recurring), approval workflow, maintenance reporting.
-* Administrative office automation: student records, transcripts,
-  transcript requests, online admission applications and decisions.
-* Resource allocation: equipment / licences allocated to departments,
-  staff or students with stock control.
-"""
 import uuid
 from datetime import datetime, timedelta
 
@@ -21,13 +12,10 @@ bp = Blueprint("facilities", __name__, url_prefix="/facilities")
 
 
 def _dt(value):
-    """HTML datetime-local -> 'YYYY-MM-DD HH:MM'."""
     return datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
 
 
-# =========================================================================
 # Rooms
-# =========================================================================
 @bp.route("/rooms")
 @login_required
 def rooms():
@@ -48,7 +36,7 @@ def rooms():
                 " AND bk.status IN ('pending','approved') AND ? < bk.end_at AND ? > bk.start_at)")
         params += [_dt(free_from), _dt(free_to)]
     rows = query(sql + " ORDER BY b.name, r.code", params)
-    # EAV filter (e.g. has_smart_board = yes)
+    # EAV filter
     if args.get("attr") and args.get("val") not in (None, ""):
         try:
             ids = set(eav.search("room", args["attr"], args.get("op", "eq"), args["val"]))
@@ -112,7 +100,6 @@ def room_detail(room_id):
 @bp.route("/usage")
 @roles_required("facilities")
 def usage():
-    """Room & lab usage report: approved booked hours vs. teaching hours available (Mon-Fri 08:00-20:00)."""
     today = datetime.now().date()
     try:
         start = datetime.fromisoformat(request.args.get("from") or str(today - timedelta(days=30))).date()
@@ -143,9 +130,7 @@ def usage():
                            available=available, total=total)
 
 
-# =========================================================================
 # Bookings
-# =========================================================================
 @bp.route("/bookings")
 @login_required
 def bookings():
@@ -170,7 +155,7 @@ def booking_new():
         start, end = datetime.fromisoformat(f["start_at"]), datetime.fromisoformat(f["end_at"])
         repeat = max(1, min(int(f.get("repeat_weeks") or 1), 16))
         group = uuid.uuid4().hex[:8] if repeat > 1 else None
-        # staff bookings for classes are auto-approved; everything else waits for facilities
+        # class bookings by staff skip approval
         auto = has_role("facilities") or (g.get("staff") and lookup_id("booking_purpose", "class") == int(f["purpose_id"]))
         db = get_db()
         for week in range(repeat):
@@ -211,9 +196,7 @@ def booking_status(booking_id):
     return redirect(request.referrer or url_for("facilities.bookings"))
 
 
-# =========================================================================
 # Maintenance
-# =========================================================================
 @bp.route("/maintenance", methods=["GET", "POST"])
 @login_required
 def maintenance():
@@ -257,9 +240,7 @@ def maintenance_update(req_id):
     return redirect(url_for("facilities.maintenance"))
 
 
-# =========================================================================
 # Administrative office: students & transcripts
-# =========================================================================
 @bp.route("/students")
 @roles_required("registrar")
 def students():
@@ -306,7 +287,6 @@ def student_form(student_id=None):
 
 
 def create_student(full_name, email, program_id, year, dob=None, phone=None):
-    """Create login + student record; returns student id (used by admissions too)."""
     db = get_db()
     base = email.split("@")[0].lower().replace(" ", ".")[:20] or "student"
     username = base if len(base) >= 3 else base + "001"
@@ -395,9 +375,7 @@ def transcript_request_update(req_id):
     return redirect(url_for("facilities.transcript_requests"))
 
 
-# =========================================================================
-# Admissions (public application form -> registrar review -> student record)
-# =========================================================================
+# Admissions
 @bp.route("/admissions/apply", methods=["GET", "POST"])
 def admission_apply():
     errors = {}
@@ -461,9 +439,7 @@ def admission_detail(app_id):
                            values=eav.get_values("admission", app_id), extra=eav.get_display("admission", app_id))
 
 
-# =========================================================================
 # Resource allocation
-# =========================================================================
 RES_SQL = ("SELECT r.*, l.label AS rtype, d.code AS dept,"
            " COALESCE((SELECT SUM(quantity) FROM resource_allocation a WHERE a.resource_id = r.id AND a.returned_at IS NULL), 0) AS allocated"
            " FROM resource r JOIN lookup l ON l.id = r.resource_type_id LEFT JOIN department d ON d.id = r.owner_department_id")

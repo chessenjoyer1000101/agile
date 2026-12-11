@@ -9,7 +9,7 @@
     {% if my_sections is defined %}
     <div class="card"><h2>My courses</h2>
       {% for s in my_sections %}<p><a href="{{ url_for('curriculum.section', section_id=s.section_id) }}"><b>{{ s.code }}</b> {{ s.title }}</a> <span class="muted">{{ s.schedule }}</span></p>
-      {% else %}<p class="muted">Not enrolled yet — <a href="{{ url_for('curriculum.my_program') }}">choose your subjects</a>.</p>{% endfor %}
+      {% else %}<p class="muted">Not enrolled yet - <a href="{{ url_for('curriculum.my_program') }}">choose your subjects</a>.</p>{% endfor %}
       {% if due %}<h3>Due soon</h3>{% for a in due %}<p><a href="{{ url_for('curriculum.assessment', assessment_id=a.id) }}">{{ a.code }} · {{ a.title }}</a> <span class="muted">due {{ a.due_at }}</span></p>{% endfor %}{% endif %}
     </div>
     {% endif %}
@@ -20,24 +20,24 @@
     {% endif %}
     {% if children %}
     <div class="card"><h2>My children</h2>
-      {% for c in children %}<p>{{ c.full_name }} ({{ c.student_number }}) — <a href="{{ url_for('community.parent_portal') }}">progress</a> · <a href="{{ url_for('curriculum.grades', student_id=c.id) }}">grades</a></p>{% endfor %}
+      {% for c in children %}<p>{{ c.full_name }} ({{ c.student_number }}) - <a href="{{ url_for('community.parent_portal') }}">progress</a> · <a href="{{ url_for('curriculum.grades', student_id=c.id) }}">grades</a></p>{% endfor %}
     </div>
     {% endif %}
     <div class="card"><h2>Announcements</h2>
       {% for a in announcements %}
-        <div class="card ann {{ a.priority }}"><b>{% if a.is_pinned %}📌 {% endif %}{{ a.title }}</b> <span class="muted">— {{ a.author }}, {{ a.publish_at[:16] }}</span><br>{{ a.body }}</div>
+        <div class="card ann {{ a.priority }}"><b>{% if a.is_pinned %}<span class="badge">Pinned</span> {% endif %}{{ a.title }}</b> <span class="muted">- {{ a.author }}, {{ a.publish_at[:16] }}</span><br>{{ a.body }}</div>
       {% else %}<p class="muted">No announcements.</p>{% endfor %}
-      <a href="{{ url_for('community.announcements') }}">All announcements →</a>
+      <a href="{{ url_for('community.announcements') }}">All announcements</a>
     </div>
   </div>
   <div>
     <div class="card"><h2>Upcoming events</h2>
-      {% for e in events %}<p>{% if e.is_deadline %}⏰{% else %}📅{% endif %} <b>{{ e.title }}</b><br><span class="muted">{{ e.start_at }} · {{ e.category }}</span></p>
+      {% for e in events %}<p><b>{{ e.title }}</b>{% if e.is_deadline %} <span class="badge b-pending">Deadline</span>{% endif %}<br><span class="muted">{{ e.start_at }} · {{ e.category }}</span></p>
       {% else %}<p class="muted">Nothing scheduled.</p>{% endfor %}
-      <a href="{{ url_for('community.events') }}">Calendar →</a>
+      <a href="{{ url_for('community.events') }}">Calendar</a>
     </div>
     <div class="card"><h2>Notifications</h2>
-      {% for n in notifications %}<p class="{{ '' if n.is_read else 'unread' }}">{% if not n.is_read %}🔵 {% endif %}<a href="{{ n.link or '#' }}">{{ n.title }}</a><br><small class="muted">{{ n.created_at }}</small></p>
+      {% for n in notifications %}<p class="{{ '' if n.is_read else 'unread' }}"><a href="{{ n.link or '#' }}">{{ n.title }}</a><br><small class="muted">{{ n.created_at }}</small></p>
       {% else %}<p class="muted">You're all caught up.</p>{% endfor %}
     </div>
   </div>

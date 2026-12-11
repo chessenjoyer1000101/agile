@@ -2,7 +2,7 @@
 {% block content %}
 <h1>Meetings with professors</h1>
 {% if g.student %}<div class="card"><h2>Request a meeting</h2><form method="post" class="stack">
-  <div class="row"><label><span>With</span><select name="staff_user_id">{% for s in staff %}<option value="{{ s.id }}" {% if s.id == to %}selected{% endif %}>{{ s.full_name }}{% if hours[s.id] %} — office hours: {% for h in hours[s.id] %}{{ days[h.day_of_week] }} {{ h.start_time }}-{{ h.end_time }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</option>{% endfor %}</select></label></div>
+  <div class="row"><label><span>With</span><select name="staff_user_id">{% for s in staff %}<option value="{{ s.id }}" {% if s.id == to %}selected{% endif %}>{{ s.full_name }}{% if hours[s.id] %} - office hours: {% for h in hours[s.id] %}{{ days[h.day_of_week] }} {{ h.start_time }}-{{ h.end_time }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</option>{% endfor %}</select></label></div>
   <div class="row"><label><span>Topic *</span><input name="topic" required></label><label><span>Preferred start *</span><input type="datetime-local" name="requested_start" required></label>
     <label><span>Minutes</span><input type="number" name="duration_minutes" min="10" max="180" value="30"></label><label><span>Mode</span><select name="mode"><option>in_person</option><option>online</option></select></label></div>
   <button>Send request</button></form></div>{% endif %}

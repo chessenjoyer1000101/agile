@@ -7,7 +7,7 @@
     <div class="card"><h2>Allocations</h2>
     <div class="table-wrap"><table><tr><th>To</th><th>Qty</th><th>Allocated</th><th>Due back</th><th>Notes</th><th>Status</th></tr>
     {% for a in allocations %}<tr><td>{{ a.target_type }}: <b>{{ a.dept or a.holder }}</b></td><td>{{ a.quantity }}</td><td>{{ a.allocated_at[:10] }}<br><small class="muted">by {{ a.by_name }}</small></td>
-      <td>{{ a.due_back or '—' }}</td><td>{{ a.notes or '' }}</td>
+      <td>{{ a.due_back or '-' }}</td><td>{{ a.notes or '' }}</td>
       <td>{% if a.returned_at %}{{ badge('returned') }}{% else %}{{ badge('active') }}{% if has_role('facilities') %}<form method="post" action="{{ url_for('facilities.allocation_return', alloc_id=a.id) }}" class="inline"><button class="small secondary">Mark returned</button></form>{% endif %}{% endif %}</td></tr>
     {% else %}<tr><td colspan="6" class="muted">Not allocated.</td></tr>{% endfor %}</table></div></div>
     {% if has_role('facilities') %}

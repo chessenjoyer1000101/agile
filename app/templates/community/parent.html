@@ -10,7 +10,7 @@
       {% if co.e.letter_grade %}<br>Final: <b>{{ co.e.letter_grade }}</b>{% endif %}</td>
     <td>{% if co.e.teacher_user %}<a class="btn small" href="{{ url_for('community.messages', to=co.e.teacher_user) }}">Message teacher</a>{% endif %}</td></tr>
   {% else %}<tr><td colspan="4" class="muted">Not enrolled in any course.</td></tr>{% endfor %}</table></div>
-  <a href="{{ url_for('curriculum.grades', student_id=ch.c.id) }}">Detailed grades &amp; feedback →</a> · <a href="{{ url_for('facilities.transcript_view', student_id=ch.c.id) }}">Transcript →</a>
+  <a href="{{ url_for('curriculum.grades', student_id=ch.c.id) }}">Detailed grades &amp; feedback</a> · <a href="{{ url_for('facilities.transcript_view', student_id=ch.c.id) }}">Transcript</a>
 </div>
 {% else %}<p class="muted">No verified children are linked to your account yet.</p>{% endfor %}
 <div class="card"><h2>Announcements for parents</h2>{% for a in announcements %}<div class="card ann {{ a.priority }}"><b>{{ a.title }}</b> <span class="muted">{{ a.publish_at[:16] }}</span><br>{{ a.body }}</div>{% else %}<p class="muted">None.</p>{% endfor %}</div>

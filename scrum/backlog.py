@@ -1,12 +1,3 @@
-"""Single source of truth for the Product Backlog.
-
-`python scrum/generate.py` turns this file into:
-  * docs/02_Product_Backlog.md   - complete backlog (epics, stories, acceptance criteria, change anticipation)
-  * docs/03_Sprint_Plans.md      - sprint goals, sprint backlogs, burndown, review & retrospective
-  * jira/jira_import.csv         - Jira CSV import (epics, stories, sub-tasks, sprints)
-  * jira/backlog.json            - machine-readable copy used by jira/push_to_jira.py
-"""
-
 PROJECT = "University Management System (UMS)"
 JIRA_KEY = "SCRUM"
 
@@ -17,7 +8,7 @@ TEAM = [
     ("Developer", "Ahmed Hesham", "Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation"),
 ]
 
-# epic -> owner (first point of contact; everyone reviews everyone's code)
+# epic -> owner
 OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "AbdulRahman AlSaeed", "E9": "AbdulRahman AlSaeed",
           "E1": "Galal Shoeib", "E2": "Galal Shoeib", "E3": "Galal Shoeib", "E12": "Galal Shoeib",
           "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "Ahmed Hesham",
@@ -94,7 +85,7 @@ def S(id, epic, sprint, points, priority, title, as_a, i_want, so_that, ac, chan
 
 
 STORIES = [
-    # ------------------------------------------------------------------ Sprint 0 - Platform
+    # Sprint 0 - Platform
     S("US-01", "E0", 0, 3, "Must", "Project repository, branching strategy and CI",
       "development team", "a shared Git repository with a branching strategy and automated tests on every push",
       "we integrate continuously and never break main",
@@ -161,7 +152,7 @@ STORIES = [
       ["Students see enrolled courses and work due", "Staff see their teaching", "Parents see their children", "Managers see KPIs"],
       "New widgets per role", "Dashboard assembles independent widgets", "/ (app/modules/main.py)"),
 
-    # ------------------------------------------------------------------ Sprint 1 - Facilities
+    # Sprint 1 - Facilities
     S("US-11", "E1", 1, 3, "Must", "Room and lab catalogue",
       "facilities manager", "to maintain rooms and labs with building, type, capacity, department and custom features",
       "everyone has accurate information about teaching spaces",
@@ -234,7 +225,7 @@ STORIES = [
       ["Allocation history with due-back date", "Mark returned frees stock", "Users see resources allocated to them"],
       "Reminders for overdue items", "due_back stored; reminders can be a scheduled job", "/facilities/resources"),
 
-    # ------------------------------------------------------------------ Sprint 2 - Curriculum
+    # Sprint 2 - Curriculum
     S("US-24", "E4", 2, 3, "Must", "Course catalogue",
       "registrar", "to define and maintain courses (code, title, credits, department, description)",
       "the catalogue is always current",
@@ -300,7 +291,7 @@ STORIES = [
       ["Only possible when weights total 100%", "Letter from grade_scale; enrolment becomes completed", "Students notified"],
       "Grade scale changes", "grade_scale table", "/curriculum/sections/<id>/finalize"),
 
-    # ------------------------------------------------------------------ Sprint 3 - Staff
+    # Sprint 3 - Staff
     S("US-38", "E7", 3, 5, "Must", "Academic staff directory",
       "student, parent or colleague", "a directory of academic staff with contact info, office hours and courses",
       "I know how and when to reach them",
@@ -352,7 +343,7 @@ STORIES = [
       ["Catalogue of benefits with provider", "Enrol with coverage level or opt out", "HR sees all enrolments"],
       "New benefits", "benefit table", "/staff/benefits"),
 
-    # ------------------------------------------------------------------ Sprint 4 - Community
+    # Sprint 4 - Community
     S("US-49", "E10", 4, 3, "Must", "Link and verify parents",
       "registrar", "to link parent accounts to students and verify the relationship", "only real guardians see student data",
       ["A parent can have several children and a child several guardians", "Unverified links grant no access"],
@@ -393,7 +384,7 @@ STORIES = [
       ["Urgent announcements create notifications for the target audience"],
       "SMS/e-mail push", "notification table as outbox", "/community/announcements"),
 
-    # ------------------------------------------------------------------ Sprint 5 - Change requests & release
+    # Sprint 5 - Change requests & release
     S("US-58", "E13", 5, 2, "Should", "CR-01 Room features", "facilities manager", "to record smart boards, wheelchair access and number of computers per room",
       "lecturers can choose suitable rooms", ["Three new room attributes visible on forms, lists and filters", "No DDL in the migration"],
       "More features later", "EAV attributes (data-only migration 007)", "007_change_requests.sql", cr="CR-01"),
@@ -425,7 +416,7 @@ STORIES = [
       "Docs drift", "Backlog docs generated from scrum/backlog.py", "docs/"),
 ]
 
-# Anticipated future items (icebox) - part of change anticipation: known-unknowns kept visible in the backlog
+# Icebox: anticipated future items
 FUTURE = [
     ("FB-01", "Single sign-on (SAML/OIDC) with the university identity provider", "E0", 8, "auth isolated in app/auth.py; users keyed by username/e-mail"),
     ("FB-02", "Native mobile app for students and parents", "E13", 13, "REST API (US-67) already exposes the core data"),

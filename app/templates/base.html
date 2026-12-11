@@ -9,7 +9,7 @@
 <body>
 {% if g.user %}
 <header class="topbar">
-  <a class="brand" href="{{ url_for('main.dashboard') }}">🎓 UMS</a>
+  <a class="brand" href="{{ url_for('main.dashboard') }}">UMS</a>
   <nav class="menu">
     <div class="drop"><span>Facilities</span><div>
       <a href="{{ url_for('facilities.rooms') }}">Rooms &amp; labs</a>
@@ -66,7 +66,7 @@
     {% endif %}
   </nav>
   <div class="me">
-    <a href="{{ url_for('main.notifications') }}" class="bell">🔔{% if g.unread %}<b>{{ g.unread }}</b>{% endif %}</a>
+    <a href="{{ url_for('main.notifications') }}" class="bell">Notifications{% if g.unread %} <b>{{ g.unread }}</b>{% endif %}</a>
     <a href="{{ url_for('main.profile') }}">{{ g.user.full_name }}</a>
     <span class="roles">{{ g.roles|sort|join(', ') }}</span>
     <a href="{{ url_for('auth.logout') }}">Log out</a>

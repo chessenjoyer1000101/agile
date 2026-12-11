@@ -1,10 +1,10 @@
 {% extends 'base.html' %}{% from '_macros.html' import eav_fields, badge %}{% block title %}Application #{{ a.id }}{% endblock %}
 {% block content %}
-<h1>Application #{{ a.id }} — {{ a.applicant_name }} {{ badge(a.status) }}</h1>
+<h1>Application #{{ a.id }} - {{ a.applicant_name }} {{ badge(a.status) }}</h1>
 <div class="grid-2">
   <div class="card">
-    <dl class="eav-display"><dt>Program</dt><dd>{{ a.program }}</dd><dt>E-mail</dt><dd>{{ a.email }}</dd><dt>Phone</dt><dd>{{ a.phone or '—' }}</dd>
-      <dt>Previous GPA</dt><dd>{{ a.previous_gpa or '—' }}</dd><dt>Submitted</dt><dd>{{ a.submitted_at }}</dd><dt>Statement</dt><dd>{{ a.statement or '—' }}</dd>
+    <dl class="eav-display"><dt>Program</dt><dd>{{ a.program }}</dd><dt>E-mail</dt><dd>{{ a.email }}</dd><dt>Phone</dt><dd>{{ a.phone or '-' }}</dd>
+      <dt>Previous GPA</dt><dd>{{ a.previous_gpa or '-' }}</dd><dt>Submitted</dt><dd>{{ a.submitted_at }}</dd><dt>Statement</dt><dd>{{ a.statement or '-' }}</dd>
       {% if a.student_id %}<dt>Student record</dt><dd><a href="{{ url_for('facilities.student_detail', student_id=a.student_id) }}">open</a></dd>{% endif %}</dl>
     <form method="post" class="stack"><input type="hidden" name="action" value="attributes">{{ eav_fields(attrs, values, errors) }}<button class="secondary">Update application data</button></form>
   </div>

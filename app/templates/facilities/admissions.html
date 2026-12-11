@@ -2,7 +2,7 @@
 {% block content %}
 <div class="toolbar"><h1>Admission applications</h1><span class="spacer"></span>
   {% for s in ['', 'submitted','under_review','waitlisted','accepted','rejected'] %}<a class="btn small {{ '' if status == s or (not status and not s) else 'secondary' }}" href="{{ url_for('facilities.admissions', status=s or None) }}">{{ s.replace('_',' ') or 'all' }}</a>{% endfor %}
-  <a class="btn small secondary" href="{{ url_for('facilities.admission_apply') }}" target="_blank">public form ↗</a></div>
+  <a class="btn small secondary" href="{{ url_for('facilities.admission_apply') }}" target="_blank">public form</a></div>
 <div class="table-wrap"><table><tr><th>#</th><th>Applicant</th><th>E-mail</th><th>Program</th><th>GPA</th><th>Submitted</th><th>Status</th></tr>
 {% for a in rows %}<tr><td>{{ a.id }}</td><td><a href="{{ url_for('facilities.admission_detail', app_id=a.id) }}">{{ a.applicant_name }}</a></td><td>{{ a.email }}</td>
 <td>{{ a.program }}</td><td>{{ a.previous_gpa or '' }}</td><td>{{ a.submitted_at }}</td><td>{{ badge(a.status) }}</td></tr>

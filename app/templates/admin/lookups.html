@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block title %}Lookups{% endblock %}
 {% block content %}
 <h1>Lookup values</h1>
-<p class="muted">Code lists used across the system (room types, resource types, staff types, …). New values can be added here without any database change.</p>
+<p class="muted">Code lists used across the system (room types, resource types, staff types, ...). New values can be added here without any database change.</p>
 <div class="grid">{% for cat, items in cats.items() %}<div class="card"><h3>{{ cat }}</h3>
   {% for l in items %}<form method="post" class="inline" style="display:flex"><span style="flex:1;{{ '' if l.is_active else 'text-decoration:line-through;color:#999' }}">{{ l.label }} <small class="muted">{{ l.code }}</small></span><button class="small secondary" name="toggle" value="{{ l.id }}">{{ 'disable' if l.is_active else 'enable' }}</button></form>{% endfor %}
   <form method="post" class="inline" style="margin-top:.5rem"><input type="hidden" name="category" value="{{ cat }}"><input name="label" placeholder="new value" required size="16"><button class="small">Add</button></form></div>{% endfor %}</div>

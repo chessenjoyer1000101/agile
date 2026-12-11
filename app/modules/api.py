@@ -1,9 +1,3 @@
-"""JSON REST API (integration surface for LMS, HR system, mobile clients).
-
-All endpoints require an authenticated session. Change anticipation: a stable
-JSON contract lets new clients (mobile app, LMS plug-ins) be added without
-touching the web UI.
-"""
 from flask import Blueprint, abort, g, jsonify, request
 
 from .. import eav
@@ -92,7 +86,6 @@ def courses():
 @bp.route("/lms/sections/<int:section_id>/export")
 @login_required
 def lms_export(section_id):
-    """Feed consumed by an external LMS connector (content, assessments, roster)."""
     if not teaches_section(section_id) and not has_role("registrar"):
         abort(403)
     sec = query("SELECT s.id, c.code, c.title, t.code AS term, s.section_code, s.delivery_mode FROM course_section s"

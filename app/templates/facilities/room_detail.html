@@ -10,11 +10,11 @@
     <div class="card"><h2>Upcoming bookings</h2>
       <div class="table-wrap"><table><tr><th>From</th><th>To</th><th>Title</th><th>Purpose</th><th>By</th><th>Status</th></tr>
       {% for b in bookings %}<tr><td>{{ b.start_at }}</td><td>{{ b.end_at }}</td><td>{{ b.title }}</td><td>{{ b.purpose }}</td><td>{{ b.full_name }}</td><td>{{ badge(b.status) }}</td></tr>
-      {% else %}<tr><td colspan="6" class="muted">Room is free — no upcoming bookings.</td></tr>{% endfor %}</table></div>
+      {% else %}<tr><td colspan="6" class="muted">Room is free - no upcoming bookings.</td></tr>{% endfor %}</table></div>
       {% if sections %}<h3>Regular classes</h3>{% for s in sections %}<p>{{ s.code }}-{{ s.section_code }} · {{ s.schedule }}</p>{% endfor %}{% endif %}
     </div>
     <div class="card"><h2>Maintenance history</h2>
-      {% for m in issues %}<p>{{ badge(m.priority) }} {{ badge(m.status) }} <b>{{ m.title }}</b> <span class="muted">— {{ m.full_name }}, {{ m.created_at }}</span></p>
+      {% for m in issues %}<p>{{ badge(m.priority) }} {{ badge(m.status) }} <b>{{ m.title }}</b> <span class="muted">- {{ m.full_name }}, {{ m.created_at }}</span></p>
       {% else %}<p class="muted">No issues reported.</p>{% endfor %}
     </div>
   </div>

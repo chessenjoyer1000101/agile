@@ -2,6 +2,6 @@
 {% block content %}
 <h1>Notifications</h1>
 <div class="table-wrap"><table><tr><th>When</th><th>Notification</th></tr>
-{% for n in rows %}<tr><td class="muted">{{ n.created_at }}</td><td>{% if not n.is_read %}🔵 {% endif %}<a href="{{ n.link or '#' }}">{{ n.title }}</a></td></tr>
+{% for n in rows %}<tr class="{{ '' if n.is_read else 'unread' }}"><td class="muted">{{ n.created_at }}</td><td><a href="{{ n.link or '#' }}">{{ n.title }}</a></td></tr>
 {% else %}<tr><td colspan="2" class="muted">No notifications.</td></tr>{% endfor %}</table></div>
 {% endblock %}

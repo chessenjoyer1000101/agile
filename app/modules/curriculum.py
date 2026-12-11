@@ -1,12 +1,3 @@
-"""Curriculum module (Sprint 2).
-
-* Core & elective subject management: catalogue, program structure
-  (core/elective per program), prerequisites, sections, enrolment.
-* Technology integration: LMS link per section, multimedia learning content,
-  LMS sync + JSON export feed.
-* Assessment & evaluation: assignments, auto-graded quizzes, exams,
-  grading with feedback, grade release, final grades and secure grade view.
-"""
 from datetime import datetime
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
@@ -26,9 +17,7 @@ SECTION_SQL = (
     " LEFT JOIN room r ON r.id = s.room_id")
 
 
-# =========================================================================
 # Catalogue
-# =========================================================================
 @bp.route("/catalog")
 @login_required
 def catalog():
@@ -133,9 +122,7 @@ def section_new():
                            course_id=request.args.get("course_id", type=int))
 
 
-# =========================================================================
-# Student view: my program (core subjects + elective selection)
-# =========================================================================
+# My program
 @bp.route("/my-program")
 @roles_required("student")
 def my_program():
@@ -155,9 +142,7 @@ def my_program():
                            sections_by_course={s["course_id"]: s for s in open_sections})
 
 
-# =========================================================================
-# Section hub (LMS content, assessments, roster)
-# =========================================================================
+# Sections
 def _section_or_404(section_id):
     return query(SECTION_SQL + " WHERE s.id = ?", (section_id,), one=True) or abort(404)
 
@@ -272,7 +257,6 @@ def content_delete(content_id):
 @bp.route("/sections/<int:section_id>/finalize", methods=["POST"])
 @login_required
 def finalize(section_id):
-    """Compute final percentage and letter grade for every enrolled student."""
     _require_teacher(section_id)
     db = get_db()
     total_weight = query("SELECT COALESCE(SUM(weight_percent),0) w FROM assessment WHERE section_id = ?", (section_id,), one=True)["w"]
@@ -291,9 +275,7 @@ def finalize(section_id):
     return redirect(url_for("curriculum.section", section_id=section_id))
 
 
-# =========================================================================
 # Assessments
-# =========================================================================
 @bp.route("/sections/<int:section_id>/assessments/new", methods=["GET", "POST"])
 @login_required
 def assessment_new(section_id):
@@ -433,9 +415,7 @@ def grade(assessment_id):
     return redirect(url_for("curriculum.assessment", assessment_id=assessment_id))
 
 
-# =========================================================================
-# Secure grade view (student: own grades, parent: verified child's grades)
-# =========================================================================
+# Grades
 @bp.route("/grades")
 @login_required
 def grades():

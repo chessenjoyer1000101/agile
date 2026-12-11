@@ -1,4 +1,3 @@
--- =====================================================================
 -- Migration 002 - Entity-Attribute-Value (EAV) engine (Sprint 0)
 --
 -- Two storage strategies are supported (see docs/06_EAV_Model.md):
@@ -13,7 +12,6 @@
 -- Values are stored in typed tables (varchar, text, int, decimal, datetime)
 -- so that every value keeps a real SQL type, can be indexed, compared and
 -- validated by the database.
--- =====================================================================
 
 CREATE TABLE eav_entity_type (
     id          INTEGER PRIMARY KEY,

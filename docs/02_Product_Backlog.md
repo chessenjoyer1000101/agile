@@ -1,6 +1,6 @@
-# Product Backlog — University Management System (UMS)
+# Product Backlog - University Management System (UMS)
 
-> Generated from `scrum/backlog.py` by `python scrum/generate.py` — edit the data file, not this document.
+> Generated from `scrum/backlog.py` by `python scrum/generate.py` - edit the data file, not this document.
 
 **14 epics · 69 user stories · 263 story points · 6 sprints** (+ 10 anticipated future items in the icebox).
 
@@ -120,7 +120,7 @@ Priorities use MoSCoW (Must / Should / Could) and map to Jira priorities High / 
 
 ## Platform (cross-cutting)
 
-### E0 — Platform foundation & EAV engine
+### E0 - Platform foundation & EAV engine
 
 _Authentication, multi-role authorisation, versioned migrations, audit/notifications and the Entity-Attribute-Value engine used by every module._
 
@@ -334,7 +334,7 @@ _Authentication, multi-role authorisation, versioned migrations, audit/notificat
 
 **Implemented in:** `/ (app/modules/main.py)`
 
-### E13 — Change requests, API and release hardening
+### E13 - Change requests, API and release hardening
 
 _Change requests raised in Sprint Reviews, REST API for integrations, automated tests and release._
 
@@ -578,7 +578,7 @@ _Change requests raised in Sprint Reviews, REST API for integrations, automated 
 
 ## Facilities module
 
-### E1 — Classroom and laboratory management
+### E1 - Classroom and laboratory management
 
 _Scheduling, booking and tracking usage of classrooms and labs: availability, reservations for classes/events, maintenance reporting._
 
@@ -690,7 +690,7 @@ _Scheduling, booking and tracking usage of classrooms and labs: availability, re
 
 **Implemented in:** `/facilities/maintenance`
 
-### E2 — Administrative office automation
+### E2 - Administrative office automation
 
 _Digitise paper processes: student records, transcript generation, admission applications._
 
@@ -801,7 +801,7 @@ _Digitise paper processes: student records, transcript generation, admission app
 
 **Implemented in:** `/facilities/transcript-requests`
 
-### E3 — Resource allocation
+### E3 - Resource allocation
 
 _Allocate and track equipment, software licences and other resources to departments, faculty or students._
 
@@ -872,7 +872,7 @@ _Allocate and track equipment, software licences and other resources to departme
 
 ## Curriculum module
 
-### E4 — Core and elective subject management
+### E4 - Core and elective subject management
 
 _Define, organise and manage the course catalogue; students view core subjects and select electives._
 
@@ -979,7 +979,7 @@ _Define, organise and manage the course catalogue; students view core subjects a
 
 **Implemented in:** `/curriculum/my-program`
 
-### E5 — Technology integration (LMS)
+### E5 - Technology integration (LMS)
 
 _Integration with learning management systems for assignments, quizzes and multimedia content delivery._
 
@@ -1045,7 +1045,7 @@ _Integration with learning management systems for assignments, quizzes and multi
 
 **Implemented in:** `/api/lms/sections/<id>/export`
 
-### E6 — Assessment and evaluation
+### E6 - Assessment and evaluation
 
 _Professors create, administer and grade assignments and exams; students securely view grades and feedback._
 
@@ -1177,7 +1177,7 @@ _Professors create, administer and grade assignments and exams; students securel
 
 ## Staff module
 
-### E7 — Professor and TA management
+### E7 - Professor and TA management
 
 _Central directory of academic staff with contact info, office hours and assigned courses; TA role and responsibility management._
 
@@ -1264,7 +1264,7 @@ _Central directory of academic staff with contact info, office hours and assigne
 
 **Implemented in:** `/staff/ta`
 
-### E8 — Performance tracking
+### E8 - Performance tracking
 
 _Track staff performance, publish faculty research, manage professional development activities._
 
@@ -1330,7 +1330,7 @@ _Track staff performance, publish faculty research, manage professional developm
 
 **Implemented in:** `/staff/development`
 
-### E9 — Payroll and HR integration
+### E9 - Payroll and HR integration
 
 _Simplified interface to access payroll information, manage leave requests and view benefits._
 
@@ -1422,7 +1422,7 @@ _Simplified interface to access payroll information, manage leave requests and v
 
 ## Community module
 
-### E10 — Parent-to-teacher communication
+### E10 - Parent-to-teacher communication
 
 _Secure external-facing portal for parents to communicate with teachers, view their child's progress and receive announcements._
 
@@ -1488,7 +1488,7 @@ _Secure external-facing portal for parents to communicate with teachers, view th
 
 **Implemented in:** `/community/messages`
 
-### E11 — Student-to-staff communication
+### E11 - Student-to-staff communication
 
 _Messaging and forum for students to ask questions, schedule meetings with professors and receive academic guidance._
 
@@ -1553,7 +1553,7 @@ _Messaging and forum for students to ask questions, schedule meetings with profe
 
 **Implemented in:** `/community/forum`
 
-### E12 — Announcements and events
+### E12 - Announcements and events
 
 _Centralised hub for university-wide announcements, upcoming events and important deadlines._
 
@@ -1619,7 +1619,7 @@ _Centralised hub for university-wide announcements, upcoming events and importan
 **Implemented in:** `/community/announcements`
 
 
-## Icebox — anticipated future items
+## Icebox - anticipated future items
 
 Known-unknowns kept visible so that today's design does not block them (see 04_Change_Anticipation.md).
 

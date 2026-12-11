@@ -1,9 +1,7 @@
--- =====================================================================
 -- Migration 005 - Staff module (Sprint 3)
 --   * Professor & TA management (directory, office hours, TA duties)
 --   * Performance tracking (reviews, research publications, professional development)
 --   * Payroll & HR integration (payslips, leave requests, benefits)
--- =====================================================================
 
 CREATE TABLE office_hour (
     id          INTEGER PRIMARY KEY,

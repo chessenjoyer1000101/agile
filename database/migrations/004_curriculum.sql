@@ -1,11 +1,9 @@
--- =====================================================================
 -- Migration 004 - Curriculum module (Sprint 2)
 --   * Core & elective subject management (catalogue, programs, prerequisites)
 --   * Technology integration (LMS links, online content)
 --   * Assessment & evaluation (assignments, quizzes, exams, grades, feedback)
 -- Staff table is needed for instructors, so it is created here and extended
 -- by the Staff module in migration 005.
--- =====================================================================
 
 CREATE TABLE staff (
     id              INTEGER PRIMARY KEY,

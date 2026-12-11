@@ -1,4 +1,4 @@
-# Teamwork — Scrum Team Charter & Working Agreement
+# Teamwork: Scrum Team Charter & Working Agreement
 
 > Team of three. Roles and epic ownership are also recorded in `scrum/backlog.py` (`TEAM`, `OWNERS`) and appear in the sprint backlogs and on every Jira story (label `owner-…`).
 
@@ -10,7 +10,7 @@
 | Scrum Master + Developer | Galal Shoeib | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
 | Developer | Ahmed Hesham | Develops the Curriculum module (E4–E6), parent-to-teacher and student-to-staff communication (E10–E11), UI and test automation | `app/modules/curriculum.py`, `004_curriculum.sql`, `app/modules/community.py`, `tests/` (83 pts) |
 
-Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone — a second member reviews the PR first.
+Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone, a second member reviews the PR first.
 
 Ownership means "first point of contact", not exclusivity. Everyone reviews and changes everyone's code (collective ownership). EAV, migrations and tests are shared by all.
 

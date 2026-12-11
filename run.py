@@ -1,4 +1,3 @@
-"""Entry point: `python run.py` (auto-creates and seeds the database on first run)."""
 import os
 
 from app import create_app

@@ -1,4 +1,3 @@
-"""Business rules enforced by the database (see docs/05_Database_Architecture.md, section 5)."""
 import sqlite3
 
 import pytest

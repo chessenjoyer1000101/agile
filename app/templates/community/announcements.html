@@ -11,8 +11,8 @@
   <label><input type="checkbox" name="is_pinned" value="1"> Pin to top</label><button>Publish</button>
   <p class="muted">Urgent announcements also create a notification for every targeted user.</p></form></details>{% endif %}
 {% for a in rows %}<div class="card ann {{ a.priority }}">
-  <b>{% if a.is_pinned %}📌 {% endif %}{{ a.title }}</b> {% if a.priority != 'normal' %}{{ badge(a.priority) }}{% endif %}
-  <span class="muted">— {{ a.author }} · {{ a.publish_at[:16] }} · to {{ a.audience_role or 'everyone' }}{{ ' / ' ~ a.dept if a.dept }}{{ ' / ' ~ a.course if a.course }}{% if a.expires_at %} · until {{ a.expires_at }}{% endif %}</span>
+  <b>{% if a.is_pinned %}<span class="badge">Pinned</span> {% endif %}{{ a.title }}</b> {% if a.priority != 'normal' %}{{ badge(a.priority) }}{% endif %}
+  <span class="muted">- {{ a.author }} · {{ a.publish_at[:16] }} · to {{ a.audience_role or 'everyone' }}{{ ' / ' ~ a.dept if a.dept }}{{ ' / ' ~ a.course if a.course }}{% if a.expires_at %} · until {{ a.expires_at }}{% endif %}</span>
   <p>{{ a.body }}</p>
   {% if a.author_id == g.user.id or has_role() %}<form method="post" action="{{ url_for('community.announcement_delete', ann_id=a.id) }}"><button class="small secondary">Delete</button></form>{% endif %}
 </div>{% else %}<p class="muted">No announcements.</p>{% endfor %}

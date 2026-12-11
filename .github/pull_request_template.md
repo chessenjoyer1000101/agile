@@ -1,5 +1,5 @@
 ## Jira issue
-UMS-<key> — <story title>
+SCRUM-<key> — <story title>
 
 ## What changed
 -

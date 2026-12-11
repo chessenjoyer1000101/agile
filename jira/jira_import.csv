@@ -1,51 +1,51 @@
-Issue Id,Parent Id,Issue Type,Summary,Epic Name,Description,Priority,Story Points,Sprint,Component,Labels,Labels,Labels,Labels,Labels
+Issue Id,Parent Id,Issue Type,Summary,Epic Name,Description,Priority,Story Points,Sprint,Component,Labels,Labels,Labels,Labels,Labels,Labels
 E0,,Epic,[Platform] Platform foundation & EAV engine,Platform foundation & EAV engine,"Authentication, multi-role authorisation, versioned migrations, audit/notifications and the Entity-Attribute-Value engine used by every module.
 
-Stories: US-01, US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09, US-10",High,,,Platform,platform,epic,,,
+Stories: US-01, US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09, US-10",High,,,Platform,platform,epic,,,,
 E1,,Epic,[Facilities] Classroom and laboratory management,Classroom and laboratory management,"Scheduling, booking and tracking usage of classrooms and labs: availability, reservations for classes/events, maintenance reporting.
 
-Stories: US-11, US-12, US-13, US-14, US-15",High,,,Facilities,facilities,epic,,,
+Stories: US-11, US-12, US-13, US-14, US-15",High,,,Facilities,facilities,epic,,,,
 E2,,Epic,[Facilities] Administrative office automation,Administrative office automation,"Digitise paper processes: student records, transcript generation, admission applications.
 
-Stories: US-16, US-17, US-18, US-19, US-20",High,,,Facilities,facilities,epic,,,
+Stories: US-16, US-17, US-18, US-19, US-20",High,,,Facilities,facilities,epic,,,,
 E3,,Epic,[Facilities] Resource allocation,Resource allocation,"Allocate and track equipment, software licences and other resources to departments, faculty or students.
 
-Stories: US-21, US-22, US-23",High,,,Facilities,facilities,epic,,,
+Stories: US-21, US-22, US-23",High,,,Facilities,facilities,epic,,,,
 E4,,Epic,[Curriculum] Core and elective subject management,Core and elective subject management,"Define, organise and manage the course catalogue; students view core subjects and select electives.
 
-Stories: US-24, US-25, US-26, US-27, US-28",High,,,Curriculum,curriculum,epic,,,
+Stories: US-24, US-25, US-26, US-27, US-28",High,,,Curriculum,curriculum,epic,,,,
 E5,,Epic,[Curriculum] Technology integration (LMS),Technology integration (LMS),"Integration with learning management systems for assignments, quizzes and multimedia content delivery.
 
-Stories: US-29, US-30, US-31",High,,,Curriculum,curriculum,epic,,,
+Stories: US-29, US-30, US-31",High,,,Curriculum,curriculum,epic,,,,
 E6,,Epic,[Curriculum] Assessment and evaluation,Assessment and evaluation,"Professors create, administer and grade assignments and exams; students securely view grades and feedback.
 
-Stories: US-32, US-33, US-34, US-35, US-36, US-37",High,,,Curriculum,curriculum,epic,,,
+Stories: US-32, US-33, US-34, US-35, US-36, US-37",High,,,Curriculum,curriculum,epic,,,,
 E7,,Epic,[Staff] Professor and TA management,Professor and TA management,"Central directory of academic staff with contact info, office hours and assigned courses; TA role and responsibility management.
 
-Stories: US-38, US-39, US-40, US-41",High,,,Staff,staff,epic,,,
+Stories: US-38, US-39, US-40, US-41",High,,,Staff,staff,epic,,,,
 E8,,Epic,[Staff] Performance tracking,Performance tracking,"Track staff performance, publish faculty research, manage professional development activities.
 
-Stories: US-42, US-43, US-44",High,,,Staff,staff,epic,,,
+Stories: US-42, US-43, US-44",High,,,Staff,staff,epic,,,,
 E9,,Epic,[Staff] Payroll and HR integration,Payroll and HR integration,"Simplified interface to access payroll information, manage leave requests and view benefits.
 
-Stories: US-45, US-46, US-47, US-48",High,,,Staff,staff,epic,,,
+Stories: US-45, US-46, US-47, US-48",High,,,Staff,staff,epic,,,,
 E10,,Epic,[Community] Parent-to-teacher communication,Parent-to-teacher communication,"Secure external-facing portal for parents to communicate with teachers, view their child's progress and receive announcements.
 
-Stories: US-49, US-50, US-51",High,,,Community,community,epic,,,
+Stories: US-49, US-50, US-51",High,,,Community,community,epic,,,,
 E11,,Epic,[Community] Student-to-staff communication,Student-to-staff communication,"Messaging and forum for students to ask questions, schedule meetings with professors and receive academic guidance.
 
-Stories: US-52, US-53, US-54",High,,,Community,community,epic,,,
+Stories: US-52, US-53, US-54",High,,,Community,community,epic,,,,
 E12,,Epic,[Community] Announcements and events,Announcements and events,"Centralised hub for university-wide announcements, upcoming events and important deadlines.
 
-Stories: US-55, US-56, US-57",High,,,Community,community,epic,,,
+Stories: US-55, US-56, US-57",High,,,Community,community,epic,,,,
 E13,,Epic,"[Platform] Change requests, API and release hardening","Change requests, API and release hardening","Change requests raised in Sprint Reviews, REST API for integrations, automated tests and release.
 
-Stories: US-58, US-59, US-60, US-61, US-62, US-63, US-64, US-65, US-66, US-67, US-68, US-69",High,,,Platform,platform,epic,,,
+Stories: US-58, US-59, US-60, US-61, US-62, US-63, US-64, US-65, US-66, US-67, US-68, US-69",High,,,Platform,platform,epic,,,,
 US-01,E0,Story,"US-01 Project repository, branching strategy and CI",,"As a development team, I want a shared Git repository with a branching strategy and automated tests on every push, so that we integrate continuously and never break main.
 
 Acceptance criteria:
 - Given a push or pull request, when CI runs, then the whole test-suite runs and the result is visible on the PR
-- main is protected: changes arrive through reviewed pull requests from feature branches named feature/UMS-<id>-<slug>
+- main is protected: changes arrive through reviewed pull requests from feature branches named feature/SCRUM-<id>-<slug>
 - README explains how to run the system locally in under 5 minutes
 
 Change anticipation:
@@ -53,11 +53,13 @@ Change anticipation:
 - Design response: CI defined as code (.github/workflows/ci.yml) with a version matrix
 
 Implementation: .github/workflows/ci.yml, README.md
-Backlog id: US-01",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-01,,
-US-01-T1,US-01,Sub-task,"DB: tables, constraints/triggers and migration",,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,
-US-01-T2,US-01,Sub-task,Backend: routes and service logic,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,
-US-01-T3,US-01,Sub-task,UI: templates and forms,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,
-US-01-T4,US-01,Sub-task,Tests: automated tests for acceptance criteria and rules,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,
+Backlog id: US-01
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-01,owner-abdulrahman-alsaeed,,
+US-01-T1,US-01,Sub-task,"DB: tables, constraints/triggers and migration",,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,,
+US-01-T2,US-01,Sub-task,Backend: routes and service logic,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,,
+US-01-T3,US-01,Sub-task,UI: templates and forms,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,,
+US-01-T4,US-01,Sub-task,Tests: automated tests for acceptance criteria and rules,,"Sub-task of US-01 Project repository, branching strategy and CI",High,,UMS Sprint 0,Platform,us-01,,,,,
 US-02,E0,Story,US-02 Secure login and role-based access,,"As a university user, I want to log in with my account and only see the functions of my role(s), so that data is protected and the interface is not cluttered.
 
 Acceptance criteria:
@@ -71,11 +73,13 @@ Change anticipation:
 - Design response: Roles are rows in `role`; access checks use role codes; authentication isolated in app/auth.py so an SSO provider can replace it
 
 Implementation: app/auth.py, role, user_role
-Backlog id: US-02",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-02,,
-US-02-T1,US-02,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,
-US-02-T2,US-02,Sub-task,Backend: routes and service logic,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,
-US-02-T3,US-02,Sub-task,UI: templates and forms,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,
-US-02-T4,US-02,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,
+Backlog id: US-02
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-02,owner-abdulrahman-alsaeed,,
+US-02-T1,US-02,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,,
+US-02-T2,US-02,Sub-task,Backend: routes and service logic,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,,
+US-02-T3,US-02,Sub-task,UI: templates and forms,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,,
+US-02-T4,US-02,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-02 Secure login and role-based access,High,,UMS Sprint 0,Platform,us-02,,,,,
 US-03,E0,Story,US-03 Users with multiple roles,,"As a administrator, I want to create users and give them one or more roles, so that a professor who is also a parent uses a single account.
 
 Acceptance criteria:
@@ -87,11 +91,13 @@ Change anticipation:
 - Design response: M:N user_role table, no role column on the user
 
 Implementation: /admin/users
-Backlog id: US-03",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-03,,
-US-03-T1,US-03,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,
-US-03-T2,US-03,Sub-task,Backend: routes and service logic,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,
-US-03-T3,US-03,Sub-task,UI: templates and forms,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,
-US-03-T4,US-03,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,
+Backlog id: US-03
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-03,owner-abdulrahman-alsaeed,,
+US-03-T1,US-03,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,,
+US-03-T2,US-03,Sub-task,Backend: routes and service logic,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,,
+US-03-T3,US-03,Sub-task,UI: templates and forms,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,,
+US-03-T4,US-03,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-03 Users with multiple roles,High,,UMS Sprint 0,Platform,us-03,,,,,
 US-04,E0,Story,US-04 Versioned database migrations,,"As a development team, I want schema changes to be applied automatically and exactly once per environment, so that every sprint can evolve the database without data loss.
 
 Acceptance criteria:
@@ -104,11 +110,13 @@ Change anticipation:
 - Design response: Append-only migrations, never edit an applied one
 
 Implementation: app/db.py::migrate, /admin/schema
-Backlog id: US-04",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-04,,
-US-04-T1,US-04,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,
-US-04-T2,US-04,Sub-task,Backend: routes and service logic,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,
-US-04-T3,US-04,Sub-task,UI: templates and forms,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,
-US-04-T4,US-04,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,
+Backlog id: US-04
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 0,Platform,platform,sprint-0,us-04,owner-abdulrahman-alsaeed,,
+US-04-T1,US-04,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,,
+US-04-T2,US-04,Sub-task,Backend: routes and service logic,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,,
+US-04-T3,US-04,Sub-task,UI: templates and forms,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,,
+US-04-T4,US-04,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-04 Versioned database migrations,High,,UMS Sprint 0,Platform,us-04,,,,,
 US-05,E0,Story,US-05 EAV engine with typed values,,"As a administrator, I want to attach new attributes to rooms, courses, staff, students, ... without changing the database, so that new data requirements are delivered in minutes instead of a release.
 
 Acceptance criteria:
@@ -122,11 +130,13 @@ Change anticipation:
 - Design response: Hybrid EAV: stable columns relational, volatile attributes in EAV
 
 Implementation: app/eav.py, 002_eav.sql
-Backlog id: US-05",High,8,UMS Sprint 0,Platform,platform,sprint-0,us-05,,
-US-05-T1,US-05,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,
-US-05-T2,US-05,Sub-task,Backend: routes and service logic,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,
-US-05-T3,US-05,Sub-task,UI: templates and forms,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,
-US-05-T4,US-05,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,
+Backlog id: US-05
+
+Owner: AbdulRahman AlSaeed",High,8,UMS Sprint 0,Platform,platform,sprint-0,us-05,owner-abdulrahman-alsaeed,,
+US-05-T1,US-05,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
+US-05-T2,US-05,Sub-task,Backend: routes and service logic,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
+US-05-T3,US-05,Sub-task,UI: templates and forms,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
+US-05-T4,US-05,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-05 EAV engine with typed values,High,,UMS Sprint 0,Platform,us-05,,,,,
 US-06,E0,Story,US-06 EAV attribute designer,,"As a administrator, I want a screen to create, edit, deactivate attributes, their validation rules and select options, so that I do not need a developer to add a field.
 
 Acceptance criteria:
@@ -139,11 +149,13 @@ Change anticipation:
 - Design response: eav_attribute_group + sort_order already in the schema
 
 Implementation: /admin/eav/<type>
-Backlog id: US-06",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-06,,
-US-06-T1,US-06,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,
-US-06-T2,US-06,Sub-task,Backend: routes and service logic,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,
-US-06-T3,US-06,Sub-task,UI: templates and forms,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,
-US-06-T4,US-06,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,
+Backlog id: US-06
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 0,Platform,platform,sprint-0,us-06,owner-abdulrahman-alsaeed,,
+US-06-T1,US-06,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
+US-06-T2,US-06,Sub-task,Backend: routes and service logic,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
+US-06-T3,US-06,Sub-task,UI: templates and forms,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
+US-06-T4,US-06,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-06 EAV attribute designer,High,,UMS Sprint 0,Platform,us-06,,,,,
 US-07,E0,Story,US-07 Custom entity types (pure EAV) with generic screens,,"As a administrator, I want to define a completely new kind of record (e.g. Student Club) and manage its records, so that new business objects need no new table, code or deployment.
 
 Acceptance criteria:
@@ -156,11 +168,13 @@ Change anticipation:
 - Design response: storage='eav' entity types + eav_entity table
 
 Implementation: /admin/records/<type>
-Backlog id: US-07",Medium,5,UMS Sprint 0,Platform,platform,sprint-0,us-07,,
-US-07-T1,US-07,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,
-US-07-T2,US-07,Sub-task,Backend: routes and service logic,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,
-US-07-T3,US-07,Sub-task,UI: templates and forms,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,
-US-07-T4,US-07,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,
+Backlog id: US-07
+
+Owner: AbdulRahman AlSaeed",Medium,5,UMS Sprint 0,Platform,platform,sprint-0,us-07,owner-abdulrahman-alsaeed,,
+US-07-T1,US-07,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
+US-07-T2,US-07,Sub-task,Backend: routes and service logic,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
+US-07-T3,US-07,Sub-task,UI: templates and forms,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
+US-07-T4,US-07,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-07 Custom entity types (pure EAV) with generic screens,Medium,,UMS Sprint 0,Platform,us-07,,,,,
 US-08,E0,Story,US-08 Admin-managed lookup lists,,"As a administrator, I want to add values to code lists such as room types, resource types, staff types and event categories, so that new categories do not require a developer.
 
 Acceptance criteria:
@@ -172,11 +186,13 @@ Change anticipation:
 - Design response: Generic `lookup` table referenced by FK
 
 Implementation: /admin/lookups
-Backlog id: US-08",Medium,2,UMS Sprint 0,Platform,platform,sprint-0,us-08,,
-US-08-T1,US-08,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,
-US-08-T2,US-08,Sub-task,Backend: routes and service logic,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,
-US-08-T3,US-08,Sub-task,UI: templates and forms,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,
-US-08-T4,US-08,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,
+Backlog id: US-08
+
+Owner: AbdulRahman AlSaeed",Medium,2,UMS Sprint 0,Platform,platform,sprint-0,us-08,owner-abdulrahman-alsaeed,,
+US-08-T1,US-08,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,,
+US-08-T2,US-08,Sub-task,Backend: routes and service logic,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,,
+US-08-T3,US-08,Sub-task,UI: templates and forms,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,,
+US-08-T4,US-08,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-08 Admin-managed lookup lists,Medium,,UMS Sprint 0,Platform,us-08,,,,,
 US-09,E0,Story,US-09 Audit log and in-app notifications,,"As a user, I want to be notified about events that concern me and administrators want an audit trail, so that nothing important is missed and actions are traceable.
 
 Acceptance criteria:
@@ -188,11 +204,13 @@ Change anticipation:
 - Design response: Notifications stored once; delivery channels can be added as consumers
 
 Implementation: audit_log, notification, /notifications
-Backlog id: US-09",Medium,3,UMS Sprint 0,Platform,platform,sprint-0,us-09,,
-US-09-T1,US-09,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,
-US-09-T2,US-09,Sub-task,Backend: routes and service logic,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,
-US-09-T3,US-09,Sub-task,UI: templates and forms,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,
-US-09-T4,US-09,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,
+Backlog id: US-09
+
+Owner: AbdulRahman AlSaeed",Medium,3,UMS Sprint 0,Platform,platform,sprint-0,us-09,owner-abdulrahman-alsaeed,,
+US-09-T1,US-09,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,,
+US-09-T2,US-09,Sub-task,Backend: routes and service logic,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,,
+US-09-T3,US-09,Sub-task,UI: templates and forms,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,,
+US-09-T4,US-09,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-09 Audit log and in-app notifications,Medium,,UMS Sprint 0,Platform,us-09,,,,,
 US-10,E0,Story,US-10 Role-based dashboard,,"As a user, I want a dashboard with my courses, due work, children, announcements, events and notifications, so that I see what matters to me on one page.
 
 Acceptance criteria:
@@ -206,11 +224,13 @@ Change anticipation:
 - Design response: Dashboard assembles independent widgets
 
 Implementation: / (app/modules/main.py)
-Backlog id: US-10",Medium,3,UMS Sprint 0,Platform,platform,sprint-0,us-10,,
-US-10-T1,US-10,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,
-US-10-T2,US-10,Sub-task,Backend: routes and service logic,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,
-US-10-T3,US-10,Sub-task,UI: templates and forms,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,
-US-10-T4,US-10,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,
+Backlog id: US-10
+
+Owner: AbdulRahman AlSaeed",Medium,3,UMS Sprint 0,Platform,platform,sprint-0,us-10,owner-abdulrahman-alsaeed,,
+US-10-T1,US-10,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,,
+US-10-T2,US-10,Sub-task,Backend: routes and service logic,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,,
+US-10-T3,US-10,Sub-task,UI: templates and forms,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,,
+US-10-T4,US-10,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-10 Role-based dashboard,Medium,,UMS Sprint 0,Platform,us-10,,,,,
 US-11,E1,Story,US-11 Room and lab catalogue,,"As a facilities manager, I want to maintain rooms and labs with building, type, capacity, department and custom features, so that everyone has accurate information about teaching spaces.
 
 Acceptance criteria:
@@ -223,11 +243,13 @@ Change anticipation:
 - Design response: Room is a hybrid EAV entity; types in lookup
 
 Implementation: /facilities/rooms
-Backlog id: US-11",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-11,,
-US-11-T1,US-11,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,
-US-11-T2,US-11,Sub-task,Backend: routes and service logic,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,
-US-11-T3,US-11,Sub-task,UI: templates and forms,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,
-US-11-T4,US-11,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,
+Backlog id: US-11
+
+Owner: Galal Soheib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-11,owner-galal-soheib,,
+US-11-T1,US-11,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
+US-11-T2,US-11,Sub-task,Backend: routes and service logic,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
+US-11-T3,US-11,Sub-task,UI: templates and forms,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
+US-11-T4,US-11,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
 US-12,E1,Story,US-12 Room availability search,,"As a lecturer or student, I want to search rooms free in a time window with a minimum capacity and features, so that I can quickly find a suitable room.
 
 Acceptance criteria:
@@ -240,11 +262,13 @@ Change anticipation:
 - Design response: EAV attribute filter is generic
 
 Implementation: /facilities/rooms?free_from=..., /api/rooms/available
-Backlog id: US-12",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-12,,
-US-12-T1,US-12,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,
-US-12-T2,US-12,Sub-task,Backend: routes and service logic,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,
-US-12-T3,US-12,Sub-task,UI: templates and forms,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,
-US-12-T4,US-12,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,
+Backlog id: US-12
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-12,owner-galal-soheib,,
+US-12-T1,US-12,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
+US-12-T2,US-12,Sub-task,Backend: routes and service logic,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
+US-12-T3,US-12,Sub-task,UI: templates and forms,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
+US-12-T4,US-12,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
 US-13,E1,Story,US-13 Reserve rooms for classes and events,,"As a lecturer or staff member, I want to book a room once or weekly for a class, exam, meeting or event, so that spaces are reserved without double-booking.
 
 Acceptance criteria:
@@ -258,11 +282,13 @@ Change anticipation:
 - Design response: Purposes in lookup; recurrence_group column
 
 Implementation: /facilities/bookings/new
-Backlog id: US-13",High,8,UMS Sprint 1,Facilities,facilities,sprint-1,us-13,,
-US-13-T1,US-13,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,
-US-13-T2,US-13,Sub-task,Backend: routes and service logic,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,
-US-13-T3,US-13,Sub-task,UI: templates and forms,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,
-US-13-T4,US-13,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,
+Backlog id: US-13
+
+Owner: Galal Soheib",High,8,UMS Sprint 1,Facilities,facilities,sprint-1,us-13,owner-galal-soheib,,
+US-13-T1,US-13,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
+US-13-T2,US-13,Sub-task,Backend: routes and service logic,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
+US-13-T3,US-13,Sub-task,UI: templates and forms,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
+US-13-T4,US-13,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
 US-14,E1,Story,US-14 Booking approval workflow,,"As a facilities manager, I want to approve or reject pending bookings and requesters to cancel their own, so that space usage is controlled.
 
 Acceptance criteria:
@@ -275,11 +301,13 @@ Change anticipation:
 - Design response: Status with CHECK; approval logic in one function
 
 Implementation: /facilities/bookings
-Backlog id: US-14",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-14,,
-US-14-T1,US-14,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,
-US-14-T2,US-14,Sub-task,Backend: routes and service logic,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,
-US-14-T3,US-14,Sub-task,UI: templates and forms,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,
-US-14-T4,US-14,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,
+Backlog id: US-14
+
+Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-14,owner-galal-soheib,,
+US-14-T1,US-14,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T2,US-14,Sub-task,Backend: routes and service logic,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T3,US-14,Sub-task,UI: templates and forms,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
+US-14-T4,US-14,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-14 Booking approval workflow,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
 US-15,E1,Story,US-15 Report and track maintenance issues,,"As a room user, I want to report a problem in a room and follow its resolution, so that rooms are kept in working order.
 
 Acceptance criteria:
@@ -293,11 +321,13 @@ Change anticipation:
 - Design response: assigned_to references users; priority CHECK list
 
 Implementation: /facilities/maintenance
-Backlog id: US-15",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-15,,
-US-15-T1,US-15,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,
-US-15-T2,US-15,Sub-task,Backend: routes and service logic,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,
-US-15-T3,US-15,Sub-task,UI: templates and forms,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,
-US-15-T4,US-15,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,
+Backlog id: US-15
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-15,owner-galal-soheib,,
+US-15-T1,US-15,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
+US-15-T2,US-15,Sub-task,Backend: routes and service logic,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
+US-15-T3,US-15,Sub-task,UI: templates and forms,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
+US-15-T4,US-15,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
 US-16,E2,Story,US-16 Student records management,,"As a registrar, I want to create, search and update student records, so that paper files are no longer needed.
 
 Acceptance criteria:
@@ -311,11 +341,13 @@ Change anticipation:
 - Design response: Student is a hybrid EAV entity
 
 Implementation: /facilities/students
-Backlog id: US-16",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-16,,
-US-16-T1,US-16,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,
-US-16-T2,US-16,Sub-task,Backend: routes and service logic,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,
-US-16-T3,US-16,Sub-task,UI: templates and forms,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,
-US-16-T4,US-16,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,
+Backlog id: US-16
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-16,owner-galal-soheib,,
+US-16-T1,US-16,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
+US-16-T2,US-16,Sub-task,Backend: routes and service logic,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
+US-16-T3,US-16,Sub-task,UI: templates and forms,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
+US-16-T4,US-16,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
 US-17,E2,Story,US-17 Online admission application,,"As a applicant, I want to apply online without an account, so that I do not need to submit paper forms.
 
 Acceptance criteria:
@@ -328,11 +360,13 @@ Change anticipation:
 - Design response: Admission application is a hybrid EAV entity
 
 Implementation: /facilities/admissions/apply
-Backlog id: US-17",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-17,,
-US-17-T1,US-17,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,
-US-17-T2,US-17,Sub-task,Backend: routes and service logic,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,
-US-17-T3,US-17,Sub-task,UI: templates and forms,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,
-US-17-T4,US-17,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,
+Backlog id: US-17
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-17,owner-galal-soheib,,
+US-17-T1,US-17,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
+US-17-T2,US-17,Sub-task,Backend: routes and service logic,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
+US-17-T3,US-17,Sub-task,UI: templates and forms,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
+US-17-T4,US-17,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
 US-18,E2,Story,US-18 Admission review and decision,,"As a registrar, I want to review applications and record decisions, so that admitted applicants become students automatically.
 
 Acceptance criteria:
@@ -345,11 +379,13 @@ Change anticipation:
 - Design response: Status workflow in CHECK; decision logic isolated
 
 Implementation: /facilities/admissions/<id>
-Backlog id: US-18",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-18,,
-US-18-T1,US-18,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,
-US-18-T2,US-18,Sub-task,Backend: routes and service logic,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,
-US-18-T3,US-18,Sub-task,UI: templates and forms,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,
-US-18-T4,US-18,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,
+Backlog id: US-18
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-18,owner-galal-soheib,,
+US-18-T1,US-18,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
+US-18-T2,US-18,Sub-task,Backend: routes and service logic,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
+US-18-T3,US-18,Sub-task,UI: templates and forms,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
+US-18-T4,US-18,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
 US-19,E2,Story,US-19 Generate transcripts,,"As a student or registrar, I want to generate a transcript with grades, credits and GPA, so that transcripts are produced instantly.
 
 Acceptance criteria:
@@ -363,11 +399,13 @@ Change anticipation:
 - Design response: grade_scale table instead of hard-coded scale
 
 Implementation: /facilities/students/<id>/transcript
-Backlog id: US-19",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-19,,
-US-19-T1,US-19,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,
-US-19-T2,US-19,Sub-task,Backend: routes and service logic,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,
-US-19-T3,US-19,Sub-task,UI: templates and forms,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,
-US-19-T4,US-19,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,
+Backlog id: US-19
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-19,owner-galal-soheib,,
+US-19-T1,US-19,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
+US-19-T2,US-19,Sub-task,Backend: routes and service logic,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
+US-19-T3,US-19,Sub-task,UI: templates and forms,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
+US-19-T4,US-19,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
 US-20,E2,Story,US-20 Transcript request workflow,,"As a student, I want to request an official transcript and be notified when it is issued, so that I can track my request.
 
 Acceptance criteria:
@@ -380,11 +418,13 @@ Change anticipation:
 - Design response: Request table can later reference a payment
 
 Implementation: /facilities/transcript-requests
-Backlog id: US-20",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-20,,
-US-20-T1,US-20,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,
-US-20-T2,US-20,Sub-task,Backend: routes and service logic,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,
-US-20-T3,US-20,Sub-task,UI: templates and forms,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,
-US-20-T4,US-20,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,
+Backlog id: US-20
+
+Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-20,owner-galal-soheib,,
+US-20-T1,US-20,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
+US-20-T2,US-20,Sub-task,Backend: routes and service logic,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
+US-20-T3,US-20,Sub-task,UI: templates and forms,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
+US-20-T4,US-20,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
 US-21,E3,Story,US-21 Resource inventory,,"As a facilities manager, I want to register equipment, licences and other resources with quantities and owner department, so that we know what the university owns.
 
 Acceptance criteria:
@@ -397,11 +437,13 @@ Change anticipation:
 - Design response: Types in lookup, attributes in EAV
 
 Implementation: /facilities/resources
-Backlog id: US-21",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-21,,
-US-21-T1,US-21,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,
-US-21-T2,US-21,Sub-task,Backend: routes and service logic,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,
-US-21-T3,US-21,Sub-task,UI: templates and forms,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,
-US-21-T4,US-21,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,
+Backlog id: US-21
+
+Owner: Galal Soheib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-21,owner-galal-soheib,,
+US-21-T1,US-21,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
+US-21-T2,US-21,Sub-task,Backend: routes and service logic,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
+US-21-T3,US-21,Sub-task,UI: templates and forms,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
+US-21-T4,US-21,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
 US-22,E3,Story,US-22 Allocate resources,,"As a facilities manager, I want to allocate units of a resource to a department, a staff member or a student, so that resources are distributed fairly and traceably.
 
 Acceptance criteria:
@@ -415,11 +457,13 @@ Change anticipation:
 - Design response: target_type CHECK + nullable FKs; extendable
 
 Implementation: /facilities/resources/<id>
-Backlog id: US-22",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-22,,
-US-22-T1,US-22,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,
-US-22-T2,US-22,Sub-task,Backend: routes and service logic,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,
-US-22-T3,US-22,Sub-task,UI: templates and forms,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,
-US-22-T4,US-22,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,
+Backlog id: US-22
+
+Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-22,owner-galal-soheib,,
+US-22-T1,US-22,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
+US-22-T2,US-22,Sub-task,Backend: routes and service logic,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
+US-22-T3,US-22,Sub-task,UI: templates and forms,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
+US-22-T4,US-22,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
 US-23,E3,Story,US-23 Track allocations and returns,,"As a facilities manager, I want to see who holds what and mark returns, so that nothing gets lost.
 
 Acceptance criteria:
@@ -432,11 +476,13 @@ Change anticipation:
 - Design response: due_back stored; reminders can be a scheduled job
 
 Implementation: /facilities/resources
-Backlog id: US-23",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-23,,
-US-23-T1,US-23,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,
-US-23-T2,US-23,Sub-task,Backend: routes and service logic,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,
-US-23-T3,US-23,Sub-task,UI: templates and forms,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,
-US-23-T4,US-23,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,
+Backlog id: US-23
+
+Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-23,owner-galal-soheib,,
+US-23-T1,US-23,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
+US-23-T2,US-23,Sub-task,Backend: routes and service logic,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
+US-23-T3,US-23,Sub-task,UI: templates and forms,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
+US-23-T4,US-23,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
 US-24,E4,Story,US-24 Course catalogue,,"As a registrar, I want to define and maintain courses (code, title, credits, department, description), so that the catalogue is always current.
 
 Acceptance criteria:
@@ -449,11 +495,13 @@ Change anticipation:
 - Design response: Course is a hybrid EAV entity
 
 Implementation: /curriculum/catalog
-Backlog id: US-24",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-24,,
-US-24-T1,US-24,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,
-US-24-T2,US-24,Sub-task,Backend: routes and service logic,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,
-US-24-T3,US-24,Sub-task,UI: templates and forms,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,
-US-24-T4,US-24,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,
+Backlog id: US-24
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-24,owner-ahmed-hesham,,
+US-24-T1,US-24,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,,
+US-24-T2,US-24,Sub-task,Backend: routes and service logic,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,,
+US-24-T3,US-24,Sub-task,UI: templates and forms,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,,
+US-24-T4,US-24,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-24 Course catalogue,High,,UMS Sprint 2,Curriculum,us-24,,,,,
 US-25,E4,Story,US-25 Program structure: core and elective,,"As a registrar, I want to mark a course as core or elective per program with a recommended year, so that each program has a clear structure.
 
 Acceptance criteria:
@@ -465,11 +513,13 @@ Change anticipation:
 - Design response: core/elective is an attribute of program_course, not of course
 
 Implementation: /curriculum/courses/<id>/edit
-Backlog id: US-25",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-25,,
-US-25-T1,US-25,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,
-US-25-T2,US-25,Sub-task,Backend: routes and service logic,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,
-US-25-T3,US-25,Sub-task,UI: templates and forms,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,
-US-25-T4,US-25,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,
+Backlog id: US-25
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-25,owner-ahmed-hesham,,
+US-25-T1,US-25,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,,
+US-25-T2,US-25,Sub-task,Backend: routes and service logic,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,,
+US-25-T3,US-25,Sub-task,UI: templates and forms,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,,
+US-25-T4,US-25,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-25 Program structure: core and elective,High,,UMS Sprint 2,Curriculum,us-25,,,,,
 US-26,E4,Story,US-26 Prerequisites,,"As a registrar, I want to define prerequisites, so that students only take courses they are prepared for.
 
 Acceptance criteria:
@@ -481,11 +531,13 @@ Change anticipation:
 - Design response: Separate course_prerequisite table can gain a min_grade column
 
 Implementation: course_prerequisite
-Backlog id: US-26",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-26,,
-US-26-T1,US-26,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,
-US-26-T2,US-26,Sub-task,Backend: routes and service logic,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,
-US-26-T3,US-26,Sub-task,UI: templates and forms,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,
-US-26-T4,US-26,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,
+Backlog id: US-26
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-26,owner-ahmed-hesham,,
+US-26-T1,US-26,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,,
+US-26-T2,US-26,Sub-task,Backend: routes and service logic,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,,
+US-26-T3,US-26,Sub-task,UI: templates and forms,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,,
+US-26-T4,US-26,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-26 Prerequisites,High,,UMS Sprint 2,Curriculum,us-26,,,,,
 US-27,E4,Story,US-27 Schedule course sections,,"As a registrar, I want to open sections per term with instructor, TAs, room, schedule, capacity and delivery mode, so that students can enrol.
 
 Acceptance criteria:
@@ -498,11 +550,13 @@ Change anticipation:
 - Design response: delivery_mode column + LMS integration
 
 Implementation: /curriculum/sections/new
-Backlog id: US-27",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-27,,
-US-27-T1,US-27,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,
-US-27-T2,US-27,Sub-task,Backend: routes and service logic,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,
-US-27-T3,US-27,Sub-task,UI: templates and forms,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,
-US-27-T4,US-27,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,
+Backlog id: US-27
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-27,owner-ahmed-hesham,,
+US-27-T1,US-27,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,,
+US-27-T2,US-27,Sub-task,Backend: routes and service logic,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,,
+US-27-T3,US-27,Sub-task,UI: templates and forms,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,,
+US-27-T4,US-27,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-27 Schedule course sections,High,,UMS Sprint 2,Curriculum,us-27,,,,,
 US-28,E4,Story,US-28 View core subjects and select electives,,"As a student, I want to see my program's core subjects and choose electives offered this term, so that I can plan my studies.
 
 Acceptance criteria:
@@ -515,11 +569,13 @@ Change anticipation:
 - Design response: Enrollment status CHECK can gain 'waitlisted'
 
 Implementation: /curriculum/my-program
-Backlog id: US-28",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-28,,
-US-28-T1,US-28,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,
-US-28-T2,US-28,Sub-task,Backend: routes and service logic,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,
-US-28-T3,US-28,Sub-task,UI: templates and forms,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,
-US-28-T4,US-28,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,
+Backlog id: US-28
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-28,owner-ahmed-hesham,,
+US-28-T1,US-28,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,,
+US-28-T2,US-28,Sub-task,Backend: routes and service logic,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,,
+US-28-T3,US-28,Sub-task,UI: templates and forms,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,,
+US-28-T4,US-28,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-28 View core subjects and select electives,High,,UMS Sprint 2,Curriculum,us-28,,,,,
 US-29,E5,Story,US-29 LMS integration per section,,"As a lecturer, I want to connect my section to Moodle/Canvas/Blackboard/Google Classroom and sync, so that online assignments and quizzes live where students expect them.
 
 Acceptance criteria:
@@ -532,11 +588,13 @@ Change anticipation:
 - Design response: Provider CHECK list + JSON export feed decouple the connector
 
 Implementation: /curriculum/sections/<id>
-Backlog id: US-29",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-29,,
-US-29-T1,US-29,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,
-US-29-T2,US-29,Sub-task,Backend: routes and service logic,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,
-US-29-T3,US-29,Sub-task,UI: templates and forms,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,
-US-29-T4,US-29,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,
+Backlog id: US-29
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-29,owner-ahmed-hesham,,
+US-29-T1,US-29,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,,
+US-29-T2,US-29,Sub-task,Backend: routes and service logic,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,,
+US-29-T3,US-29,Sub-task,UI: templates and forms,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,,
+US-29-T4,US-29,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-29 LMS integration per section,High,,UMS Sprint 2,Curriculum,us-29,,,,,
 US-30,E5,Story,US-30 Multimedia learning content,,"As a lecturer, I want to publish documents, videos, audio, links and notes per week, so that students find all material in one place.
 
 Acceptance criteria:
@@ -549,11 +607,13 @@ Change anticipation:
 - Design response: content_type list extendable
 
 Implementation: learning_content
-Backlog id: US-30",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-30,,
-US-30-T1,US-30,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,
-US-30-T2,US-30,Sub-task,Backend: routes and service logic,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,
-US-30-T3,US-30,Sub-task,UI: templates and forms,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,
-US-30-T4,US-30,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,
+Backlog id: US-30
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-30,owner-ahmed-hesham,,
+US-30-T1,US-30,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,,
+US-30-T2,US-30,Sub-task,Backend: routes and service logic,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,,
+US-30-T3,US-30,Sub-task,UI: templates and forms,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,,
+US-30-T4,US-30,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-30 Multimedia learning content,High,,UMS Sprint 2,Curriculum,us-30,,,,,
 US-31,E5,Story,US-31 LMS export feed (API),,"As a LMS connector, I want a JSON feed with content, assessments and roster, so that the external LMS stays in sync.
 
 Acceptance criteria:
@@ -565,11 +625,13 @@ Change anticipation:
 - Design response: Stable JSON contract, adapters outside the core
 
 Implementation: /api/lms/sections/<id>/export
-Backlog id: US-31",Medium,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-31,,
-US-31-T1,US-31,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,
-US-31-T2,US-31,Sub-task,Backend: routes and service logic,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,
-US-31-T3,US-31,Sub-task,UI: templates and forms,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,
-US-31-T4,US-31,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,
+Backlog id: US-31
+
+Owner: Ahmed Hesham",Medium,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-31,owner-ahmed-hesham,,
+US-31-T1,US-31,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,,
+US-31-T2,US-31,Sub-task,Backend: routes and service logic,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,,
+US-31-T3,US-31,Sub-task,UI: templates and forms,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,,
+US-31-T4,US-31,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-31 LMS export feed (API),Medium,,UMS Sprint 2,Curriculum,us-31,,,,,
 US-32,E6,Story,US-32 Create assessments,,"As a lecturer, I want to create assignments, quizzes, midterms, finals and projects with max score, weight and due date, so that the course assessment plan is explicit.
 
 Acceptance criteria:
@@ -582,11 +644,13 @@ Change anticipation:
 - Design response: assessment is a hybrid EAV entity
 
 Implementation: /curriculum/sections/<id>/assessments/new
-Backlog id: US-32",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-32,,
-US-32-T1,US-32,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,
-US-32-T2,US-32,Sub-task,Backend: routes and service logic,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,
-US-32-T3,US-32,Sub-task,UI: templates and forms,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,
-US-32-T4,US-32,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,
+Backlog id: US-32
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-32,owner-ahmed-hesham,,
+US-32-T1,US-32,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,,
+US-32-T2,US-32,Sub-task,Backend: routes and service logic,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,,
+US-32-T3,US-32,Sub-task,UI: templates and forms,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,,
+US-32-T4,US-32,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-32 Create assessments,High,,UMS Sprint 2,Curriculum,us-32,,,,,
 US-33,E6,Story,US-33 Online auto-graded quizzes,,"As a lecturer, I want to build multiple-choice quizzes that are graded automatically, so that grading effort is reduced.
 
 Acceptance criteria:
@@ -599,11 +663,13 @@ Change anticipation:
 - Design response: quiz_question/quiz_option tables are type-agnostic
 
 Implementation: /curriculum/assessments/<id>
-Backlog id: US-33",High,8,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-33,,
-US-33-T1,US-33,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,
-US-33-T2,US-33,Sub-task,Backend: routes and service logic,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,
-US-33-T3,US-33,Sub-task,UI: templates and forms,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,
-US-33-T4,US-33,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,
+Backlog id: US-33
+
+Owner: Ahmed Hesham",High,8,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-33,owner-ahmed-hesham,,
+US-33-T1,US-33,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,,
+US-33-T2,US-33,Sub-task,Backend: routes and service logic,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,,
+US-33-T3,US-33,Sub-task,UI: templates and forms,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,,
+US-33-T4,US-33,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-33 Online auto-graded quizzes,High,,UMS Sprint 2,Curriculum,us-33,,,,,
 US-34,E6,Story,US-34 Submit assignments online,,"As a student, I want to submit my work online, so that I do not need to hand in paper.
 
 Acceptance criteria:
@@ -615,11 +681,13 @@ Change anticipation:
 - Design response: content column can hold a link; file storage can be added
 
 Implementation: /curriculum/assessments/<id>
-Backlog id: US-34",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-34,,
-US-34-T1,US-34,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,
-US-34-T2,US-34,Sub-task,Backend: routes and service logic,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,
-US-34-T3,US-34,Sub-task,UI: templates and forms,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,
-US-34-T4,US-34,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,
+Backlog id: US-34
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-34,owner-ahmed-hesham,,
+US-34-T1,US-34,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,,
+US-34-T2,US-34,Sub-task,Backend: routes and service logic,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,,
+US-34-T3,US-34,Sub-task,UI: templates and forms,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,,
+US-34-T4,US-34,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-34 Submit assignments online,High,,UMS Sprint 2,Curriculum,us-34,,,,,
 US-35,E6,Story,US-35 Grade with feedback,,"As a lecturer or TA, I want to enter scores and written feedback, so that students know how to improve.
 
 Acceptance criteria:
@@ -632,11 +700,13 @@ Change anticipation:
 - Design response: graded_by recorded; table can gain moderation fields
 
 Implementation: /curriculum/assessments/<id>/grade
-Backlog id: US-35",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-35,,
-US-35-T1,US-35,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,
-US-35-T2,US-35,Sub-task,Backend: routes and service logic,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,
-US-35-T3,US-35,Sub-task,UI: templates and forms,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,
-US-35-T4,US-35,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,
+Backlog id: US-35
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-35,owner-ahmed-hesham,,
+US-35-T1,US-35,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,,
+US-35-T2,US-35,Sub-task,Backend: routes and service logic,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,,
+US-35-T3,US-35,Sub-task,UI: templates and forms,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,,
+US-35-T4,US-35,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-35 Grade with feedback,High,,UMS Sprint 2,Curriculum,us-35,,,,,
 US-36,E6,Story,US-36 Secure grade release and viewing,,"As a student, I want to see my grades and feedback once released, so that I get feedback securely.
 
 Acceptance criteria:
@@ -649,11 +719,13 @@ Change anticipation:
 - Design response: Access centralised in services.can_view_student
 
 Implementation: /curriculum/grades
-Backlog id: US-36",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-36,,
-US-36-T1,US-36,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,
-US-36-T2,US-36,Sub-task,Backend: routes and service logic,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,
-US-36-T3,US-36,Sub-task,UI: templates and forms,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,
-US-36-T4,US-36,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,
+Backlog id: US-36
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-36,owner-ahmed-hesham,,
+US-36-T1,US-36,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,,
+US-36-T2,US-36,Sub-task,Backend: routes and service logic,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,,
+US-36-T3,US-36,Sub-task,UI: templates and forms,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,,
+US-36-T4,US-36,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-36 Secure grade release and viewing,High,,UMS Sprint 2,Curriculum,us-36,,,,,
 US-37,E6,Story,US-37 Final grade computation,,"As a lecturer, I want to compute final percentages and letter grades, so that results are consistent.
 
 Acceptance criteria:
@@ -666,11 +738,13 @@ Change anticipation:
 - Design response: grade_scale table
 
 Implementation: /curriculum/sections/<id>/finalize
-Backlog id: US-37",Medium,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-37,,
-US-37-T1,US-37,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,
-US-37-T2,US-37,Sub-task,Backend: routes and service logic,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,
-US-37-T3,US-37,Sub-task,UI: templates and forms,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,
-US-37-T4,US-37,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,
+Backlog id: US-37
+
+Owner: Ahmed Hesham",Medium,3,UMS Sprint 2,Curriculum,curriculum,sprint-2,us-37,owner-ahmed-hesham,,
+US-37-T1,US-37,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,,
+US-37-T2,US-37,Sub-task,Backend: routes and service logic,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,,
+US-37-T3,US-37,Sub-task,UI: templates and forms,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,,
+US-37-T4,US-37,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-37 Final grade computation,Medium,,UMS Sprint 2,Curriculum,us-37,,,,,
 US-38,E7,Story,US-38 Academic staff directory,,"As a student, parent or colleague, I want a directory of academic staff with contact info, office hours and courses, so that I know how and when to reach them.
 
 Acceptance criteria:
@@ -683,11 +757,13 @@ Change anticipation:
 - Design response: Directory query is read-only and can be exposed via API
 
 Implementation: /staff/directory
-Backlog id: US-38",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-38,,
-US-38-T1,US-38,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,
-US-38-T2,US-38,Sub-task,Backend: routes and service logic,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,
-US-38-T3,US-38,Sub-task,UI: templates and forms,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,
-US-38-T4,US-38,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,
+Backlog id: US-38
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-38,owner-abdulrahman-alsaeed,,
+US-38-T1,US-38,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,,
+US-38-T2,US-38,Sub-task,Backend: routes and service logic,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,,
+US-38-T3,US-38,Sub-task,UI: templates and forms,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,,
+US-38-T4,US-38,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-38 Academic staff directory,High,,UMS Sprint 3,Staff,us-38,,,,,
 US-39,E7,Story,US-39 Staff records,,"As a HR officer, I want to create and update staff records, so that the directory is accurate.
 
 Acceptance criteria:
@@ -700,11 +776,13 @@ Change anticipation:
 - Design response: Staff is a hybrid EAV entity
 
 Implementation: /staff/new
-Backlog id: US-39",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-39,,
-US-39-T1,US-39,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,
-US-39-T2,US-39,Sub-task,Backend: routes and service logic,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,
-US-39-T3,US-39,Sub-task,UI: templates and forms,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,
-US-39-T4,US-39,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,
+Backlog id: US-39
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-39,owner-abdulrahman-alsaeed,,
+US-39-T1,US-39,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,,
+US-39-T2,US-39,Sub-task,Backend: routes and service logic,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,,
+US-39-T3,US-39,Sub-task,UI: templates and forms,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,,
+US-39-T4,US-39,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-39 Staff records,High,,UMS Sprint 3,Staff,us-39,,,,,
 US-40,E7,Story,US-40 Manage office hours,,"As a professor or TA, I want to publish my weekly office hours, so that students know when to visit.
 
 Acceptance criteria:
@@ -716,11 +794,13 @@ Change anticipation:
 - Design response: location free text accepts links
 
 Implementation: /staff/<id>
-Backlog id: US-40",High,2,UMS Sprint 3,Staff,staff,sprint-3,us-40,,
-US-40-T1,US-40,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,
-US-40-T2,US-40,Sub-task,Backend: routes and service logic,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,
-US-40-T3,US-40,Sub-task,UI: templates and forms,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,
-US-40-T4,US-40,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,
+Backlog id: US-40
+
+Owner: AbdulRahman AlSaeed",High,2,UMS Sprint 3,Staff,staff,sprint-3,us-40,owner-abdulrahman-alsaeed,,
+US-40-T1,US-40,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,,
+US-40-T2,US-40,Sub-task,Backend: routes and service logic,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,,
+US-40-T3,US-40,Sub-task,UI: templates and forms,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,,
+US-40-T4,US-40,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-40 Manage office hours,High,,UMS Sprint 3,Staff,us-40,,,,,
 US-41,E7,Story,US-41 TA duty board,,"As a professor, I want to assign duties to the TAs of my sections and TAs to update their status, so that TA responsibilities are clear.
 
 Acceptance criteria:
@@ -733,11 +813,13 @@ Change anticipation:
 - Design response: hours column already stored
 
 Implementation: /staff/ta
-Backlog id: US-41",Medium,5,UMS Sprint 3,Staff,staff,sprint-3,us-41,,
-US-41-T1,US-41,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,
-US-41-T2,US-41,Sub-task,Backend: routes and service logic,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,
-US-41-T3,US-41,Sub-task,UI: templates and forms,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,
-US-41-T4,US-41,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,
+Backlog id: US-41
+
+Owner: AbdulRahman AlSaeed",Medium,5,UMS Sprint 3,Staff,staff,sprint-3,us-41,owner-abdulrahman-alsaeed,,
+US-41-T1,US-41,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,,
+US-41-T2,US-41,Sub-task,Backend: routes and service logic,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,,
+US-41-T3,US-41,Sub-task,UI: templates and forms,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,,
+US-41-T4,US-41,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-41 TA duty board,Medium,,UMS Sprint 3,Staff,us-41,,,,,
 US-42,E8,Story,US-42 Performance reviews,,"As a HR officer, I want to record yearly reviews (teaching, research, service), so that staff performance is tracked.
 
 Acceptance criteria:
@@ -751,11 +833,13 @@ Change anticipation:
 - Design response: New dimensions can be EAV attributes on staff
 
 Implementation: /staff/performance
-Backlog id: US-42",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-42,,
-US-42-T1,US-42,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,
-US-42-T2,US-42,Sub-task,Backend: routes and service logic,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,
-US-42-T3,US-42,Sub-task,UI: templates and forms,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,
-US-42-T4,US-42,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,
+Backlog id: US-42
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-42,owner-abdulrahman-alsaeed,,
+US-42-T1,US-42,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,,
+US-42-T2,US-42,Sub-task,Backend: routes and service logic,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,,
+US-42-T3,US-42,Sub-task,UI: templates and forms,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,,
+US-42-T4,US-42,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-42 Performance reviews,High,,UMS Sprint 3,Staff,us-42,,,,,
 US-43,E8,Story,US-43 Publish faculty research,,"As a professor, I want to publish my publications, so that research is visible to the community.
 
 Acceptance criteria:
@@ -767,11 +851,13 @@ Change anticipation:
 - Design response: DOI stored; ORCID on staff via EAV
 
 Implementation: /staff/research
-Backlog id: US-43",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-43,,
-US-43-T1,US-43,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,
-US-43-T2,US-43,Sub-task,Backend: routes and service logic,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,
-US-43-T3,US-43,Sub-task,UI: templates and forms,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,
-US-43-T4,US-43,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,
+Backlog id: US-43
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-43,owner-abdulrahman-alsaeed,,
+US-43-T1,US-43,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,,
+US-43-T2,US-43,Sub-task,Backend: routes and service logic,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,,
+US-43-T3,US-43,Sub-task,UI: templates and forms,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,,
+US-43-T4,US-43,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-43 Publish faculty research,High,,UMS Sprint 3,Staff,us-43,,,,,
 US-44,E8,Story,US-44 Professional development,,"As a staff member, I want to plan and record training activities, so that my development is documented.
 
 Acceptance criteria:
@@ -783,11 +869,13 @@ Change anticipation:
 - Design response: Status workflow extendable
 
 Implementation: /staff/development
-Backlog id: US-44",Medium,3,UMS Sprint 3,Staff,staff,sprint-3,us-44,,
-US-44-T1,US-44,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,
-US-44-T2,US-44,Sub-task,Backend: routes and service logic,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,
-US-44-T3,US-44,Sub-task,UI: templates and forms,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,
-US-44-T4,US-44,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,
+Backlog id: US-44
+
+Owner: AbdulRahman AlSaeed",Medium,3,UMS Sprint 3,Staff,staff,sprint-3,us-44,owner-abdulrahman-alsaeed,,
+US-44-T1,US-44,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,,
+US-44-T2,US-44,Sub-task,Backend: routes and service logic,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,,
+US-44-T3,US-44,Sub-task,UI: templates and forms,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,,
+US-44-T4,US-44,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-44 Professional development,Medium,,UMS Sprint 3,Staff,us-44,,,,,
 US-45,E9,Story,US-45 Payroll self-service,,"As a staff member, I want to see my payroll history and payslips, so that I do not have to ask HR.
 
 Acceptance criteria:
@@ -800,11 +888,13 @@ Change anticipation:
 - Design response: Payroll is calculated by HR system; UMS stores results
 
 Implementation: /staff/payroll
-Backlog id: US-45",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-45,,
-US-45-T1,US-45,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,
-US-45-T2,US-45,Sub-task,Backend: routes and service logic,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,
-US-45-T3,US-45,Sub-task,UI: templates and forms,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,
-US-45-T4,US-45,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,
+Backlog id: US-45
+
+Owner: AbdulRahman AlSaeed",High,3,UMS Sprint 3,Staff,staff,sprint-3,us-45,owner-abdulrahman-alsaeed,,
+US-45-T1,US-45,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,,
+US-45-T2,US-45,Sub-task,Backend: routes and service logic,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,,
+US-45-T3,US-45,Sub-task,UI: templates and forms,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,,
+US-45-T4,US-45,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-45 Payroll self-service,High,,UMS Sprint 3,Staff,us-45,,,,,
 US-46,E9,Story,US-46 Import payroll from the HR system,,"As a HR officer, I want to import the monthly payroll export (CSV), so that payroll data is integrated without retyping.
 
 Acceptance criteria:
@@ -817,11 +907,13 @@ Change anticipation:
 - Design response: Import isolated in one function; source column
 
 Implementation: /staff/payroll
-Backlog id: US-46",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-46,,
-US-46-T1,US-46,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,
-US-46-T2,US-46,Sub-task,Backend: routes and service logic,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,
-US-46-T3,US-46,Sub-task,UI: templates and forms,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,
-US-46-T4,US-46,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,
+Backlog id: US-46
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-46,owner-abdulrahman-alsaeed,,
+US-46-T1,US-46,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,,
+US-46-T2,US-46,Sub-task,Backend: routes and service logic,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,,
+US-46-T3,US-46,Sub-task,UI: templates and forms,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,,
+US-46-T4,US-46,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-46 Import payroll from the HR system,High,,UMS Sprint 3,Staff,us-46,,,,,
 US-47,E9,Story,US-47 Leave requests,,"As a staff member, I want to request leave and see my remaining balance, so that leave is managed transparently.
 
 Acceptance criteria:
@@ -835,11 +927,13 @@ Change anticipation:
 - Design response: leave_type table holds entitlement
 
 Implementation: /staff/leave
-Backlog id: US-47",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-47,,
-US-47-T1,US-47,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,
-US-47-T2,US-47,Sub-task,Backend: routes and service logic,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,
-US-47-T3,US-47,Sub-task,UI: templates and forms,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,
-US-47-T4,US-47,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,
+Backlog id: US-47
+
+Owner: AbdulRahman AlSaeed",High,5,UMS Sprint 3,Staff,staff,sprint-3,us-47,owner-abdulrahman-alsaeed,,
+US-47-T1,US-47,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,,
+US-47-T2,US-47,Sub-task,Backend: routes and service logic,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,,
+US-47-T3,US-47,Sub-task,UI: templates and forms,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,,
+US-47-T4,US-47,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-47 Leave requests,High,,UMS Sprint 3,Staff,us-47,,,,,
 US-48,E9,Story,US-48 Benefits,,"As a staff member, I want to view and enrol in benefits, so that I know what I am entitled to.
 
 Acceptance criteria:
@@ -852,11 +946,13 @@ Change anticipation:
 - Design response: benefit table
 
 Implementation: /staff/benefits
-Backlog id: US-48",Medium,3,UMS Sprint 3,Staff,staff,sprint-3,us-48,,
-US-48-T1,US-48,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,
-US-48-T2,US-48,Sub-task,Backend: routes and service logic,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,
-US-48-T3,US-48,Sub-task,UI: templates and forms,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,
-US-48-T4,US-48,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,
+Backlog id: US-48
+
+Owner: AbdulRahman AlSaeed",Medium,3,UMS Sprint 3,Staff,staff,sprint-3,us-48,owner-abdulrahman-alsaeed,,
+US-48-T1,US-48,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,,
+US-48-T2,US-48,Sub-task,Backend: routes and service logic,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,,
+US-48-T3,US-48,Sub-task,UI: templates and forms,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,,
+US-48-T4,US-48,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-48 Benefits,Medium,,UMS Sprint 3,Staff,us-48,,,,,
 US-49,E10,Story,US-49 Link and verify parents,,"As a registrar, I want to link parent accounts to students and verify the relationship, so that only real guardians see student data.
 
 Acceptance criteria:
@@ -868,11 +964,13 @@ Change anticipation:
 - Design response: relationship column + M:N table
 
 Implementation: /community/guardians
-Backlog id: US-49",High,3,UMS Sprint 4,Community,community,sprint-4,us-49,,
-US-49-T1,US-49,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,
-US-49-T2,US-49,Sub-task,Backend: routes and service logic,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,
-US-49-T3,US-49,Sub-task,UI: templates and forms,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,
-US-49-T4,US-49,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,
+Backlog id: US-49
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 4,Community,community,sprint-4,us-49,owner-ahmed-hesham,,
+US-49-T1,US-49,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,,
+US-49-T2,US-49,Sub-task,Backend: routes and service logic,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,,
+US-49-T3,US-49,Sub-task,UI: templates and forms,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,,
+US-49-T4,US-49,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-49 Link and verify parents,High,,UMS Sprint 4,Community,us-49,,,,,
 US-50,E10,Story,US-50 Parent portal: child progress,,"As a parent, I want to see my child's courses, teachers and progress, so that I can support my child.
 
 Acceptance criteria:
@@ -885,11 +983,13 @@ Change anticipation:
 - Design response: Portal is composed of independent sections
 
 Implementation: /community/parent
-Backlog id: US-50",High,5,UMS Sprint 4,Community,community,sprint-4,us-50,,
-US-50-T1,US-50,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,
-US-50-T2,US-50,Sub-task,Backend: routes and service logic,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,
-US-50-T3,US-50,Sub-task,UI: templates and forms,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,
-US-50-T4,US-50,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,
+Backlog id: US-50
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 4,Community,community,sprint-4,us-50,owner-ahmed-hesham,,
+US-50-T1,US-50,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,,
+US-50-T2,US-50,Sub-task,Backend: routes and service logic,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,,
+US-50-T3,US-50,Sub-task,UI: templates and forms,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,,
+US-50-T4,US-50,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-50 Parent portal: child progress,High,,UMS Sprint 4,Community,us-50,,,,,
 US-51,E10,Story,US-51 Secure parent-teacher messaging,,"As a parent, I want to message my child's teachers, so that communication is easy and private.
 
 Acceptance criteria:
@@ -902,11 +1002,13 @@ Change anticipation:
 - Design response: conversation/message model is channel-agnostic
 
 Implementation: /community/messages
-Backlog id: US-51",High,5,UMS Sprint 4,Community,community,sprint-4,us-51,,
-US-51-T1,US-51,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,
-US-51-T2,US-51,Sub-task,Backend: routes and service logic,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,
-US-51-T3,US-51,Sub-task,UI: templates and forms,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,
-US-51-T4,US-51,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,
+Backlog id: US-51
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 4,Community,community,sprint-4,us-51,owner-ahmed-hesham,,
+US-51-T1,US-51,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,,
+US-51-T2,US-51,Sub-task,Backend: routes and service logic,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,,
+US-51-T3,US-51,Sub-task,UI: templates and forms,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,,
+US-51-T4,US-51,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-51 Secure parent-teacher messaging,High,,UMS Sprint 4,Community,us-51,,,,,
 US-52,E11,Story,US-52 Student-staff messaging,,"As a student, I want to message academic staff, so that I get answers to my questions.
 
 Acceptance criteria:
@@ -918,11 +1020,13 @@ Change anticipation:
 - Design response: conversation_participant supports N participants
 
 Implementation: /community/messages
-Backlog id: US-52",High,3,UMS Sprint 4,Community,community,sprint-4,us-52,,
-US-52-T1,US-52,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,
-US-52-T2,US-52,Sub-task,Backend: routes and service logic,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,
-US-52-T3,US-52,Sub-task,UI: templates and forms,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,
-US-52-T4,US-52,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,
+Backlog id: US-52
+
+Owner: Ahmed Hesham",High,3,UMS Sprint 4,Community,community,sprint-4,us-52,owner-ahmed-hesham,,
+US-52-T1,US-52,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
+US-52-T2,US-52,Sub-task,Backend: routes and service logic,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
+US-52-T3,US-52,Sub-task,UI: templates and forms,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
+US-52-T4,US-52,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-52 Student-staff messaging,High,,UMS Sprint 4,Community,us-52,,,,,
 US-53,E11,Story,US-53 Request meetings with professors,,"As a student, I want to request a meeting slot shown next to the professor's office hours, so that I can get academic guidance.
 
 Acceptance criteria:
@@ -935,11 +1039,13 @@ Change anticipation:
 - Design response: requested_start stored as ISO datetime
 
 Implementation: /community/meetings
-Backlog id: US-53",High,5,UMS Sprint 4,Community,community,sprint-4,us-53,,
-US-53-T1,US-53,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,
-US-53-T2,US-53,Sub-task,Backend: routes and service logic,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,
-US-53-T3,US-53,Sub-task,UI: templates and forms,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,
-US-53-T4,US-53,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,
+Backlog id: US-53
+
+Owner: Ahmed Hesham",High,5,UMS Sprint 4,Community,community,sprint-4,us-53,owner-ahmed-hesham,,
+US-53-T1,US-53,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
+US-53-T2,US-53,Sub-task,Backend: routes and service logic,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
+US-53-T3,US-53,Sub-task,UI: templates and forms,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
+US-53-T4,US-53,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-53 Request meetings with professors,High,,UMS Sprint 4,Community,us-53,,,,,
 US-54,E11,Story,US-54 Q&A and academic guidance forum,,"As a student, I want to ask questions per course or general guidance, so that everybody benefits from answers.
 
 Acceptance criteria:
@@ -951,11 +1057,13 @@ Change anticipation:
 - Design response: forum_post can gain a votes table
 
 Implementation: /community/forum
-Backlog id: US-54",Medium,5,UMS Sprint 4,Community,community,sprint-4,us-54,,
-US-54-T1,US-54,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,
-US-54-T2,US-54,Sub-task,Backend: routes and service logic,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,
-US-54-T3,US-54,Sub-task,UI: templates and forms,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,
-US-54-T4,US-54,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,
+Backlog id: US-54
+
+Owner: Ahmed Hesham",Medium,5,UMS Sprint 4,Community,community,sprint-4,us-54,owner-ahmed-hesham,,
+US-54-T1,US-54,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
+US-54-T2,US-54,Sub-task,Backend: routes and service logic,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
+US-54-T3,US-54,Sub-task,UI: templates and forms,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
+US-54-T4,US-54,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-54 Q&A and academic guidance forum,Medium,,UMS Sprint 4,Community,us-54,,,,,
 US-55,E12,Story,US-55 Targeted announcements,,"As a registrar or lecturer, I want to post announcements to everyone, a role, a department or a course section, so that the right people are informed.
 
 Acceptance criteria:
@@ -968,11 +1076,13 @@ Change anticipation:
 - Design response: Audience columns nullable = wildcard; new column per dimension
 
 Implementation: /community/announcements
-Backlog id: US-55",High,5,UMS Sprint 4,Community,community,sprint-4,us-55,,
-US-55-T1,US-55,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,
-US-55-T2,US-55,Sub-task,Backend: routes and service logic,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,
-US-55-T3,US-55,Sub-task,UI: templates and forms,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,
-US-55-T4,US-55,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,
+Backlog id: US-55
+
+Owner: Galal Soheib",High,5,UMS Sprint 4,Community,community,sprint-4,us-55,owner-galal-soheib,,
+US-55-T1,US-55,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
+US-55-T2,US-55,Sub-task,Backend: routes and service logic,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
+US-55-T3,US-55,Sub-task,UI: templates and forms,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
+US-55-T4,US-55,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
 US-56,E12,Story,US-56 Events and deadlines calendar,,"As a member of the community, I want a calendar of events and important deadlines with RSVP, so that I never miss what matters.
 
 Acceptance criteria:
@@ -985,11 +1095,13 @@ Change anticipation:
 - Design response: Event is a hybrid EAV entity
 
 Implementation: /community/events
-Backlog id: US-56",High,5,UMS Sprint 4,Community,community,sprint-4,us-56,,
-US-56-T1,US-56,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,
-US-56-T2,US-56,Sub-task,Backend: routes and service logic,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,
-US-56-T3,US-56,Sub-task,UI: templates and forms,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,
-US-56-T4,US-56,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,
+Backlog id: US-56
+
+Owner: Galal Soheib",High,5,UMS Sprint 4,Community,community,sprint-4,us-56,owner-galal-soheib,,
+US-56-T1,US-56,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
+US-56-T2,US-56,Sub-task,Backend: routes and service logic,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
+US-56-T3,US-56,Sub-task,UI: templates and forms,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
+US-56-T4,US-56,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
 US-57,E12,Story,US-57 Urgent notifications,,"As a registrar, I want urgent announcements to notify every targeted user, so that critical information is seen immediately.
 
 Acceptance criteria:
@@ -1000,11 +1112,13 @@ Change anticipation:
 - Design response: notification table as outbox
 
 Implementation: /community/announcements
-Backlog id: US-57",Medium,2,UMS Sprint 4,Community,community,sprint-4,us-57,,
-US-57-T1,US-57,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,
-US-57-T2,US-57,Sub-task,Backend: routes and service logic,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,
-US-57-T3,US-57,Sub-task,UI: templates and forms,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,
-US-57-T4,US-57,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,
+Backlog id: US-57
+
+Owner: Galal Soheib",Medium,2,UMS Sprint 4,Community,community,sprint-4,us-57,owner-galal-soheib,,
+US-57-T1,US-57,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
+US-57-T2,US-57,Sub-task,Backend: routes and service logic,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
+US-57-T3,US-57,Sub-task,UI: templates and forms,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
+US-57-T4,US-57,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
 US-58,E13,Story,US-58 CR-01 Room features,,"As a facilities manager, I want to record smart boards, wheelchair access and number of computers per room, so that lecturers can choose suitable rooms.
 
 Acceptance criteria:
@@ -1017,10 +1131,12 @@ Change anticipation:
 - Origin: change request CR-01 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-58",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-58,change-request,cr-01
-US-58-T1,US-58,Sub-task,Data-only migration for CR-01 (no DDL),,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,
-US-58-T2,US-58,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,
-US-58-T3,US-58,Sub-task,Automated test,,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,
+Backlog id: US-58
+
+Owner: All",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-58,owner-all,change-request,cr-01
+US-58-T1,US-58,Sub-task,Data-only migration for CR-01 (no DDL),,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,,
+US-58-T2,US-58,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,,
+US-58-T3,US-58,Sub-task,Automated test,,Sub-task of US-58 CR-01 Room features,Medium,,UMS Sprint 5,Platform,us-58,,,,,
 US-59,E13,Story,US-59 CR-02 Licence data,,"As a IT administrator, I want to store licence key (unique), expiry and asset tag on resources, so that licences are audited.
 
 Acceptance criteria:
@@ -1033,10 +1149,12 @@ Change anticipation:
 - Origin: change request CR-02 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-59",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-59,change-request,cr-02
-US-59-T1,US-59,Sub-task,Data-only migration for CR-02 (no DDL),,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,
-US-59-T2,US-59,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,
-US-59-T3,US-59,Sub-task,Automated test,,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,
+Backlog id: US-59
+
+Owner: All",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-59,owner-all,change-request,cr-02
+US-59-T1,US-59,Sub-task,Data-only migration for CR-02 (no DDL),,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,,
+US-59-T2,US-59,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,,
+US-59-T3,US-59,Sub-task,Automated test,,Sub-task of US-59 CR-02 Licence data,Medium,,UMS Sprint 5,Platform,us-59,,,,,
 US-60,E13,Story,US-60 CR-03 Medicine admission data,,"As a admissions officer, I want entrance-exam score (0-100) and interview date on applications, so that Medicine can select candidates.
 
 Acceptance criteria:
@@ -1049,10 +1167,12 @@ Change anticipation:
 - Origin: change request CR-03 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-60",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-60,change-request,cr-03
-US-60-T1,US-60,Sub-task,Data-only migration for CR-03 (no DDL),,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,
-US-60-T2,US-60,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,
-US-60-T3,US-60,Sub-task,Automated test,,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,
+Backlog id: US-60
+
+Owner: All",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-60,owner-all,change-request,cr-03
+US-60-T1,US-60,Sub-task,Data-only migration for CR-03 (no DDL),,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,,
+US-60-T2,US-60,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,,
+US-60-T3,US-60,Sub-task,Automated test,,Sub-task of US-60 CR-03 Medicine admission data,Medium,,UMS Sprint 5,Platform,us-60,,,,,
 US-61,E13,Story,US-61 CR-04 Course language & accreditation,,"As a accreditation officer, I want teaching language (select) and accreditation code per course, so that accreditation reports are possible.
 
 Acceptance criteria:
@@ -1065,10 +1185,12 @@ Change anticipation:
 - Origin: change request CR-04 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-61",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-61,change-request,cr-04
-US-61-T1,US-61,Sub-task,Data-only migration for CR-04 (no DDL),,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,
-US-61-T2,US-61,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,
-US-61-T3,US-61,Sub-task,Automated test,,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,
+Backlog id: US-61
+
+Owner: All",Medium,2,UMS Sprint 5,Platform,platform,sprint-5,us-61,owner-all,change-request,cr-04
+US-61-T1,US-61,Sub-task,Data-only migration for CR-04 (no DDL),,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,,
+US-61-T2,US-61,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,,
+US-61-T3,US-61,Sub-task,Automated test,,Sub-task of US-61 CR-04 Course language & accreditation,Medium,,UMS Sprint 5,Platform,us-61,,,,,
 US-62,E13,Story,US-62 CR-05 ORCID & LinkedIn,,"As a HR officer, I want ORCID iD (validated, unique) and LinkedIn on staff, so that research profiles are linked.
 
 Acceptance criteria:
@@ -1080,10 +1202,12 @@ Change anticipation:
 - Origin: change request CR-05 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-62",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-62,change-request,cr-05
-US-62-T1,US-62,Sub-task,Data-only migration for CR-05 (no DDL),,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,
-US-62-T2,US-62,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,
-US-62-T3,US-62,Sub-task,Automated test,,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,
+Backlog id: US-62
+
+Owner: All",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-62,owner-all,change-request,cr-05
+US-62-T1,US-62,Sub-task,Data-only migration for CR-05 (no DDL),,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,,
+US-62-T2,US-62,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,,
+US-62-T3,US-62,Sub-task,Automated test,,Sub-task of US-62 CR-05 ORCID & LinkedIn,Low,,UMS Sprint 5,Platform,us-62,,,,,
 US-63,E13,Story,US-63 CR-06 Student emergency contact & scholarship,,"As a registrar, I want emergency contact and scholarship flag on students, so that student welfare data is available.
 
 Acceptance criteria:
@@ -1095,10 +1219,12 @@ Change anticipation:
 - Origin: change request CR-06 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-63",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-63,change-request,cr-06
-US-63-T1,US-63,Sub-task,Data-only migration for CR-06 (no DDL),,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,
-US-63-T2,US-63,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,
-US-63-T3,US-63,Sub-task,Automated test,,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,
+Backlog id: US-63
+
+Owner: All",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-63,owner-all,change-request,cr-06
+US-63-T1,US-63,Sub-task,Data-only migration for CR-06 (no DDL),,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,,
+US-63-T2,US-63,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,,
+US-63-T3,US-63,Sub-task,Automated test,,Sub-task of US-63 CR-06 Student emergency contact & scholarship,Low,,UMS Sprint 5,Platform,us-63,,,,,
 US-64,E13,Story,US-64 CR-07 Online event link,,"As a event organiser, I want an online meeting link on events, so that hybrid events are possible.
 
 Acceptance criteria:
@@ -1110,10 +1236,12 @@ Change anticipation:
 - Origin: change request CR-07 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-64",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-64,change-request,cr-07
-US-64-T1,US-64,Sub-task,Data-only migration for CR-07 (no DDL),,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,
-US-64-T2,US-64,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,
-US-64-T3,US-64,Sub-task,Automated test,,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,
+Backlog id: US-64
+
+Owner: All",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-64,owner-all,change-request,cr-07
+US-64-T1,US-64,Sub-task,Data-only migration for CR-07 (no DDL),,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,,
+US-64-T2,US-64,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,,
+US-64-T3,US-64,Sub-task,Automated test,,Sub-task of US-64 CR-07 Online event link,Low,,UMS Sprint 5,Platform,us-64,,,,,
 US-65,E13,Story,US-65 CR-08 Student clubs & lab safety inspections,,"As a student affairs / lab safety officer, I want registers for student clubs and lab safety inspections, so that these processes are digitised too.
 
 Acceptance criteria:
@@ -1126,10 +1254,12 @@ Change anticipation:
 - Origin: change request CR-08 (see docs/04_Change_Anticipation.md)
 
 Implementation: /admin/records/student_club
-Backlog id: US-65",Medium,3,UMS Sprint 5,Platform,platform,sprint-5,us-65,change-request,cr-08
-US-65-T1,US-65,Sub-task,Data-only migration for CR-08 (no DDL),,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,
-US-65-T2,US-65,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,
-US-65-T3,US-65,Sub-task,Automated test,,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,
+Backlog id: US-65
+
+Owner: All",Medium,3,UMS Sprint 5,Platform,platform,sprint-5,us-65,owner-all,change-request,cr-08
+US-65-T1,US-65,Sub-task,Data-only migration for CR-08 (no DDL),,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,,
+US-65-T2,US-65,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,,
+US-65-T3,US-65,Sub-task,Automated test,,Sub-task of US-65 CR-08 Student clubs & lab safety inspections,Medium,,UMS Sprint 5,Platform,us-65,,,,,
 US-66,E13,Story,US-66 CR-09 New room and resource types,,"As a facilities manager, I want 'Recording Studio' room type and 'Vehicle' resource type, so that new facilities can be managed.
 
 Acceptance criteria:
@@ -1141,10 +1271,12 @@ Change anticipation:
 - Origin: change request CR-09 (see docs/04_Change_Anticipation.md)
 
 Implementation: 007_change_requests.sql
-Backlog id: US-66",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-66,change-request,cr-09
-US-66-T1,US-66,Sub-task,Data-only migration for CR-09 (no DDL),,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,
-US-66-T2,US-66,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,
-US-66-T3,US-66,Sub-task,Automated test,,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,
+Backlog id: US-66
+
+Owner: All",Low,1,UMS Sprint 5,Platform,platform,sprint-5,us-66,owner-all,change-request,cr-09
+US-66-T1,US-66,Sub-task,Data-only migration for CR-09 (no DDL),,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,,
+US-66-T2,US-66,Sub-task,"Verify attributes on forms, lists and filters",,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,,
+US-66-T3,US-66,Sub-task,Automated test,,Sub-task of US-66 CR-09 New room and resource types,Low,,UMS Sprint 5,Platform,us-66,,,,,
 US-67,E13,Story,US-67 REST API for integrations,,"As a integration developer, I want JSON endpoints for EAV, rooms, courses, grades, announcements and events, so that mobile apps and external systems can integrate.
 
 Acceptance criteria:
@@ -1156,11 +1288,13 @@ Change anticipation:
 - Design response: Stable /api contract
 
 Implementation: app/modules/api.py
-Backlog id: US-67",Medium,5,UMS Sprint 5,Platform,platform,sprint-5,us-67,,
-US-67-T1,US-67,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,
-US-67-T2,US-67,Sub-task,Backend: routes and service logic,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,
-US-67-T3,US-67,Sub-task,UI: templates and forms,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,
-US-67-T4,US-67,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,
+Backlog id: US-67
+
+Owner: All",Medium,5,UMS Sprint 5,Platform,platform,sprint-5,us-67,owner-all,,
+US-67-T1,US-67,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,,
+US-67-T2,US-67,Sub-task,Backend: routes and service logic,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,,
+US-67-T3,US-67,Sub-task,UI: templates and forms,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,,
+US-67-T4,US-67,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-67 REST API for integrations,Medium,,UMS Sprint 5,Platform,us-67,,,,,
 US-68,E13,Story,US-68 Automated test suite,,"As a development team, I want automated tests for every business rule, the EAV model and every user story, so that regressions are caught by CI.
 
 Acceptance criteria:
@@ -1173,11 +1307,13 @@ Change anticipation:
 - Design response: One test per rule convention
 
 Implementation: tests/
-Backlog id: US-68",High,5,UMS Sprint 5,Platform,platform,sprint-5,us-68,,
-US-68-T1,US-68,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,
-US-68-T2,US-68,Sub-task,Backend: routes and service logic,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,
-US-68-T3,US-68,Sub-task,UI: templates and forms,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,
-US-68-T4,US-68,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,
+Backlog id: US-68
+
+Owner: All",High,5,UMS Sprint 5,Platform,platform,sprint-5,us-68,owner-all,,
+US-68-T1,US-68,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,,
+US-68-T2,US-68,Sub-task,Backend: routes and service logic,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,,
+US-68-T3,US-68,Sub-task,UI: templates and forms,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,,
+US-68-T4,US-68,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-68 Automated test suite,High,,UMS Sprint 5,Platform,us-68,,,,,
 US-69,E13,Story,US-69 Documentation and release v1.0,,"As a stakeholder, I want user, architecture and process documentation, so that the system can be operated and evolved.
 
 Acceptance criteria:
@@ -1189,38 +1325,40 @@ Change anticipation:
 - Design response: Backlog docs generated from scrum/backlog.py
 
 Implementation: docs/
-Backlog id: US-69",High,3,UMS Sprint 5,Platform,platform,sprint-5,us-69,,
-US-69-T1,US-69,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,
-US-69-T2,US-69,Sub-task,Backend: routes and service logic,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,
-US-69-T3,US-69,Sub-task,UI: templates and forms,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,
-US-69-T4,US-69,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,
+Backlog id: US-69
+
+Owner: All",High,3,UMS Sprint 5,Platform,platform,sprint-5,us-69,owner-all,,
+US-69-T1,US-69,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,,
+US-69-T2,US-69,Sub-task,Backend: routes and service logic,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,,
+US-69-T3,US-69,Sub-task,UI: templates and forms,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,,
+US-69-T4,US-69,Sub-task,Tests: automated tests for acceptance criteria and rules,,Sub-task of US-69 Documentation and release v1.0,High,,UMS Sprint 5,Platform,us-69,,,,,
 FB-01,E0,Story,FB-01 Single sign-on (SAML/OIDC) with the university identity provider,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: auth isolated in app/auth.py; users keyed by username/e-mail",Low,8,,Platform,icebox,change-anticipation,,,
+Why the current design is ready: auth isolated in app/auth.py; users keyed by username/e-mail",Low,8,,Platform,icebox,change-anticipation,,,,
 FB-02,E13,Story,FB-02 Native mobile app for students and parents,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: REST API (US-67) already exposes the core data",Low,13,,Platform,icebox,change-anticipation,,,
+Why the current design is ready: REST API (US-67) already exposes the core data",Low,13,,Platform,icebox,change-anticipation,,,,
 FB-03,E0,Story,FB-03 E-mail / SMS / push delivery of notifications,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: notification table acts as an outbox",Low,5,,Platform,icebox,change-anticipation,,,
+Why the current design is ready: notification table acts as an outbox",Low,5,,Platform,icebox,change-anticipation,,,,
 FB-04,E2,Story,FB-04 Online tuition-fee payment,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: transcript_request/admission can reference a future payment table",Low,13,,Facilities,icebox,change-anticipation,,,
+Why the current design is ready: transcript_request/admission can reference a future payment table",Low,13,,Facilities,icebox,change-anticipation,,,,
 FB-05,E6,Story,FB-05 Attendance tracking per class session,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: booking + section + enrollment already link students to sessions",Low,8,,Curriculum,icebox,change-anticipation,,,
+Why the current design is ready: booking + section + enrollment already link students to sessions",Low,8,,Curriculum,icebox,change-anticipation,,,,
 FB-06,E1,Story,FB-06 Automatic timetable generation,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: rooms, capacities, sections and bookings are normalised inputs",Low,13,,Facilities,icebox,change-anticipation,,,
+Why the current design is ready: rooms, capacities, sections and bookings are normalised inputs",Low,13,,Facilities,icebox,change-anticipation,,,,
 FB-07,E0,Story,FB-07 Multi-language user interface (Arabic/English),,"Anticipated future requirement (icebox).
 
-Why the current design is ready: texts in templates; course language already stored via EAV",Low,8,,Platform,icebox,change-anticipation,,,
+Why the current design is ready: texts in templates; course language already stored via EAV",Low,8,,Platform,icebox,change-anticipation,,,,
 FB-08,E1,Story,FB-08 Multi-campus support,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: building table can gain a campus_id via migration",Low,5,,Facilities,icebox,change-anticipation,,,
+Why the current design is ready: building table can gain a campus_id via migration",Low,5,,Facilities,icebox,change-anticipation,,,,
 FB-09,E4,Story,FB-09 Waiting lists for full sections,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: enrollment.status CHECK can gain 'waitlisted'",Low,5,,Curriculum,icebox,change-anticipation,,,
+Why the current design is ready: enrollment.status CHECK can gain 'waitlisted'",Low,5,,Curriculum,icebox,change-anticipation,,,,
 FB-10,E6,Story,FB-10 File uploads for submissions and content,,"Anticipated future requirement (icebox).
 
-Why the current design is ready: submission.content / learning_content.url can point to storage",Low,5,,Curriculum,icebox,change-anticipation,,,
+Why the current design is ready: submission.content / learning_content.url can point to storage",Low,5,,Curriculum,icebox,change-anticipation,,,,

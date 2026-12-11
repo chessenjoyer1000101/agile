@@ -1,17 +1,16 @@
 # Teamwork — Scrum Team Charter & Working Agreement
 
-> Replace the placeholder names (*Team Member 1…6*) with the real team members, here and in `scrum/backlog.py` (`TEAM`). Then run `python scrum/generate.py`.
+> Team of three. Roles and epic ownership are also recorded in `scrum/backlog.py` (`TEAM`, `OWNERS`) and appear in the sprint backlogs and on every Jira story (label `owner-…`).
 
 ## 1. Scrum team
 
-| Role | Member | Responsibilities | Main ownership |
+| Role | Member | Responsibilities | Main ownership (story points) |
 |---|---|---|---|
-| Product Owner | Team Member 1 | Owns the vision and the Product Backlog; orders it by value; writes and accepts stories; represents stakeholders; decides on change requests | Backlog, Jira, acceptance |
-| Scrum Master | Team Member 2 | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives | Process, CI health |
-| Developer — Dev A | Team Member 3 | Facilities module (E1–E3), booking engine and DB triggers | `app/modules/facilities.py`, `003_facilities.sql` |
-| Developer — Dev B | Team Member 4 | Curriculum module (E4–E6), LMS integration, assessments | `app/modules/curriculum.py`, `004_curriculum.sql` |
-| Developer — Dev C | Team Member 5 | Platform & EAV engine (E0), Staff module (E7–E9) | `app/eav.py`, `002_eav.sql`, `app/modules/staff.py` |
-| Developer — Dev D | Team Member 6 | Community module (E10–E12), UI/UX, test automation | `app/modules/community.py`, templates, `tests/` |
+| Product Owner + Developer | AbdulRahman AlSaeed | Owns the vision and the Product Backlog; orders it by value; writes and accepts stories; represents stakeholders; decides on change requests. Develops the platform & EAV engine (E0) and the Staff module (E7–E9) | `app/eav.py`, `002_eav.sql`, `app/modules/staff.py`, `005_staff.sql` (82 pts) |
+| Scrum Master + Developer | Galal Soheib | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
+| Developer | Ahmed Hesham | Develops the Curriculum module (E4–E6), parent-to-teacher and student-to-staff communication (E10–E11), UI and test automation | `app/modules/curriculum.py`, `004_curriculum.sql`, `app/modules/community.py`, `tests/` (83 pts) |
+
+Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone — a second member reviews the PR first.
 
 Ownership means "first point of contact", not exclusivity. Everyone reviews and changes everyone's code (collective ownership). EAV, migrations and tests are shared by all.
 
@@ -40,8 +39,8 @@ Review and retrospective outcomes for every sprint are in [03_Sprint_Plans.md](0
 
 ## 4. Git workflow
 
-- **Branches:** `main` (protected) ← `feature/UMS-<key>-<slug>`, `fix/UMS-<key>-<slug>`, `docs/<slug>`.
-- **Commits:** imperative, prefixed with the Jira key, e.g. `UMS-13 Prevent overlapping bookings (BR-12)`.
+- **Branches:** `main` (protected) ← `feature/SCRUM-<key>-<slug>`, `fix/SCRUM-<key>-<slug>`, `docs/<slug>`.
+- **Commits:** imperative, prefixed with the Jira key, e.g. `SCRUM-13 Prevent overlapping bookings (BR-12)`.
 - **Pull requests:** use the template (`.github/pull_request_template.md`). At least **1 reviewer** who is not the author. CI must be green. Squash-merge.
 - **Migrations:** one new numbered file per schema change. Never edit an applied migration. The PR description says whether the change is DDL or data-only.
 - **Definition of Done checklist** is part of the PR template.
@@ -51,7 +50,7 @@ Review and retrospective outcomes for every sprint are in [03_Sprint_Plans.md](0
 
 | Need | Tool |
 |---|---|
-| Backlog, sprints, burndown | Jira (project UMS) |
+| Backlog, sprints, burndown | Jira (project SCRUM) |
 | Code, reviews, CI | GitHub repository + Actions |
 | Chat / quick questions | Team channel (Slack/Teams/WhatsApp) |
 | Documentation | `docs/` in the repository (versioned with the code) |
@@ -59,17 +58,18 @@ Review and retrospective outcomes for every sprint are in [03_Sprint_Plans.md](0
 
 ## 6. RACI (main deliverables)
 
-| Deliverable | PO | SM | Dev A | Dev B | Dev C | Dev D |
-|---|---|---|---|---|---|---|
-| Product backlog & priorities | **A/R** | C | C | C | C | C |
-| Sprint plans & burndown | C | **A/R** | C | C | C | C |
-| Facilities module | A | I | **R** | C | C | C |
-| Curriculum module | A | I | C | **R** | C | C |
-| Staff module + EAV engine | A | I | C | C | **R** | C |
-| Community module + UI + tests | A | I | C | C | C | **R** |
-| Database architecture | C | I | R | R | **A/R** | R |
-| Jira hygiene | C | **A/R** | R | R | R | R |
-| Documentation | A | R | R | R | R | R |
+| Deliverable | AbdulRahman (PO) | Galal (SM) | Ahmed |
+|---|---|---|---|
+| Product backlog & priorities | **A/R** | C | C |
+| Sprint plans & burndown | C | **A/R** | C |
+| Facilities module | A | **R** | C |
+| Curriculum module | A | C | **R** |
+| Staff module + EAV engine | **A/R** | C | C |
+| Community module | A | R (events) | **R** |
+| UI & automated tests | A | R | **R** |
+| Database architecture | **A/R** | R | R |
+| Jira hygiene | C | **A/R** | R |
+| Documentation | A | R | R |
 
 R = responsible, A = accountable, C = consulted, I = informed.
 
@@ -79,9 +79,6 @@ Fill this in at the end of each sprint (story points completed per member, from 
 
 | Member | S0 | S1 | S2 | S3 | S4 | S5 | Total | Reviews done |
 |---|---|---|---|---|---|---|---|---|
-| Team Member 1 (PO) | | | | | | | | |
-| Team Member 2 (SM) | | | | | | | | |
-| Team Member 3 | | | | | | | | |
-| Team Member 4 | | | | | | | | |
-| Team Member 5 | | | | | | | | |
-| Team Member 6 | | | | | | | | |
+| AbdulRahman AlSaeed (PO) | | | | | | | | |
+| Galal Soheib (SM) | | | | | | | | |
+| Ahmed Hesham | | | | | | | | |

@@ -133,7 +133,7 @@ _Authentication, multi-role authorisation, versioned migrations, audit/notificat
 **Acceptance criteria**
 
 - [x] Given a push or pull request, when CI runs, then the whole test-suite runs and the result is visible on the PR
-- [x] main is protected: changes arrive through reviewed pull requests from feature branches named feature/UMS-<id>-<slug>
+- [x] main is protected: changes arrive through reviewed pull requests from feature branches named feature/SCRUM-<id>-<slug>
 - [x] README explains how to run the system locally in under 5 minutes
 
 **Change anticipation**

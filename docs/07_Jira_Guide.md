@@ -38,7 +38,7 @@ Run `python scrum/generate.py` to regenerate both files after editing the backlo
 export JIRA_URL=https://<site>.atlassian.net
 export JIRA_EMAIL=<your-atlassian-email>
 export JIRA_API_TOKEN=<api token>          # https://id.atlassian.com/manage-profile/security/api-tokens
-export JIRA_PROJECT_KEY=UMS
+export JIRA_PROJECT_KEY=SCRUM
 python jira/push_to_jira.py --dry-run      # preview
 python jira/push_to_jira.py                # create sprints, epics, stories, sub-tasks
 ```
@@ -55,7 +55,7 @@ The Jira key mapping is saved to `jira/jira_keys.json`.
 ## Working with Jira during the sprints
 
 - **Workflow:** To Do → In Progress → In Review → Done. "In Review" means a pull request is open.
-- **Smart commits:** branch names and commit messages start with the Jira key, e.g. `UMS-23 add booking overlap trigger`. Jira shows the commits and PRs in the issue's *Development* panel once the GitHub for Jira app is connected.
+- **Smart commits:** branch names and commit messages start with the Jira key, e.g. `SCRUM-23 add booking overlap trigger`. Jira shows the commits and PRs in the issue's *Development* panel once the GitHub for Jira app is connected.
 - **Change requests** are created as stories with label `change-request` and `cr-xx`, following [04_Change_Anticipation.md](04_Change_Anticipation.md).
 - **Reports used in Sprint Reviews:** Burndown chart, Velocity chart, Sprint report, Cumulative flow.
 - **Useful filters:**

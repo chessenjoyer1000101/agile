@@ -2,6 +2,14 @@
 
 > Generated from `scrum/backlog.py`. Sprints are 2 weeks (10 working days). Events: Sprint Planning (day 1), Daily Scrum (15 min), Backlog Refinement (Wednesday), Sprint Review and Retrospective (day 10).
 
+## Scrum team
+
+| Role | Member | Responsibilities |
+|---|---|---|
+| Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9) |
+| Scrum Master + Developer | Galal Soheib | Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
+| Developer | Ahmed Hesham | Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation |
+
 ## Release plan
 
 | Sprint | Dates | Goal (short) | Committed pts | Velocity |
@@ -25,16 +33,16 @@ Total delivered: **263 points** — average velocity **43.8 points/sprint**.
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-01 | Project repository, branching strategy and CI | 3 | Dev C | 4 | Done |
-| US-02 | Secure login and role-based access | 5 | Dev C | 4 | Done |
-| US-03 | Users with multiple roles | 3 | Dev C | 4 | Done |
-| US-04 | Versioned database migrations | 3 | Dev C | 4 | Done |
-| US-05 | EAV engine with typed values | 8 | Dev C | 4 | Done |
-| US-06 | EAV attribute designer | 5 | Dev C | 4 | Done |
-| US-07 | Custom entity types (pure EAV) with generic screens | 5 | Dev C | 4 | Done |
-| US-08 | Admin-managed lookup lists | 2 | Dev C | 4 | Done |
-| US-09 | Audit log and in-app notifications | 3 | Dev C | 4 | Done |
-| US-10 | Role-based dashboard | 3 | Dev C | 4 | Done |
+| US-01 | Project repository, branching strategy and CI | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-02 | Secure login and role-based access | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-03 | Users with multiple roles | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-04 | Versioned database migrations | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-05 | EAV engine with typed values | 8 | AbdulRahman AlSaeed | 4 | Done |
+| US-06 | EAV attribute designer | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-07 | Custom entity types (pure EAV) with generic screens | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-08 | Admin-managed lookup lists | 2 | AbdulRahman AlSaeed | 4 | Done |
+| US-09 | Audit log and in-app notifications | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-10 | Role-based dashboard | 3 | AbdulRahman AlSaeed | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -64,19 +72,19 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-11 | Room and lab catalogue | 3 | Dev A | 4 | Done |
-| US-12 | Room availability search | 5 | Dev A | 4 | Done |
-| US-13 | Reserve rooms for classes and events | 8 | Dev A | 4 | Done |
-| US-14 | Booking approval workflow | 3 | Dev A | 4 | Done |
-| US-15 | Report and track maintenance issues | 5 | Dev A | 4 | Done |
-| US-16 | Student records management | 5 | Dev A | 4 | Done |
-| US-17 | Online admission application | 5 | Dev A | 4 | Done |
-| US-18 | Admission review and decision | 5 | Dev A | 4 | Done |
-| US-19 | Generate transcripts | 5 | Dev A | 4 | Done |
-| US-20 | Transcript request workflow | 3 | Dev A | 4 | Done |
-| US-21 | Resource inventory | 3 | Dev A | 4 | Done |
-| US-22 | Allocate resources | 5 | Dev A | 4 | Done |
-| US-23 | Track allocations and returns | 3 | Dev A | 4 | Done |
+| US-11 | Room and lab catalogue | 3 | Galal Soheib | 4 | Done |
+| US-12 | Room availability search | 5 | Galal Soheib | 4 | Done |
+| US-13 | Reserve rooms for classes and events | 8 | Galal Soheib | 4 | Done |
+| US-14 | Booking approval workflow | 3 | Galal Soheib | 4 | Done |
+| US-15 | Report and track maintenance issues | 5 | Galal Soheib | 4 | Done |
+| US-16 | Student records management | 5 | Galal Soheib | 4 | Done |
+| US-17 | Online admission application | 5 | Galal Soheib | 4 | Done |
+| US-18 | Admission review and decision | 5 | Galal Soheib | 4 | Done |
+| US-19 | Generate transcripts | 5 | Galal Soheib | 4 | Done |
+| US-20 | Transcript request workflow | 3 | Galal Soheib | 4 | Done |
+| US-21 | Resource inventory | 3 | Galal Soheib | 4 | Done |
+| US-22 | Allocate resources | 5 | Galal Soheib | 4 | Done |
+| US-23 | Track allocations and returns | 3 | Galal Soheib | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -106,20 +114,20 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-24 | Course catalogue | 3 | Dev B | 4 | Done |
-| US-25 | Program structure: core and elective | 5 | Dev B | 4 | Done |
-| US-26 | Prerequisites | 3 | Dev B | 4 | Done |
-| US-27 | Schedule course sections | 3 | Dev B | 4 | Done |
-| US-28 | View core subjects and select electives | 5 | Dev B | 4 | Done |
-| US-29 | LMS integration per section | 5 | Dev B | 4 | Done |
-| US-30 | Multimedia learning content | 3 | Dev B | 4 | Done |
-| US-31 | LMS export feed (API) | 3 | Dev B | 4 | Done |
-| US-32 | Create assessments | 5 | Dev B | 4 | Done |
-| US-33 | Online auto-graded quizzes | 8 | Dev B | 4 | Done |
-| US-34 | Submit assignments online | 3 | Dev B | 4 | Done |
-| US-35 | Grade with feedback | 3 | Dev B | 4 | Done |
-| US-36 | Secure grade release and viewing | 5 | Dev B | 4 | Done |
-| US-37 | Final grade computation | 3 | Dev B | 4 | Done |
+| US-24 | Course catalogue | 3 | Ahmed Hesham | 4 | Done |
+| US-25 | Program structure: core and elective | 5 | Ahmed Hesham | 4 | Done |
+| US-26 | Prerequisites | 3 | Ahmed Hesham | 4 | Done |
+| US-27 | Schedule course sections | 3 | Ahmed Hesham | 4 | Done |
+| US-28 | View core subjects and select electives | 5 | Ahmed Hesham | 4 | Done |
+| US-29 | LMS integration per section | 5 | Ahmed Hesham | 4 | Done |
+| US-30 | Multimedia learning content | 3 | Ahmed Hesham | 4 | Done |
+| US-31 | LMS export feed (API) | 3 | Ahmed Hesham | 4 | Done |
+| US-32 | Create assessments | 5 | Ahmed Hesham | 4 | Done |
+| US-33 | Online auto-graded quizzes | 8 | Ahmed Hesham | 4 | Done |
+| US-34 | Submit assignments online | 3 | Ahmed Hesham | 4 | Done |
+| US-35 | Grade with feedback | 3 | Ahmed Hesham | 4 | Done |
+| US-36 | Secure grade release and viewing | 5 | Ahmed Hesham | 4 | Done |
+| US-37 | Final grade computation | 3 | Ahmed Hesham | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -149,17 +157,17 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-38 | Academic staff directory | 5 | Dev C | 4 | Done |
-| US-39 | Staff records | 3 | Dev C | 4 | Done |
-| US-40 | Manage office hours | 2 | Dev C | 4 | Done |
-| US-41 | TA duty board | 5 | Dev C | 4 | Done |
-| US-42 | Performance reviews | 5 | Dev C | 4 | Done |
-| US-43 | Publish faculty research | 3 | Dev C | 4 | Done |
-| US-44 | Professional development | 3 | Dev C | 4 | Done |
-| US-45 | Payroll self-service | 3 | Dev C | 4 | Done |
-| US-46 | Import payroll from the HR system | 5 | Dev C | 4 | Done |
-| US-47 | Leave requests | 5 | Dev C | 4 | Done |
-| US-48 | Benefits | 3 | Dev C | 4 | Done |
+| US-38 | Academic staff directory | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-39 | Staff records | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-40 | Manage office hours | 2 | AbdulRahman AlSaeed | 4 | Done |
+| US-41 | TA duty board | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-42 | Performance reviews | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-43 | Publish faculty research | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-44 | Professional development | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-45 | Payroll self-service | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-46 | Import payroll from the HR system | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-47 | Leave requests | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-48 | Benefits | 3 | AbdulRahman AlSaeed | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -189,15 +197,15 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-49 | Link and verify parents | 3 | Dev D | 4 | Done |
-| US-50 | Parent portal: child progress | 5 | Dev D | 4 | Done |
-| US-51 | Secure parent-teacher messaging | 5 | Dev D | 4 | Done |
-| US-52 | Student-staff messaging | 3 | Dev D | 4 | Done |
-| US-53 | Request meetings with professors | 5 | Dev D | 4 | Done |
-| US-54 | Q&A and academic guidance forum | 5 | Dev D | 4 | Done |
-| US-55 | Targeted announcements | 5 | Dev D | 4 | Done |
-| US-56 | Events and deadlines calendar | 5 | Dev D | 4 | Done |
-| US-57 | Urgent notifications | 2 | Dev D | 4 | Done |
+| US-49 | Link and verify parents | 3 | Ahmed Hesham | 4 | Done |
+| US-50 | Parent portal: child progress | 5 | Ahmed Hesham | 4 | Done |
+| US-51 | Secure parent-teacher messaging | 5 | Ahmed Hesham | 4 | Done |
+| US-52 | Student-staff messaging | 3 | Ahmed Hesham | 4 | Done |
+| US-53 | Request meetings with professors | 5 | Ahmed Hesham | 4 | Done |
+| US-54 | Q&A and academic guidance forum | 5 | Ahmed Hesham | 4 | Done |
+| US-55 | Targeted announcements | 5 | Galal Soheib | 4 | Done |
+| US-56 | Events and deadlines calendar | 5 | Galal Soheib | 4 | Done |
+| US-57 | Urgent notifications | 2 | Galal Soheib | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 

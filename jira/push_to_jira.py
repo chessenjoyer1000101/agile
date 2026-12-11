@@ -2,7 +2,8 @@
 
 Creates: sprints on the Scrum board, epics, stories (child of their epic),
 sub-tasks (child of their story), icebox stories; puts every issue into its
-sprint and sets story points. Idempotent: issues are tagged with a label
+sprint, sets story points and assigns each story / sub-task to its owner
+(if a Jira user with that display name exists on the site). Idempotent: issues are tagged with a label
 "ums-<backlog id>" and skipped if they already exist.
 
 Usage
@@ -10,7 +11,7 @@ Usage
     export JIRA_URL=https://<your-site>.atlassian.net
     export JIRA_EMAIL=<your Atlassian e-mail>
     export JIRA_API_TOKEN=<token from https://id.atlassian.com/manage-profile/security/api-tokens>
-    export JIRA_PROJECT_KEY=UMS            # an existing Scrum (software) project
+    export JIRA_PROJECT_KEY=SCRUM          # an existing Scrum (software) project
     python jira/push_to_jira.py --dry-run  # show what would be created
     python jira/push_to_jira.py            # create everything
 
@@ -23,11 +24,18 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class JiraError(Exception):
+    def __init__(self, code, body):
+        super().__init__(f"{code} {body[:500]}")
+        self.code, self.body = code, body
 
 
 class Jira:
@@ -40,12 +48,36 @@ class Jira:
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(url, data=data, method=method, headers={
             "Authorization": self.auth, "Accept": "application/json", "Content-Type": "application/json"})
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req) as resp:
+                    raw = resp.read()
+                    return json.loads(raw) if raw else {}
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode(errors="replace")
+                if exc.code in (429, 502, 503) and attempt < 5:  # rate limited / transient
+                    time.sleep(int(exc.headers.get("Retry-After") or 2 ** attempt))
+                    continue
+                raise JiraError(exc.code, f"{method} {path}: {body}")
+
+
+def create_issue(jira, fields):
+    """POST an issue; if Jira rejects optional fields (not on the create screen), drop them and retry."""
+    optional = {"priority", "assignee", "labels"} | {k for k in fields if k.startswith("customfield_")}
+    while True:
         try:
-            with urllib.request.urlopen(req) as resp:
-                raw = resp.read()
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as exc:
-            raise SystemExit(f"Jira {method} {path} failed: {exc.code} {exc.read().decode()[:500]}")
+            return jira.call("POST", "/rest/api/3/issue", {"fields": fields})
+        except JiraError as exc:
+            try:
+                bad = set(json.loads(exc.body.split(": ", 1)[1]).get("errors", {}))
+            except (ValueError, IndexError):
+                raise exc
+            drop = bad & optional & set(fields)
+            if exc.code != 400 or not drop:
+                raise
+            print("  (field not accepted, retrying without:", ", ".join(sorted(drop)) + ")")
+            for k in drop:
+                fields.pop(k)
 
 
 def adf(text):
@@ -119,6 +151,16 @@ def main():
             sprint_ids[sp["name"]] = created["id"]
             print("Created sprint", sp["name"])
 
+    accounts = {}
+
+    def account_id(name):
+        if name and name not in accounts:
+            users = jira.call("GET", "/rest/api/3/user/search", params={"query": name})
+            match = [u for u in users if u.get("accountType") == "atlassian" and u.get("displayName", "").lower() == name.lower()]
+            accounts[name] = match[0]["accountId"] if match else None
+            print(f"Owner {name}: {'found' if match else 'not on the Jira site yet (issue left unassigned)'}")
+        return accounts.get(name)
+
     created_keys = {}
     for issue in issues:
         label = "ums-" + issue["Issue Id"].lower()
@@ -142,7 +184,10 @@ def main():
             fields["parent"] = {"key": parent}
         if sp_field and issue["Story Points"] and issue["Issue Type"] == "Story":
             fields[sp_field] = float(issue["Story Points"])
-        res = jira.call("POST", "/rest/api/3/issue", {"fields": fields})
+        owner = account_id(issue.get("Owner"))
+        if owner:
+            fields["assignee"] = {"id": owner}
+        res = create_issue(jira, fields)
         created_keys[issue["Issue Id"]] = res["key"]
         print(f"Created {res['key']:10} {issue['Issue Type']:8} {issue['Summary'][:70]}")
         if issue["Sprint"] in sprint_ids and issue["Issue Type"] != "Sub-task":
@@ -154,4 +199,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except JiraError as exc:
+        sys.exit(f"Jira request failed: {exc}")

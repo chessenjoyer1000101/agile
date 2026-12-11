@@ -8,17 +8,20 @@
 """
 
 PROJECT = "University Management System (UMS)"
-JIRA_KEY = "UMS"
+JIRA_KEY = "SCRUM"
 
 TEAM = [
-    # role, placeholder name (replace with real team member names), responsibilities
-    ("Product Owner", "Team Member 1", "Owns and orders the Product Backlog, accepts stories, talks to stakeholders"),
-    ("Scrum Master", "Team Member 2", "Facilitates events, removes impediments, guards the process & Jira hygiene"),
-    ("Developer (Dev A)", "Team Member 3", "Facilities module, booking engine, DB triggers"),
-    ("Developer (Dev B)", "Team Member 4", "Curriculum module, LMS integration, assessments"),
-    ("Developer (Dev C)", "Team Member 5", "Staff module, HR/payroll integration, EAV engine"),
-    ("Developer (Dev D)", "Team Member 6", "Community module, UI/UX, test automation"),
+    # role(s), member, responsibilities
+    ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9)"),
+    ("Scrum Master + Developer", "Galal Soheib", "Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
+    ("Developer", "Ahmed Hesham", "Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation"),
 ]
+
+# epic -> owner (first point of contact; everyone reviews everyone's code)
+OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "AbdulRahman AlSaeed", "E9": "AbdulRahman AlSaeed",
+          "E1": "Galal Soheib", "E2": "Galal Soheib", "E3": "Galal Soheib", "E12": "Galal Soheib",
+          "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "Ahmed Hesham",
+          "E13": "All"}
 
 SPRINTS = [
     {"id": 0, "name": "UMS Sprint 0", "start": "2026-09-28", "end": "2026-10-09", "capacity": 46,
@@ -96,7 +99,7 @@ STORIES = [
       "development team", "a shared Git repository with a branching strategy and automated tests on every push",
       "we integrate continuously and never break main",
       ["Given a push or pull request, when CI runs, then the whole test-suite runs and the result is visible on the PR",
-       "main is protected: changes arrive through reviewed pull requests from feature branches named feature/UMS-<id>-<slug>",
+       "main is protected: changes arrive through reviewed pull requests from feature branches named feature/SCRUM-<id>-<slug>",
        "README explains how to run the system locally in under 5 minutes"],
       "CI provider or Python version may change", "CI defined as code (.github/workflows/ci.yml) with a version matrix", ".github/workflows/ci.yml, README.md"),
     S("US-02", "E0", 0, 5, "Must", "Secure login and role-based access",

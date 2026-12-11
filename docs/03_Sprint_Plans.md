@@ -6,9 +6,9 @@
 
 | Role | Member | Responsibilities |
 |---|---|---|
-| Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9) |
-| Scrum Master + Developer | Galal Shoeib | Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
-| Developer | Ahmed Hesham | Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation |
+| Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog with Ahmed, accepts stories, decides on change requests; develops the platform (E0), the Staff module (E7-E9) and student-to-staff communication (E11) |
+| Scrum Master + Developer | Galal Shoeib | Facilitates events, removes impediments, keeps the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
+| Developer | Ahmed Hesham | Designs and builds the EAV model (US-05 to US-07); writes the backlog and runs Jira with the PO; develops the Curriculum module (E4-E6), parent-to-teacher communication (E10), UI and test automation |
 
 ## Release plan
 
@@ -37,9 +37,9 @@ Total delivered: **263 points** - average velocity **43.8 points/sprint**.
 | US-02 | Secure login and role-based access | 5 | AbdulRahman AlSaeed | 4 | Done |
 | US-03 | Users with multiple roles | 3 | AbdulRahman AlSaeed | 4 | Done |
 | US-04 | Versioned database migrations | 3 | AbdulRahman AlSaeed | 4 | Done |
-| US-05 | EAV engine with typed values | 8 | AbdulRahman AlSaeed | 4 | Done |
-| US-06 | EAV attribute designer | 5 | AbdulRahman AlSaeed | 4 | Done |
-| US-07 | Custom entity types (pure EAV) with generic screens | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-05 | EAV engine with typed values | 8 | Ahmed Hesham | 4 | Done |
+| US-06 | EAV attribute designer | 5 | Ahmed Hesham | 4 | Done |
+| US-07 | Custom entity types (pure EAV) with generic screens | 5 | Ahmed Hesham | 4 | Done |
 | US-08 | Admin-managed lookup lists | 2 | AbdulRahman AlSaeed | 4 | Done |
 | US-09 | Audit log and in-app notifications | 3 | AbdulRahman AlSaeed | 4 | Done |
 | US-10 | Role-based dashboard | 3 | AbdulRahman AlSaeed | 4 | Done |
@@ -200,9 +200,9 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 | US-49 | Link and verify parents | 3 | Ahmed Hesham | 4 | Done |
 | US-50 | Parent portal: child progress | 5 | Ahmed Hesham | 4 | Done |
 | US-51 | Secure parent-teacher messaging | 5 | Ahmed Hesham | 4 | Done |
-| US-52 | Student-staff messaging | 3 | Ahmed Hesham | 4 | Done |
-| US-53 | Request meetings with professors | 5 | Ahmed Hesham | 4 | Done |
-| US-54 | Q&A and academic guidance forum | 5 | Ahmed Hesham | 4 | Done |
+| US-52 | Student-staff messaging | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-53 | Request meetings with professors | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-54 | Q&A and academic guidance forum | 5 | AbdulRahman AlSaeed | 4 | Done |
 | US-55 | Targeted announcements | 5 | Galal Shoeib | 4 | Done |
 | US-56 | Events and deadlines calendar | 5 | Galal Shoeib | 4 | Done |
 | US-57 | Urgent notifications | 2 | Galal Shoeib | 4 | Done |

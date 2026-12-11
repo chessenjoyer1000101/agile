@@ -3,16 +3,24 @@ JIRA_KEY = "SCRUM"
 
 TEAM = [
     # role(s), member, responsibilities
-    ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9)"),
-    ("Scrum Master + Developer", "Galal Shoeib", "Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
-    ("Developer", "Ahmed Hesham", "Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation"),
+    ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog with Ahmed, accepts stories, decides on change requests; develops the platform (E0), the Staff module (E7-E9) and student-to-staff communication (E11)"),
+    ("Scrum Master + Developer", "Galal Shoeib", "Facilitates events, removes impediments, keeps the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
+    ("Developer", "Ahmed Hesham", "Designs and builds the EAV model (US-05 to US-07); writes the backlog and runs Jira with the PO; develops the Curriculum module (E4-E6), parent-to-teacher communication (E10), UI and test automation"),
 ]
 
 # epic -> owner
 OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "AbdulRahman AlSaeed", "E9": "AbdulRahman AlSaeed",
           "E1": "Galal Shoeib", "E2": "Galal Shoeib", "E3": "Galal Shoeib", "E12": "Galal Shoeib",
-          "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "Ahmed Hesham",
+          "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "AbdulRahman AlSaeed",
           "E13": "All"}
+
+# story -> owner, where it differs from the epic owner
+STORY_OWNERS = {"US-05": "Ahmed Hesham", "US-06": "Ahmed Hesham", "US-07": "Ahmed Hesham"}
+
+
+def owner(story):
+    return STORY_OWNERS.get(story["id"], OWNERS[story["epic"]])
+
 
 SPRINTS = [
     {"id": 0, "name": "UMS Sprint 0", "start": "2026-09-28", "end": "2026-10-09", "capacity": 46,

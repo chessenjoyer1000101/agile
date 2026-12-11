@@ -245,7 +245,7 @@ Change anticipation:
 Implementation: /facilities/rooms
 Backlog id: US-11
 
-Owner: Galal Soheib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-11,owner-galal-soheib,,
+Owner: Galal Shoeib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-11,owner-galal-shoeib,,
 US-11-T1,US-11,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
 US-11-T2,US-11,Sub-task,Backend: routes and service logic,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
 US-11-T3,US-11,Sub-task,UI: templates and forms,,Sub-task of US-11 Room and lab catalogue,High,,UMS Sprint 1,Facilities,us-11,,,,,
@@ -264,7 +264,7 @@ Change anticipation:
 Implementation: /facilities/rooms?free_from=..., /api/rooms/available
 Backlog id: US-12
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-12,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-12,owner-galal-shoeib,,
 US-12-T1,US-12,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
 US-12-T2,US-12,Sub-task,Backend: routes and service logic,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
 US-12-T3,US-12,Sub-task,UI: templates and forms,,Sub-task of US-12 Room availability search,High,,UMS Sprint 1,Facilities,us-12,,,,,
@@ -284,7 +284,7 @@ Change anticipation:
 Implementation: /facilities/bookings/new
 Backlog id: US-13
 
-Owner: Galal Soheib",High,8,UMS Sprint 1,Facilities,facilities,sprint-1,us-13,owner-galal-soheib,,
+Owner: Galal Shoeib",High,8,UMS Sprint 1,Facilities,facilities,sprint-1,us-13,owner-galal-shoeib,,
 US-13-T1,US-13,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
 US-13-T2,US-13,Sub-task,Backend: routes and service logic,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
 US-13-T3,US-13,Sub-task,UI: templates and forms,,Sub-task of US-13 Reserve rooms for classes and events,High,,UMS Sprint 1,Facilities,us-13,,,,,
@@ -304,7 +304,7 @@ Change anticipation:
 Implementation: /facilities/bookings, /facilities/usage
 Backlog id: US-14
 
-Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-14,owner-galal-soheib,,
+Owner: Galal Shoeib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-14,owner-galal-shoeib,,
 US-14-T1,US-14,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
 US-14-T2,US-14,Sub-task,Backend: routes and service logic,,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
 US-14-T3,US-14,Sub-task,UI: templates and forms,,Sub-task of US-14 Booking approval workflow and usage tracking,Medium,,UMS Sprint 1,Facilities,us-14,,,,,
@@ -324,7 +324,7 @@ Change anticipation:
 Implementation: /facilities/maintenance
 Backlog id: US-15
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-15,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-15,owner-galal-shoeib,,
 US-15-T1,US-15,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
 US-15-T2,US-15,Sub-task,Backend: routes and service logic,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
 US-15-T3,US-15,Sub-task,UI: templates and forms,,Sub-task of US-15 Report and track maintenance issues,High,,UMS Sprint 1,Facilities,us-15,,,,,
@@ -344,7 +344,7 @@ Change anticipation:
 Implementation: /facilities/students
 Backlog id: US-16
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-16,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-16,owner-galal-shoeib,,
 US-16-T1,US-16,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
 US-16-T2,US-16,Sub-task,Backend: routes and service logic,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
 US-16-T3,US-16,Sub-task,UI: templates and forms,,Sub-task of US-16 Student records management,High,,UMS Sprint 1,Facilities,us-16,,,,,
@@ -363,7 +363,7 @@ Change anticipation:
 Implementation: /facilities/admissions/apply
 Backlog id: US-17
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-17,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-17,owner-galal-shoeib,,
 US-17-T1,US-17,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
 US-17-T2,US-17,Sub-task,Backend: routes and service logic,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
 US-17-T3,US-17,Sub-task,UI: templates and forms,,Sub-task of US-17 Online admission application,High,,UMS Sprint 1,Facilities,us-17,,,,,
@@ -382,7 +382,7 @@ Change anticipation:
 Implementation: /facilities/admissions/<id>
 Backlog id: US-18
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-18,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-18,owner-galal-shoeib,,
 US-18-T1,US-18,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
 US-18-T2,US-18,Sub-task,Backend: routes and service logic,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
 US-18-T3,US-18,Sub-task,UI: templates and forms,,Sub-task of US-18 Admission review and decision,High,,UMS Sprint 1,Facilities,us-18,,,,,
@@ -402,7 +402,7 @@ Change anticipation:
 Implementation: /facilities/students/<id>/transcript
 Backlog id: US-19
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-19,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-19,owner-galal-shoeib,,
 US-19-T1,US-19,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
 US-19-T2,US-19,Sub-task,Backend: routes and service logic,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
 US-19-T3,US-19,Sub-task,UI: templates and forms,,Sub-task of US-19 Generate transcripts,High,,UMS Sprint 1,Facilities,us-19,,,,,
@@ -421,7 +421,7 @@ Change anticipation:
 Implementation: /facilities/transcript-requests
 Backlog id: US-20
 
-Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-20,owner-galal-soheib,,
+Owner: Galal Shoeib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-20,owner-galal-shoeib,,
 US-20-T1,US-20,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
 US-20-T2,US-20,Sub-task,Backend: routes and service logic,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
 US-20-T3,US-20,Sub-task,UI: templates and forms,,Sub-task of US-20 Transcript request workflow,Medium,,UMS Sprint 1,Facilities,us-20,,,,,
@@ -440,7 +440,7 @@ Change anticipation:
 Implementation: /facilities/resources
 Backlog id: US-21
 
-Owner: Galal Soheib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-21,owner-galal-soheib,,
+Owner: Galal Shoeib",High,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-21,owner-galal-shoeib,,
 US-21-T1,US-21,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
 US-21-T2,US-21,Sub-task,Backend: routes and service logic,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
 US-21-T3,US-21,Sub-task,UI: templates and forms,,Sub-task of US-21 Resource inventory,High,,UMS Sprint 1,Facilities,us-21,,,,,
@@ -460,7 +460,7 @@ Change anticipation:
 Implementation: /facilities/resources/<id>
 Backlog id: US-22
 
-Owner: Galal Soheib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-22,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 1,Facilities,facilities,sprint-1,us-22,owner-galal-shoeib,,
 US-22-T1,US-22,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
 US-22-T2,US-22,Sub-task,Backend: routes and service logic,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
 US-22-T3,US-22,Sub-task,UI: templates and forms,,Sub-task of US-22 Allocate resources,High,,UMS Sprint 1,Facilities,us-22,,,,,
@@ -479,7 +479,7 @@ Change anticipation:
 Implementation: /facilities/resources
 Backlog id: US-23
 
-Owner: Galal Soheib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-23,owner-galal-soheib,,
+Owner: Galal Shoeib",Medium,3,UMS Sprint 1,Facilities,facilities,sprint-1,us-23,owner-galal-shoeib,,
 US-23-T1,US-23,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
 US-23-T2,US-23,Sub-task,Backend: routes and service logic,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
 US-23-T3,US-23,Sub-task,UI: templates and forms,,Sub-task of US-23 Track allocations and returns,Medium,,UMS Sprint 1,Facilities,us-23,,,,,
@@ -1079,7 +1079,7 @@ Change anticipation:
 Implementation: /community/announcements
 Backlog id: US-55
 
-Owner: Galal Soheib",High,5,UMS Sprint 4,Community,community,sprint-4,us-55,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 4,Community,community,sprint-4,us-55,owner-galal-shoeib,,
 US-55-T1,US-55,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
 US-55-T2,US-55,Sub-task,Backend: routes and service logic,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
 US-55-T3,US-55,Sub-task,UI: templates and forms,,Sub-task of US-55 Targeted announcements,High,,UMS Sprint 4,Community,us-55,,,,,
@@ -1098,7 +1098,7 @@ Change anticipation:
 Implementation: /community/events
 Backlog id: US-56
 
-Owner: Galal Soheib",High,5,UMS Sprint 4,Community,community,sprint-4,us-56,owner-galal-soheib,,
+Owner: Galal Shoeib",High,5,UMS Sprint 4,Community,community,sprint-4,us-56,owner-galal-shoeib,,
 US-56-T1,US-56,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
 US-56-T2,US-56,Sub-task,Backend: routes and service logic,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
 US-56-T3,US-56,Sub-task,UI: templates and forms,,Sub-task of US-56 Events and deadlines calendar,High,,UMS Sprint 4,Community,us-56,,,,,
@@ -1115,7 +1115,7 @@ Change anticipation:
 Implementation: /community/announcements
 Backlog id: US-57
 
-Owner: Galal Soheib",Medium,2,UMS Sprint 4,Community,community,sprint-4,us-57,owner-galal-soheib,,
+Owner: Galal Shoeib",Medium,2,UMS Sprint 4,Community,community,sprint-4,us-57,owner-galal-shoeib,,
 US-57-T1,US-57,Sub-task,"DB: tables, constraints/triggers and migration",,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
 US-57-T2,US-57,Sub-task,Backend: routes and service logic,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,
 US-57-T3,US-57,Sub-task,UI: templates and forms,,Sub-task of US-57 Urgent notifications,Medium,,UMS Sprint 4,Community,us-57,,,,,

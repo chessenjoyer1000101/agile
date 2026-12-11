@@ -7,7 +7,7 @@
 | Role | Member | Responsibilities |
 |---|---|---|
 | Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9) |
-| Scrum Master + Developer | Galal Soheib | Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
+| Scrum Master + Developer | Galal Shoeib | Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
 | Developer | Ahmed Hesham | Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation |
 
 ## Release plan
@@ -72,19 +72,19 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 
 | ID | Story | Pts | Owner | Tasks | Status |
 |---|---|---|---|---|---|
-| US-11 | Room and lab catalogue | 3 | Galal Soheib | 4 | Done |
-| US-12 | Room availability search | 5 | Galal Soheib | 4 | Done |
-| US-13 | Reserve rooms for classes and events | 8 | Galal Soheib | 4 | Done |
-| US-14 | Booking approval workflow and usage tracking | 3 | Galal Soheib | 4 | Done |
-| US-15 | Report and track maintenance issues | 5 | Galal Soheib | 4 | Done |
-| US-16 | Student records management | 5 | Galal Soheib | 4 | Done |
-| US-17 | Online admission application | 5 | Galal Soheib | 4 | Done |
-| US-18 | Admission review and decision | 5 | Galal Soheib | 4 | Done |
-| US-19 | Generate transcripts | 5 | Galal Soheib | 4 | Done |
-| US-20 | Transcript request workflow | 3 | Galal Soheib | 4 | Done |
-| US-21 | Resource inventory | 3 | Galal Soheib | 4 | Done |
-| US-22 | Allocate resources | 5 | Galal Soheib | 4 | Done |
-| US-23 | Track allocations and returns | 3 | Galal Soheib | 4 | Done |
+| US-11 | Room and lab catalogue | 3 | Galal Shoeib | 4 | Done |
+| US-12 | Room availability search | 5 | Galal Shoeib | 4 | Done |
+| US-13 | Reserve rooms for classes and events | 8 | Galal Shoeib | 4 | Done |
+| US-14 | Booking approval workflow and usage tracking | 3 | Galal Shoeib | 4 | Done |
+| US-15 | Report and track maintenance issues | 5 | Galal Shoeib | 4 | Done |
+| US-16 | Student records management | 5 | Galal Shoeib | 4 | Done |
+| US-17 | Online admission application | 5 | Galal Shoeib | 4 | Done |
+| US-18 | Admission review and decision | 5 | Galal Shoeib | 4 | Done |
+| US-19 | Generate transcripts | 5 | Galal Shoeib | 4 | Done |
+| US-20 | Transcript request workflow | 3 | Galal Shoeib | 4 | Done |
+| US-21 | Resource inventory | 3 | Galal Shoeib | 4 | Done |
+| US-22 | Allocate resources | 5 | Galal Shoeib | 4 | Done |
+| US-23 | Track allocations and returns | 3 | Galal Shoeib | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -203,9 +203,9 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 | US-52 | Student-staff messaging | 3 | Ahmed Hesham | 4 | Done |
 | US-53 | Request meetings with professors | 5 | Ahmed Hesham | 4 | Done |
 | US-54 | Q&A and academic guidance forum | 5 | Ahmed Hesham | 4 | Done |
-| US-55 | Targeted announcements | 5 | Galal Soheib | 4 | Done |
-| US-56 | Events and deadlines calendar | 5 | Galal Soheib | 4 | Done |
-| US-57 | Urgent notifications | 2 | Galal Soheib | 4 | Done |
+| US-55 | Targeted announcements | 5 | Galal Shoeib | 4 | Done |
+| US-56 | Events and deadlines calendar | 5 | Galal Shoeib | 4 | Done |
+| US-57 | Urgent notifications | 2 | Galal Shoeib | 4 | Done |
 
 ### Burndown (ideal remaining story points per day)
 

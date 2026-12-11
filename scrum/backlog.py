@@ -13,13 +13,13 @@ JIRA_KEY = "SCRUM"
 TEAM = [
     # role(s), member, responsibilities
     ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9)"),
-    ("Scrum Master + Developer", "Galal Soheib", "Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
+    ("Scrum Master + Developer", "Galal Shoeib", "Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
     ("Developer", "Ahmed Hesham", "Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation"),
 ]
 
 # epic -> owner (first point of contact; everyone reviews everyone's code)
 OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "AbdulRahman AlSaeed", "E9": "AbdulRahman AlSaeed",
-          "E1": "Galal Soheib", "E2": "Galal Soheib", "E3": "Galal Soheib", "E12": "Galal Soheib",
+          "E1": "Galal Shoeib", "E2": "Galal Shoeib", "E3": "Galal Shoeib", "E12": "Galal Shoeib",
           "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "Ahmed Hesham",
           "E13": "All"}
 

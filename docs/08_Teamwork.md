@@ -7,7 +7,7 @@
 | Role | Member | Responsibilities | Main ownership (story points) |
 |---|---|---|---|
 | Product Owner + Developer | AbdulRahman AlSaeed | Owns the vision and the Product Backlog; orders it by value; writes and accepts stories; represents stakeholders; decides on change requests. Develops the platform & EAV engine (E0) and the Staff module (E7–E9) | `app/eav.py`, `002_eav.sql`, `app/modules/staff.py`, `005_staff.sql` (82 pts) |
-| Scrum Master + Developer | Galal Soheib | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
+| Scrum Master + Developer | Galal Shoeib | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
 | Developer | Ahmed Hesham | Develops the Curriculum module (E4–E6), parent-to-teacher and student-to-staff communication (E10–E11), UI and test automation | `app/modules/curriculum.py`, `004_curriculum.sql`, `app/modules/community.py`, `tests/` (83 pts) |
 
 Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone — a second member reviews the PR first.
@@ -80,5 +80,5 @@ Fill this in at the end of each sprint (story points completed per member, from 
 | Member | S0 | S1 | S2 | S3 | S4 | S5 | Total | Reviews done |
 |---|---|---|---|---|---|---|---|---|
 | AbdulRahman AlSaeed (PO) | | | | | | | | |
-| Galal Soheib (SM) | | | | | | | | |
+| Galal Shoeib (SM) | | | | | | | | |
 | Ahmed Hesham | | | | | | | | |

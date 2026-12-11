@@ -273,10 +273,13 @@ def search(type_code, attribute_code, op, value):
     attr = next((a for a in attributes(type_code) if a["code"] == attribute_code), None)
     if attr is None or op not in SEARCH_OPS:
         raise EAVError("invalid search")
-    if op == "like":
-        typed = f"%{value}%"
-    elif attr["frontend_input"] == "select":
+    if attr["frontend_input"] == "select":
+        if op == "like":
+            op = "eq"
+            value = next((o["label"] for o in attr["options"] if str(value).lower() in o["label"].lower()), value)
         typed = _option_id(attr, value)
+    elif op == "like":
+        typed = f"%{value}%"
     else:
         typed = _parse(attr, value) if attr["frontend_input"] != "boolean" else (
             1 if str(value).lower() in ("1", "yes", "true", "on") else 0)

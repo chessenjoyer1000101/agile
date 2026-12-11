@@ -116,7 +116,7 @@ Priorities use MoSCoW (Must / Should / Could) and map to Jira priorities High / 
 | US-66 | CR-09 New room and resource types (CR-09) | E13 | 5 | 1 | Could | Done |
 | US-67 | REST API for integrations | E13 | 5 | 5 | Should | Done |
 | US-68 | Automated test suite | E13 | 5 | 5 | Must | Done |
-| US-69 | Documentation and release v1.0 | E13 | 5 | 3 | Must | Done |
+| US-69 | Documentation and release v1.0 | E13 | 5 | 3 | Must | In progress |
 
 ## Platform (cross-cutting)
 

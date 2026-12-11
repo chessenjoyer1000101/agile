@@ -19,9 +19,9 @@
 | 2 | 2026-10-26 -> 2026-11-06 | Curriculum module | 57 | 57 |
 | 3 | 2026-11-09 -> 2026-11-20 | Staff module | 42 | 42 |
 | 4 | 2026-11-23 -> 2026-12-04 | Community module | 38 | 38 |
-| 5 | 2026-12-07 -> 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 28 |
+| 5 | 2026-12-07 -> 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 25 so far |
 
-Total delivered: **263 points** - average velocity **43.8 points/sprint**.
+Delivered in the 5 finished sprints: **235 points** - average velocity **47.0 points/sprint**. Sprint 5 is the current sprint.
 
 ## UMS Sprint 0 (2026-09-28 -> 2026-10-09)
 
@@ -50,7 +50,7 @@ Total delivered: **263 points** - average velocity **43.8 points/sprint**.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 36 | 32 | 28 | 24 | 20 | 16 | 12 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -92,7 +92,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 52 | 46 | 41 | 35 | 29 | 23 | 17 | 12 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -135,7 +135,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 51 | 46 | 40 | 34 | 28 | 23 | 17 | 11 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -175,7 +175,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 38 | 34 | 29 | 25 | 21 | 17 | 13 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -213,7 +213,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 34 | 30 | 27 | 23 | 19 | 15 | 11 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -246,7 +246,7 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 | US-66 | CR-09 New room and resource types | 1 | All | 3 | Done |
 | US-67 | REST API for integrations | 5 | All | 4 | Done |
 | US-68 | Automated test suite | 5 | All | 4 | Done |
-| US-69 | Documentation and release v1.0 | 3 | All | 4 | Done |
+| US-69 | Documentation and release v1.0 | 3 | All | 4 | In progress |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -254,15 +254,13 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 25 | 22 | 20 | 17 | 14 | 11 | 8 | 6 | 3 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
-All 9 change requests delivered as data-only migration 007 (zero DDL). 50 automated tests green in CI. v1.0 released to stakeholders.
+Current sprint; the review is on 2026-12-18. Done so far: all 9 change requests delivered as data-only migration 007 (zero DDL), the REST API, and 64 automated tests green in CI. Still open: US-69, final documentation and the v1.0 release.
 
 ### Retrospective
 
-- **Went well:** Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.
-- **To improve:** Documentation was left to the end.
-- **Action item:** For the next release add docs to the Definition of Done of every story.
+_Planned for 2026-12-18, after the Sprint Review._
 

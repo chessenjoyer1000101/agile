@@ -234,46 +234,46 @@ Mechanisms: **U** = UNIQUE / PK, **C** = CHECK, **F** = foreign key, **T** = tri
 | Rule | Description | Mechanism | Object | Test |
 |---|---|---|---|---|
 | BR-01 | Usernames and e-mails are unique; username ≥ 3 chars; e-mail format | U, C | `app_user` | smoke/login |
-| BR-02 | A soft-deleted user is always inactive | T | `trg_user_soft_delete` | - |
+| BR-02 | A soft-deleted user is always inactive | T | `trg_user_soft_delete` | test_br02_soft_deleted_user_is_inactive |
 | BR-03 | A user can hold several roles, each at most once | U (PK) | `user_role` | test_eav_admin_ui… |
-| BR-10 | Room capacity > 0 | C | `room` | - |
+| BR-10 | Room capacity > 0 | C | `room` | test_declarative_rules |
 | BR-11 | Booking end after start | C | `booking` | test_br11_br13_br14 |
 | BR-12 | No overlapping active bookings in the same room | T (insert+update) | `trg_booking_no_overlap_*` | test_br12, test_room_booking_flow |
 | BR-13 | Attendees ≤ room capacity | T | `trg_booking_capacity` | test_br11_br13_br14 |
 | BR-14 | Inactive rooms cannot be booked | T | `trg_booking_active_room` | test_br11_br13_br14 |
 | BR-15 | `resolved_at` set **iff** maintenance is resolved/closed | C | `maintenance_request` | test_maintenance_flow |
 | BR-16 | Only accepted applications link to a student | C | `admission_application` | test_admission_to_student_flow |
-| BR-17 | One open application per e-mail and program | U (partial index) | `ux_admission_open` | - |
+| BR-17 | One open application per e-mail and program | U (partial index) | `ux_admission_open` | test_declarative_rules |
 | BR-18 | Allocation has exactly one target matching `target_type` | C | `resource_allocation` | test_br19_br20 |
 | BR-19 | Active allocations ≤ resource stock | T | `trg_allocation_stock` | test_br19_br20, test_resource_allocation_flow |
 | BR-20 | Stock cannot drop below allocated units | T | `trg_resource_stock_floor` | test_br19_br20 |
-| BR-30 | Only one current term | U (partial index) | `ux_term_current` | - |
-| BR-31 | Course credits 1–12; course code unique | C, U | `course` | - |
-| BR-32 | A course is not its own prerequisite | C | `course_prerequisite` | - |
+| BR-30 | Only one current term | U (partial index) | `ux_term_current` | test_declarative_rules |
+| BR-31 | Course credits 1–12; course code unique | C, U | `course` | test_declarative_rules |
+| BR-32 | A course is not its own prerequisite | C | `course_prerequisite` | test_declarative_rules |
 | BR-33 | A student enrols in a section at most once | U | `enrollment` | test_br34_br36 |
 | BR-34 | A section cannot be over-enrolled | T | `trg_enrollment_capacity` | test_br34_br36 |
 | BR-35 | Only active students can enrol | T | `trg_enrollment_active_student` | test_br34_br36 |
 | BR-36 | Prerequisites must be passed before enrolling | T | `trg_enrollment_prerequisites` | test_br34_br36, test_core_elective_selection |
-| BR-37 | Learning content needs a URL or a body | C | `learning_content` | - |
+| BR-37 | Learning content needs a URL or a body | C | `learning_content` | test_declarative_rules |
 | BR-38 | Assessment weights per section ≤ 100% | T (insert+update) | `trg_assessment_weight_*` | test_br38_br40_br41 |
 | BR-39 | One submission per student per assessment | U | `submission` | quiz flow |
 | BR-40 | Score ≤ max score, ≥ 0 | C, T | `trg_submission_score_*` | test_br38…, test_assessment_quiz_grading_flow |
 | BR-41 | Only enrolled students submit | T | `trg_submission_enrolled` | test_br38_br40_br41 |
-| BR-50 | Office hours: day 0–6, end after start | C | `office_hour` | - |
+| BR-50 | Office hours: day 0–6, end after start | C | `office_hour` | test_declarative_rules |
 | BR-51 | TA duties only for TAs of that section | T | `trg_ta_duty_assigned` | test_ta_duties |
-| BR-52 | One performance review per staff per period | U | `performance_review` | - |
+| BR-52 | One performance review per staff per period | U | `performance_review` | test_declarative_rules |
 | BR-53 | Nobody reviews themselves | T | `trg_review_not_self` | test_staff_rules |
 | BR-54 | One payroll record per staff per month | U | `payroll_record` | test_staff_rules |
 | BR-55 | Deductions ≤ gross + allowances; net computed | C, G | `payroll_record` | test_payroll_leave_benefits |
 | BR-56 | Leave end ≥ start; days computed | C, G | `leave_request` | test_staff_rules |
 | BR-57 | No overlapping active leave | T | `trg_leave_overlap` | test_staff_rules |
 | BR-58 | Approved leave per type and year ≤ entitlement | T | `trg_leave_balance` | test_staff_rules |
-| BR-60 | Parent-teacher conversations name the child | C | `conversation` | - |
+| BR-60 | Parent-teacher conversations name the child | C | `conversation` | test_declarative_rules |
 | BR-61 | Only participants can post in a conversation | T (+A for reading) | `trg_message_participant` | test_community_rules, test_parent_teacher_communication |
 | BR-62 | Parents only open conversations about their verified children | T (+A) | `trg_conversation_parent_child` | test_community_rules |
 | BR-63 | Accepting an answer resolves the thread | T | `trg_forum_answer_resolves` | test_student_staff_meeting_and_forum |
-| BR-64 | Announcement expires after it is published | C | `announcement` | - |
-| BR-65 | Event end ≥ start | C | `event` | - |
+| BR-64 | Announcement expires after it is published | C | `announcement` | test_declarative_rules |
+| BR-65 | Event end ≥ start | C | `event` | test_declarative_rules |
 | BR-66 | RSVPs "going" ≤ event capacity | T | `trg_rsvp_capacity` | test_community_rules, test_targeted_announcements_and_events |
 | SEC | Grades, transcripts, payslips and messages are visible only to authorised users | A | `services.can_view_student`, route checks | test_grades_are_private, test_student_records_permissions |
 

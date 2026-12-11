@@ -18,6 +18,13 @@ OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "Abdul
 STORY_OWNERS = {"US-05": "Ahmed Hesham", "US-06": "Ahmed Hesham", "US-07": "Ahmed Hesham"}
 
 
+IN_PROGRESS = {"US-69"}
+
+
+def status(story):
+    return "In progress" if story["id"] in IN_PROGRESS else "Done"
+
+
 def owner(story):
     return STORY_OWNERS.get(story["id"], OWNERS[story["epic"]])
 
@@ -50,9 +57,9 @@ SPRINTS = [
                "action": "Write acceptance criteria as Given/When/Then for all rule-heavy stories."}},
     {"id": 5, "name": "UMS Sprint 5", "start": "2026-12-07", "end": "2026-12-18", "capacity": 32,
      "goal": "Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.",
-     "review": "All 9 change requests delivered as data-only migration 007 (zero DDL). 50 automated tests green in CI. v1.0 released to stakeholders.",
-     "retro": {"well": "Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.", "improve": "Documentation was left to the end.",
-               "action": "For the next release add docs to the Definition of Done of every story."}},
+     "in_progress": True,
+     "review": "Current sprint; the review is on 2026-12-18. Done so far: all 9 change requests delivered as data-only migration 007 (zero DDL), the REST API, and 64 automated tests green in CI. Still open: US-69, final documentation and the v1.0 release.",
+     "retro": None},
 ]
 
 EPICS = [

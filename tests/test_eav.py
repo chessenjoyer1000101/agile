@@ -143,6 +143,7 @@ def test_catalogue_filters_by_dropdown_name(app, as_user):
         db.commit()
         assert eav.search("course", "language", "eq", "arabic") == [cs340]
         assert eav.search("course", "language", "eq", "AR") == [cs340]
+        assert eav.search("course", "language", "like", "arab") == [cs340]
         with pytest.raises(eav.EAVError):
             eav.search("course", "language", "eq", "German")
 

@@ -275,6 +275,8 @@ def search(type_code, attribute_code, op, value):
         raise EAVError("invalid search")
     if op == "like":
         typed = f"%{value}%"
+    elif attr["frontend_input"] == "select":
+        typed = _option_id(attr, value)
     else:
         typed = _parse(attr, value) if attr["frontend_input"] != "boolean" else (
             1 if str(value).lower() in ("1", "yes", "true", "on") else 0)
@@ -282,6 +284,14 @@ def search(type_code, attribute_code, op, value):
         f"SELECT entity_id FROM {VALUE_TABLES[attr['backend_type']]} WHERE attribute_id = ? AND value {SEARCH_OPS[op]} ?",
         (attr["id"], typed)).fetchall()
     return [r["entity_id"] for r in rows]
+
+
+def _option_id(attr, value):
+    text = str(value).strip().lower()
+    for o in attr["options"]:
+        if text in (str(o["id"]), o["code"].lower(), o["label"].lower()):
+            return o["id"]
+    raise EAVError(f"'{value}' is not an option of {attr['label']}")
 
 
 # Pure EAV entities

@@ -107,7 +107,7 @@ def sprint_plans_md():
         out += ["", "### Burndown (ideal remaining story points per day)", "", "| Day | " + " | ".join(d.strftime("%d %b") for d in days) + " |",
                 "|---" * (len(days) + 1) + "|",
                 "| Ideal | " + " | ".join(f"{pts - pts * (i + 1) / len(days):.0f}" for i in range(len(days))) + " |", "",
-                "_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._", "",
+                "_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._", "",
                 "### Sprint Review", "", sp["review"], "", "### Retrospective", "",
                 f"- **Went well:** {sp['retro']['well']}", f"- **To improve:** {sp['retro']['improve']}",
                 f"- **Action item:** {sp['retro']['action']}", ""]

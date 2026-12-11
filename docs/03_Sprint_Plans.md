@@ -50,7 +50,7 @@ Total delivered: **263 points** - average velocity **43.8 points/sprint**.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 36 | 32 | 28 | 24 | 20 | 16 | 12 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -92,7 +92,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 52 | 46 | 41 | 35 | 29 | 23 | 17 | 12 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -135,7 +135,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 51 | 46 | 40 | 34 | 28 | 23 | 17 | 11 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -175,7 +175,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 38 | 34 | 29 | 25 | 21 | 17 | 13 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -213,7 +213,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 34 | 30 | 27 | 23 | 19 | 15 | 11 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -254,11 +254,11 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 25 | 22 | 20 | 17 | 14 | 11 | 8 | 6 | 3 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports -> Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
-All 9 change requests delivered as data-only migration 007 (zero DDL). 50 automated tests green in CI. v1.0 released to stakeholders.
+All 9 change requests delivered as data-only migration 007 (zero DDL). 64 automated tests green in CI. v1.0 released to stakeholders.
 
 ### Retrospective
 

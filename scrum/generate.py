@@ -60,7 +60,7 @@ def product_backlog_md():
                    f"{', '.join(str(x) for x in sprints)} |")
     out += ["", "## Overview of all stories", "", "| ID | Story | Epic | Sprint | Pts | Priority | Status |", "|---|---|---|---|---|---|---|"]
     for s in B.STORIES:
-        out.append(f"| {s['id']} | {s['title']}{' (' + s['cr'] + ')' if s.get('cr') else ''} | {s['epic']} | {s['sprint']} | {s['points']} | {s['priority']} | Done |")
+        out.append(f"| {s['id']} | {s['title']}{' (' + s['cr'] + ')' if s.get('cr') else ''} | {s['epic']} | {s['sprint']} | {s['points']} | {s['priority']} | {B.status(s)} |")
 
     for module in ["Platform", "Facilities", "Curriculum", "Staff", "Community"]:
         out += ["", f"## {module} module" if module != "Platform" else "## Platform (cross-cutting)", ""]
@@ -92,9 +92,13 @@ def sprint_plans_md():
     out += ["", "## Release plan", "", "| Sprint | Dates | Goal (short) | Committed pts | Velocity |", "|---|---|---|---|---|"]
     for sp in B.SPRINTS:
         pts = sum(s["points"] for s in B.STORIES if s["sprint"] == sp["id"])
-        out.append(f"| {sp['id']} | {sp['start']} -> {sp['end']} | {sp['goal'].split(':')[0]} | {pts} | {pts} |")
-    total = sum(s["points"] for s in B.STORIES)
-    out += ["", f"Total delivered: **{total} points** - average velocity **{total / len(B.SPRINTS):.1f} points/sprint**.", ""]
+        done = sum(s["points"] for s in B.STORIES if s["sprint"] == sp["id"] and B.status(s) == "Done")
+        velocity = f"{done} so far" if sp.get("in_progress") else done
+        out.append(f"| {sp['id']} | {sp['start']} -> {sp['end']} | {sp['goal'].split(':')[0]} | {pts} | {velocity} |")
+    closed = [sp for sp in B.SPRINTS if not sp.get("in_progress")]
+    total = sum(s["points"] for s in B.STORIES if s["sprint"] in {sp["id"] for sp in closed})
+    out += ["", f"Delivered in the {len(closed)} finished sprints: **{total} points** - average velocity "
+            f"**{total / len(closed):.1f} points/sprint**. Sprint 5 is the current sprint.", ""]
     for sp in B.SPRINTS:
         stories = [s for s in B.STORIES if s["sprint"] == sp["id"]]
         pts = sum(s["points"] for s in stories)
@@ -102,15 +106,18 @@ def sprint_plans_md():
                 f"**Capacity:** {sp['capacity']} pts (incl. ~15% buffer for change requests and bugs) · **Committed:** {pts} pts", "",
                 "### Sprint backlog", "", "| ID | Story | Pts | Owner | Tasks | Status |", "|---|---|---|---|---|---|"]
         for s in stories:
-            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {B.owner(s)} | {len(default_tasks(s))} | Done |")
+            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {B.owner(s)} | {len(default_tasks(s))} | {B.status(s)} |")
         days = working_days(sp["start"])
         out += ["", "### Burndown (ideal remaining story points per day)", "", "| Day | " + " | ".join(d.strftime("%d %b") for d in days) + " |",
                 "|---" * (len(days) + 1) + "|",
                 "| Ideal | " + " | ".join(f"{pts - pts * (i + 1) / len(days):.0f}" for i in range(len(days))) + " |", "",
                 "_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._", "",
-                "### Sprint Review", "", sp["review"], "", "### Retrospective", "",
-                f"- **Went well:** {sp['retro']['well']}", f"- **To improve:** {sp['retro']['improve']}",
-                f"- **Action item:** {sp['retro']['action']}", ""]
+                "### Sprint Review", "", sp["review"], "", "### Retrospective", ""]
+        if sp["retro"]:
+            out += [f"- **Went well:** {sp['retro']['well']}", f"- **To improve:** {sp['retro']['improve']}",
+                    f"- **Action item:** {sp['retro']['action']}", ""]
+        else:
+            out += [f"_Planned for {sp['end']}, after the Sprint Review._", ""]
     return "\n".join(out) + "\n"
 
 

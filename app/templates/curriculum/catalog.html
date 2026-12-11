@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block title %}Course catalogue{% endblock %}
+{% extends 'base.html' %}{% from '_macros.html' import badge, eav_filter %}{% block title %}Course catalogue{% endblock %}
 {% block content %}
 <div class="toolbar"><h1>Course catalogue</h1><span class="spacer"></span>
   {% if has_role('registrar') %}<a class="btn" href="{{ url_for('curriculum.course_form') }}">+ New course</a>{% endif %}</div>
@@ -8,6 +8,7 @@
   <select name="dept"><option value="">All departments</option>{% for d in departments %}<option value="{{ d.id }}" {% if d.id == dept_id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
   <button>Filter</button>
 </form>
+<div class="card">{{ eav_filter(searchable, url_for('curriculum.catalog')) }}</div>
 <div class="table-wrap"><table><tr><th>Code</th><th>Title</th><th>Credits</th><th>Dept</th>{% if program_id %}<th>Core / elective</th><th>Year</th>{% endif %}{% for a in attrs %}<th>{{ a.label }} <span class="tag">EAV</span></th>{% endfor %}</tr>
 {% for c in rows %}<tr><td><a href="{{ url_for('curriculum.course_detail', course_id=c.id) }}"><b>{{ c.code }}</b></a></td><td>{{ c.title }}<br><small class="muted">{{ c.description or '' }}</small></td>
 <td>{{ c.credits }}</td><td>{{ c.dept }}</td>{% if program_id %}<td>{{ badge(c.course_kind) }}</td><td>{{ c.recommended_year or '' }}</td>{% endif %}

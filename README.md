@@ -100,3 +100,4 @@ tests/                  49 pytest tests (rules, EAV, workflows, every page × ev
 6. [EAV model](docs/06_EAV_Model.md)
 7. [Jira guide](docs/07_Jira_Guide.md)
 8. [Teamwork](docs/08_Teamwork.md)
+9. [Discussion guide](docs/09_Discussion_Guide.md)

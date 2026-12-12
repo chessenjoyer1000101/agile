@@ -53,7 +53,7 @@ The most important technical idea is that **the system is built to change**. New
 | **Definition of Ready (DoR)** | A story can enter a sprint only when it is clear, estimated and has acceptance criteria. |
 | **Definition of Done (DoD)** | A story is done only when coded, tested, reviewed, merged and passing CI. |
 | **Increment** | The working software at the end of a sprint. |
-| **Roles** | **Product Owner**: AbdulRahman (owns the backlog and priorities). **Scrum Master**: Galal (runs the events, removes blockers, keeps Jira clean). **Developers**: all three. |
+| **Roles** | **Product Owner**: AbdulRahman (owns the backlog and priorities, with Ahmed helping on backlog writing and Jira). **Scrum Master**: Galal (runs the events, removes blockers, keeps Jira clean). **Developers**: all three. |
 
 **Sprint by sprint:**
 
@@ -98,7 +98,7 @@ Run `python run.py`, open http://localhost:5000, and log in. Every password is `
 | **Performance tracking** | Performance reviews (score calculated automatically), research publications (public or private), professional development | `hr.hana` | Staff → Performance / Research / Development |
 | **Payroll & HR integration** | Payslips, CSV import from the HR system, leave requests with balance checks, benefits | `hr.hana`, `prof.smith` | Staff → Payroll / Leave / Benefits |
 
-### 3.4 Community (owners: Ahmed and Galal)
+### 3.4 Community (owners: Ahmed for parent-to-teacher, AbdulRahman for student-to-staff, Galal for announcements & events)
 
 | Feature | What we built | Log in as | Open |
 |---|---|---|---|
@@ -227,7 +227,7 @@ The brief asks for change anticipation in **two places**.
   - `main` holds the finished code;
   - each piece of work happens in a branch named after its Jira key, merged through a pull request with a review;
   - the PR template includes the Definition of Done checklist.
-- **CI:** GitHub Actions runs all 49 tests on every push (**Actions** tab, green ticks).
+- **CI:** GitHub Actions runs all 64 tests on every push (**Actions** tab, green ticks).
 - **Teamwork evidence:** `docs/08_Teamwork.md`, with:
   - roles;
   - Scrum events and times;
@@ -242,7 +242,7 @@ The brief asks for change anticipation in **two places**.
 
 ## 8. Tests (part of "complete implementation")
 
-There are 49 automated tests (`python -m pytest -q`):
+There are 64 automated tests (`python -m pytest -q`):
 
 | File | What it tests |
 |---|---|
@@ -284,11 +284,11 @@ There are 49 automated tests (`python -m pytest -q`):
 | 5 | **Facilities**: as `facilities`, book M-101 → try an overlapping booking → refused (BR-12) → Usage report | Galal | |
 | 6 | **Curriculum**: as `prof.smith`, open the CS305 section (LMS, content, assessments) → grade; as `student.sara`, My program → electives → Grades | Ahmed | |
 | 7 | **Staff**: as `hr.hana`, Directory → Payroll (CSV import) → Leave approval | AbdulRahman | |
-| 8 | **Community**: as `parent.ahmed`, Parent portal → message teacher; as `student.sara`, Forum / Meetings; Events | Ahmed | |
-| 9 | **EAV live demo**: as `admin`, Custom data → EAV designer → Room / Laboratory → add attribute `projector_type` (select: LCD, Laser) → open a room → Edit → the new field is there → save → the rooms list can filter by it | AbdulRahman | "No ALTER TABLE, no code change. This is change anticipation in the database." |
-| 10 | Custom data → Student clubs | AbdulRahman | "A whole new object type with no table (pure EAV)." |
+| 8 | **Community**: as `parent.ahmed`, Parent portal → message teacher (Ahmed); as `student.sara`, Forum / Meetings (AbdulRahman); Events (Galal) | Ahmed, AbdulRahman, Galal | |
+| 9 | **EAV live demo**: as `admin`, Custom data → EAV designer → Room / Laboratory → add attribute `projector_type` (select: LCD, Laser) → open a room → Edit → the new field is there → save → the rooms list can filter by it | Ahmed | "No ALTER TABLE, no code change. This is change anticipation in the database." |
+| 10 | Custom data → Student clubs | Ahmed | "A whole new object type with no table (pure EAV)." |
 | 11 | Change-request log and migration `007_change_requests.sql` | Galal | "9 of 12 CRs done with INSERTs only." |
-| 12 | Terminal: `python -m pytest -q` → 49 passed | Ahmed | |
+| 12 | Terminal: `python -m pytest -q` → 64 passed | AbdulRahman | |
 
 ---
 
@@ -319,8 +319,8 @@ There are 49 automated tests (`python -m pytest -q`):
 
 **What happens when a new requirement arrives?** It's logged as a CR. We analyse its impact (can it be done with EAV or a lookup?). The PO decides and it enters the backlog. Most were data-only, done in minutes from the admin screens.
 
-**How do you know the system works?** 49 automated tests: one per rule, one per story and a crawl of every page for every role. CI runs them on every push.
+**How do you know the system works?** 64 automated tests: one per rule, one per story and a crawl of every page for every role. CI runs them on every push.
 
 **Why SQLite?** Zero setup for a course project, and it supports foreign keys, CHECK constraints, triggers and generated columns. The SQL is standard, so it could move to PostgreSQL.
 
-**How was the work divided?** By module. AbdulRahman: platform, EAV and Staff. Galal: Facilities and events. Ahmed: Curriculum and parent/student communication. Change requests were shared. See the Jira assignees and `docs/08_Teamwork.md`.
+**How was the work divided?** By module. AbdulRahman: platform, Staff and student-to-staff communication (also Product Owner). Galal: Facilities and announcements & events (also Scrum Master). Ahmed: the EAV model, Curriculum, parent-to-teacher communication, UI and tests. Change requests were shared. See the Jira assignees, `docs/08_Teamwork.md` and each member's pull requests.

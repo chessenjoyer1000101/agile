@@ -9,7 +9,7 @@
 {% for s in rows %}
   <div class="card"><h3><a href="{{ url_for('staff.profile', staff_id=s.id) }}">{{ s.full_name }}</a></h3>
     <p class="muted">{{ s.title or s.staff_type }} · {{ s.dept or '' }}</p>
-    <p>✉ <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% if s.phone %}<br>☎ {{ s.phone }}{% endif %}{% if s.office_location %}<br>🚪 {{ s.office_location }}{% endif %}</p>
+    <p><a href="mailto:{{ s.email }}">{{ s.email }}</a>{% if s.phone %}<br>Tel: {{ s.phone }}{% endif %}{% if s.office_location %}<br>Office: {{ s.office_location }}{% endif %}</p>
     {% if hours[s.id] %}<p><b>Office hours</b><br>{% for h in hours[s.id] %}{{ days[h.day_of_week] }} {{ h.start_time }}–{{ h.end_time }}{{ ' @ ' ~ h.location if h.location }}<br>{% endfor %}</p>{% endif %}
     {% if courses[s.id] %}<p><b>Courses this term</b><br>{% for c in courses[s.id] %}<a href="{{ url_for('curriculum.section', section_id=c.section_id) }}">{{ c.code }}</a> <small class="muted">{{ c.role }}</small>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
     {% if g.student %}<a class="btn small" href="{{ url_for('community.meetings', to=s.user_id) }}">Request meeting</a> <a class="btn small secondary" href="{{ url_for('community.messages', to=s.user_id) }}">Message</a>{% endif %}

@@ -7,7 +7,7 @@
   <div class="row"><label><span>Title *</span><input name="title" required></label><label><span>Category</span><select name="category_id">{% for c in categories %}<option value="{{ c.id }}">{{ c.label }}</option>{% endfor %}</select></label></div>
   <label><span>Description</span><textarea name="description" rows="2"></textarea></label>
   <div class="row"><label><span>Start *</span><input type="datetime-local" name="start_at" required></label><label><span>End</span><input type="datetime-local" name="end_at"></label>
-    <label><span>Room</span><select name="room_id"><option value="">—</option>{% for r in rooms %}<option value="{{ r.id }}">{{ r.code }}</option>{% endfor %}</select></label>
+    <label><span>Room</span><select name="room_id"><option value="">-</option>{% for r in rooms %}<option value="{{ r.id }}">{{ r.code }}</option>{% endfor %}</select></label>
     <label><span>Location</span><input name="location"></label><label><span>Capacity</span><input type="number" min="1" name="capacity"></label></div>
   <label><input type="checkbox" name="is_deadline" value="1"> This is a deadline</label>
   {{ eav_fields(attrs, values, errors) }}<button>Publish</button></form></details>{% endif %}

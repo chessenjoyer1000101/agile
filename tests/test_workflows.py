@@ -1,4 +1,3 @@
-"""End-to-end user stories through the web UI (one test per backlog feature)."""
 from datetime import datetime, timedelta
 
 
@@ -10,7 +9,7 @@ def q(conn, sql, args=()):
     return conn.execute(sql, args).fetchone()
 
 
-# ---------------------------------------------------------------- Facilities
+# Facilities
 def test_room_booking_flow(as_user, conn):
     c = as_user("student.mona")
     room = q(conn, "SELECT id FROM room WHERE code='M-MR1'")[0]
@@ -96,7 +95,7 @@ def test_student_records_permissions(as_user):
     assert as_user("parent.ahmed").get("/facilities/students/2").status_code == 403
 
 
-# ---------------------------------------------------------------- Curriculum
+# Curriculum
 def test_core_elective_selection(as_user, conn):
     c = as_user("student.sara")
     r = c.get("/curriculum/my-program")
@@ -165,7 +164,7 @@ def test_grades_are_private(as_user):
     assert as_user("parent.ahmed").get("/curriculum/grades?student_id=1").status_code == 200
 
 
-# ---------------------------------------------------------------- Staff
+# Staff
 def test_directory_and_office_hours(as_user, conn):
     c = as_user("student.sara")
     r = c.get("/staff/directory")
@@ -222,7 +221,7 @@ def test_payroll_leave_benefits(as_user, conn):
     assert q(conn, "SELECT COUNT(*) FROM staff_benefit WHERE benefit_id=?", (gym,))[0] == 1
 
 
-# ---------------------------------------------------------------- Community
+# Community
 def test_parent_teacher_communication(as_user, conn):
     c = as_user("parent.ahmed")
     r = c.get("/community/parent")

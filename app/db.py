@@ -1,10 +1,3 @@
-"""Database access layer: connection handling and versioned migrations.
-
-Change anticipation: the schema evolves through numbered, append-only SQL
-migrations (database/migrations/NNN_name.sql). Each migration is applied
-exactly once and recorded in `schema_migration`, so every environment can be
-upgraded safely without losing data.
-"""
 import os
 import sqlite3
 
@@ -47,7 +40,6 @@ def execute(sql, args=()):
 
 
 def migrate(conn):
-    """Apply all pending migrations in order. Returns the list applied."""
     conn.execute(
         "CREATE TABLE IF NOT EXISTS schema_migration ("
         " version TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')))"

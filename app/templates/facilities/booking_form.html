@@ -2,7 +2,7 @@
 {% block content %}
 <h1>Reserve a room</h1>
 <form method="post" class="stack card">
-  <label><span>Room *</span><select name="room_id" required>{% for r in rooms %}<option value="{{ r.id }}" {% if r.id == room_id %}selected{% endif %}>{{ r.code }} — {{ r.name }} (cap. {{ r.capacity }})</option>{% endfor %}</select></label>
+  <label><span>Room *</span><select name="room_id" required>{% for r in rooms %}<option value="{{ r.id }}" {% if r.id == room_id %}selected{% endif %}>{{ r.code }} - {{ r.name }} (cap. {{ r.capacity }})</option>{% endfor %}</select></label>
   <div class="row">
     <label><span>Title *</span><input name="title" required></label>
     <label><span>Purpose *</span><select name="purpose_id">{% for p in purposes %}<option value="{{ p.id }}">{{ p.label }}</option>{% endfor %}</select></label>

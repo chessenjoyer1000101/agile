@@ -1,27 +1,33 @@
-"""Single source of truth for the Product Backlog.
-
-`python scrum/generate.py` turns this file into:
-  * docs/02_Product_Backlog.md   - complete backlog (epics, stories, acceptance criteria, change anticipation)
-  * docs/03_Sprint_Plans.md      - sprint goals, sprint backlogs, burndown, review & retrospective
-  * jira/jira_import.csv         - Jira CSV import (epics, stories, sub-tasks, sprints)
-  * jira/backlog.json            - machine-readable copy used by jira/push_to_jira.py
-"""
-
 PROJECT = "University Management System (UMS)"
 JIRA_KEY = "SCRUM"
 
 TEAM = [
     # role(s), member, responsibilities
-    ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9)"),
-    ("Scrum Master + Developer", "Galal Shoeib", "Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
-    ("Developer", "Ahmed Hesham", "Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation"),
+    ("Product Owner + Developer", "AbdulRahman AlSaeed", "Owns and orders the Product Backlog with Ahmed, accepts stories, decides on change requests; develops the platform (E0), the Staff module (E7-E9) and student-to-staff communication (E11)"),
+    ("Scrum Master + Developer", "Galal Shoeib", "Facilitates events, removes impediments, keeps the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12)"),
+    ("Developer", "Ahmed Hesham", "Designs and builds the EAV model (US-05 to US-07); writes the backlog and runs Jira with the PO; develops the Curriculum module (E4-E6), parent-to-teacher communication (E10), UI and test automation"),
 ]
 
-# epic -> owner (first point of contact; everyone reviews everyone's code)
+# epic -> owner
 OWNERS = {"E0": "AbdulRahman AlSaeed", "E7": "AbdulRahman AlSaeed", "E8": "AbdulRahman AlSaeed", "E9": "AbdulRahman AlSaeed",
           "E1": "Galal Shoeib", "E2": "Galal Shoeib", "E3": "Galal Shoeib", "E12": "Galal Shoeib",
-          "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "Ahmed Hesham",
+          "E4": "Ahmed Hesham", "E5": "Ahmed Hesham", "E6": "Ahmed Hesham", "E10": "Ahmed Hesham", "E11": "AbdulRahman AlSaeed",
           "E13": "All"}
+
+# story -> owner, where it differs from the epic owner
+STORY_OWNERS = {"US-05": "Ahmed Hesham", "US-06": "Ahmed Hesham", "US-07": "Ahmed Hesham"}
+
+
+IN_PROGRESS = {"US-69"}
+
+
+def status(story):
+    return "In progress" if story["id"] in IN_PROGRESS else "Done"
+
+
+def owner(story):
+    return STORY_OWNERS.get(story["id"], OWNERS[story["epic"]])
+
 
 SPRINTS = [
     {"id": 0, "name": "UMS Sprint 0", "start": "2026-09-28", "end": "2026-10-09", "capacity": 46,
@@ -51,9 +57,9 @@ SPRINTS = [
                "action": "Write acceptance criteria as Given/When/Then for all rule-heavy stories."}},
     {"id": 5, "name": "UMS Sprint 5", "start": "2026-12-07", "end": "2026-12-18", "capacity": 32,
      "goal": "Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.",
-     "review": "All 9 change requests delivered as data-only migration 007 (zero DDL). 49 automated tests green in CI. v1.0 released to stakeholders.",
-     "retro": {"well": "Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.", "improve": "Documentation was left to the end.",
-               "action": "For the next release add docs to the Definition of Done of every story."}},
+     "in_progress": True,
+     "review": "Current sprint; the review is on 2026-12-18. Done so far: all 9 change requests delivered as data-only migration 007 (zero DDL), the REST API, and 64 automated tests green in CI. Still open: US-69, final documentation and the v1.0 release.",
+     "retro": None},
 ]
 
 EPICS = [
@@ -94,7 +100,7 @@ def S(id, epic, sprint, points, priority, title, as_a, i_want, so_that, ac, chan
 
 
 STORIES = [
-    # ------------------------------------------------------------------ Sprint 0 - Platform
+    # Sprint 0 - Platform
     S("US-01", "E0", 0, 3, "Must", "Project repository, branching strategy and CI",
       "development team", "a shared Git repository with a branching strategy and automated tests on every push",
       "we integrate continuously and never break main",
@@ -161,7 +167,7 @@ STORIES = [
       ["Students see enrolled courses and work due", "Staff see their teaching", "Parents see their children", "Managers see KPIs"],
       "New widgets per role", "Dashboard assembles independent widgets", "/ (app/modules/main.py)"),
 
-    # ------------------------------------------------------------------ Sprint 1 - Facilities
+    # Sprint 1 - Facilities
     S("US-11", "E1", 1, 3, "Must", "Room and lab catalogue",
       "facilities manager", "to maintain rooms and labs with building, type, capacity, department and custom features",
       "everyone has accurate information about teaching spaces",
@@ -234,7 +240,7 @@ STORIES = [
       ["Allocation history with due-back date", "Mark returned frees stock", "Users see resources allocated to them"],
       "Reminders for overdue items", "due_back stored; reminders can be a scheduled job", "/facilities/resources"),
 
-    # ------------------------------------------------------------------ Sprint 2 - Curriculum
+    # Sprint 2 - Curriculum
     S("US-24", "E4", 2, 3, "Must", "Course catalogue",
       "registrar", "to define and maintain courses (code, title, credits, department, description)",
       "the catalogue is always current",
@@ -300,7 +306,7 @@ STORIES = [
       ["Only possible when weights total 100%", "Letter from grade_scale; enrolment becomes completed", "Students notified"],
       "Grade scale changes", "grade_scale table", "/curriculum/sections/<id>/finalize"),
 
-    # ------------------------------------------------------------------ Sprint 3 - Staff
+    # Sprint 3 - Staff
     S("US-38", "E7", 3, 5, "Must", "Academic staff directory",
       "student, parent or colleague", "a directory of academic staff with contact info, office hours and courses",
       "I know how and when to reach them",
@@ -352,7 +358,7 @@ STORIES = [
       ["Catalogue of benefits with provider", "Enrol with coverage level or opt out", "HR sees all enrolments"],
       "New benefits", "benefit table", "/staff/benefits"),
 
-    # ------------------------------------------------------------------ Sprint 4 - Community
+    # Sprint 4 - Community
     S("US-49", "E10", 4, 3, "Must", "Link and verify parents",
       "registrar", "to link parent accounts to students and verify the relationship", "only real guardians see student data",
       ["A parent can have several children and a child several guardians", "Unverified links grant no access"],
@@ -393,7 +399,7 @@ STORIES = [
       ["Urgent announcements create notifications for the target audience"],
       "SMS/e-mail push", "notification table as outbox", "/community/announcements"),
 
-    # ------------------------------------------------------------------ Sprint 5 - Change requests & release
+    # Sprint 5 - Change requests & release
     S("US-58", "E13", 5, 2, "Should", "CR-01 Room features", "facilities manager", "to record smart boards, wheelchair access and number of computers per room",
       "lecturers can choose suitable rooms", ["Three new room attributes visible on forms, lists and filters", "No DDL in the migration"],
       "More features later", "EAV attributes (data-only migration 007)", "007_change_requests.sql", cr="CR-01"),
@@ -425,7 +431,7 @@ STORIES = [
       "Docs drift", "Backlog docs generated from scrum/backlog.py", "docs/"),
 ]
 
-# Anticipated future items (icebox) - part of change anticipation: known-unknowns kept visible in the backlog
+# Icebox: anticipated future items
 FUTURE = [
     ("FB-01", "Single sign-on (SAML/OIDC) with the university identity provider", "E0", 8, "auth isolated in app/auth.py; users keyed by username/e-mail"),
     ("FB-02", "Native mobile app for students and parents", "E13", 13, "REST API (US-67) already exposes the core data"),

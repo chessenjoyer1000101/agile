@@ -1,4 +1,3 @@
-"""EAV model: metadata, typed storage, validation, DB-level integrity, search, history, pure EAV entities."""
 import sqlite3
 
 import pytest
@@ -132,3 +131,21 @@ def test_eav_admin_ui_and_api(as_user):
                                                  "frontend_input": "text", "is_required": "1", "is_visible_in_list": "1"})
     client.post("/admin/records/alumni_story/new", data={"eav__headline": "From UMS to Mars"})
     assert b"From UMS to Mars" in client.get("/admin/records/alumni_story").data
+
+
+def test_catalogue_filters_by_dropdown_name(app, as_user):
+    with app.test_request_context():
+        db = eav.get_db()
+        lang = next(a for a in eav.attributes("course") if a["code"] == "language")
+        arabic = next(o["id"] for o in lang["options"] if o["code"] == "ar")
+        cs340 = db.execute("SELECT id FROM course WHERE code='CS340'").fetchone()[0]
+        db.execute("UPDATE eav_value_int SET value = ? WHERE attribute_id = ? AND entity_id = ?", (arabic, lang["id"], cs340))
+        db.commit()
+        assert eav.search("course", "language", "eq", "arabic") == [cs340]
+        assert eav.search("course", "language", "eq", "AR") == [cs340]
+        assert eav.search("course", "language", "like", "arab") == [cs340]
+        with pytest.raises(eav.EAVError):
+            eav.search("course", "language", "eq", "German")
+
+    page = as_user("student.sara").get("/curriculum/catalog?attr=language&op=eq&val=Arabic").get_data(as_text=True)
+    assert "CS340" in page and "CS101" not in page

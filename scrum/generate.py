@@ -1,7 +1,3 @@
-"""Generate backlog documents and the Jira import file from scrum/backlog.py.
-
-Usage:  python scrum/generate.py
-"""
 import csv
 import json
 import os
@@ -46,11 +42,10 @@ def working_days(start, n=10):
     return days
 
 
-# ---------------------------------------------------------------------------
 def product_backlog_md():
     total = sum(s["points"] for s in B.STORIES)
-    out = [f"# Product Backlog — {B.PROJECT}", "",
-           "> Generated from `scrum/backlog.py` by `python scrum/generate.py` — edit the data file, not this document.", "",
+    out = [f"# Product Backlog - {B.PROJECT}", "",
+           "> Generated from `scrum/backlog.py` by `python scrum/generate.py` - edit the data file, not this document.", "",
            f"**{len(B.EPICS)} epics · {len(B.STORIES)} user stories · {total} story points · {len(B.SPRINTS)} sprints** "
            f"(+ {len(B.FUTURE)} anticipated future items in the icebox).", "",
            "Priorities use MoSCoW (Must / Should / Could) and map to Jira priorities High / Medium / Low. "
@@ -65,12 +60,12 @@ def product_backlog_md():
                    f"{', '.join(str(x) for x in sprints)} |")
     out += ["", "## Overview of all stories", "", "| ID | Story | Epic | Sprint | Pts | Priority | Status |", "|---|---|---|---|---|---|---|"]
     for s in B.STORIES:
-        out.append(f"| {s['id']} | {s['title']}{' (' + s['cr'] + ')' if s.get('cr') else ''} | {s['epic']} | {s['sprint']} | {s['points']} | {s['priority']} | Done |")
+        out.append(f"| {s['id']} | {s['title']}{' (' + s['cr'] + ')' if s.get('cr') else ''} | {s['epic']} | {s['sprint']} | {s['points']} | {s['priority']} | {B.status(s)} |")
 
     for module in ["Platform", "Facilities", "Curriculum", "Staff", "Community"]:
         out += ["", f"## {module} module" if module != "Platform" else "## Platform (cross-cutting)", ""]
         for e in [e for e in B.EPICS if e["module"] == module]:
-            out += [f"### {e['id']} — {e['title']}", "", f"_{e['desc']}_", ""]
+            out += [f"### {e['id']} - {e['title']}", "", f"_{e['desc']}_", ""]
             for s in [s for s in B.STORIES if s["epic"] == e["id"]]:
                 out += [f"#### {s['id']} · {s['title']}", "",
                         f"**Sprint** {s['sprint']} · **Points** {s['points']} · **Priority** {s['priority']}"
@@ -80,7 +75,7 @@ def product_backlog_md():
                         "", "**Change anticipation**", "",
                         f"- *Anticipated change:* {s['change']}", f"- *Design response:* {s['strategy']}", "",
                         f"**Tasks:** {'; '.join(default_tasks(s))}", "", f"**Implemented in:** `{s['impl']}`", ""]
-    out += ["", "## Icebox — anticipated future items", "",
+    out += ["", "## Icebox - anticipated future items", "",
             "Known-unknowns kept visible so that today's design does not block them (see 04_Change_Anticipation.md).", "",
             "| ID | Item | Epic | Rough size | Why the current design is ready |", "|---|---|---|---|---|"]
     for f in B.FUTURE:
@@ -89,7 +84,7 @@ def product_backlog_md():
 
 
 def sprint_plans_md():
-    out = [f"# Sprint Plans, Reviews and Retrospectives — {B.PROJECT}", "",
+    out = [f"# Sprint Plans, Reviews and Retrospectives - {B.PROJECT}", "",
            "> Generated from `scrum/backlog.py`. Sprints are 2 weeks (10 working days). Events: Sprint Planning (day 1), "
            "Daily Scrum (15 min), Backlog Refinement (Wednesday), Sprint Review and Retrospective (day 10).", "",
            "## Scrum team", "", "| Role | Member | Responsibilities |", "|---|---|---|"]
@@ -97,26 +92,32 @@ def sprint_plans_md():
     out += ["", "## Release plan", "", "| Sprint | Dates | Goal (short) | Committed pts | Velocity |", "|---|---|---|---|---|"]
     for sp in B.SPRINTS:
         pts = sum(s["points"] for s in B.STORIES if s["sprint"] == sp["id"])
-        out.append(f"| {sp['id']} | {sp['start']} → {sp['end']} | {sp['goal'].split(':')[0]} | {pts} | {pts} |")
-    total = sum(s["points"] for s in B.STORIES)
-    out += ["", f"Total delivered: **{total} points** — average velocity **{total / len(B.SPRINTS):.1f} points/sprint**.", ""]
+        done = sum(s["points"] for s in B.STORIES if s["sprint"] == sp["id"] and B.status(s) == "Done")
+        velocity = f"{done} so far" if sp.get("in_progress") else done
+        out.append(f"| {sp['id']} | {sp['start']} -> {sp['end']} | {sp['goal'].split(':')[0]} | {pts} | {velocity} |")
+    closed = [sp for sp in B.SPRINTS if not sp.get("in_progress")]
+    total = sum(s["points"] for s in B.STORIES if s["sprint"] in {sp["id"] for sp in closed})
+    out += ["", f"Delivered in the {len(closed)} finished sprints: **{total} points** - average velocity "
+            f"**{total / len(closed):.1f} points/sprint**. Sprint 5 is the current sprint.", ""]
     for sp in B.SPRINTS:
         stories = [s for s in B.STORIES if s["sprint"] == sp["id"]]
         pts = sum(s["points"] for s in stories)
-        out += [f"## {sp['name']} ({sp['start']} → {sp['end']})", "", f"**Sprint goal:** {sp['goal']}", "",
+        out += [f"## {sp['name']} ({sp['start']} -> {sp['end']})", "", f"**Sprint goal:** {sp['goal']}", "",
                 f"**Capacity:** {sp['capacity']} pts (incl. ~15% buffer for change requests and bugs) · **Committed:** {pts} pts", "",
                 "### Sprint backlog", "", "| ID | Story | Pts | Owner | Tasks | Status |", "|---|---|---|---|---|---|"]
-        owners = B.OWNERS
         for s in stories:
-            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {owners[s['epic']]} | {len(default_tasks(s))} | Done |")
+            out.append(f"| {s['id']} | {s['title']} | {s['points']} | {B.owner(s)} | {len(default_tasks(s))} | {B.status(s)} |")
         days = working_days(sp["start"])
         out += ["", "### Burndown (ideal remaining story points per day)", "", "| Day | " + " | ".join(d.strftime("%d %b") for d in days) + " |",
                 "|---" * (len(days) + 1) + "|",
                 "| Ideal | " + " | ".join(f"{pts - pts * (i + 1) / len(days):.0f}" for i in range(len(days))) + " |", "",
-                "_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._", "",
-                "### Sprint Review", "", sp["review"], "", "### Retrospective", "",
-                f"- **Went well:** {sp['retro']['well']}", f"- **To improve:** {sp['retro']['improve']}",
-                f"- **Action item:** {sp['retro']['action']}", ""]
+                "_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._", "",
+                "### Sprint Review", "", sp["review"], "", "### Retrospective", ""]
+        if sp["retro"]:
+            out += [f"- **Went well:** {sp['retro']['well']}", f"- **To improve:** {sp['retro']['improve']}",
+                    f"- **Action item:** {sp['retro']['action']}", ""]
+        else:
+            out += [f"_Planned for {sp['end']}, after the Sprint Review._", ""]
     return "\n".join(out) + "\n"
 
 
@@ -130,15 +131,15 @@ def jira_rows():
                      "Labels": [e["module"].lower(), "epic"]})
     for s in B.STORIES:
         labels = [EPIC[s["epic"]]["module"].lower(), f"sprint-{s['sprint']}", s["id"].lower(),
-                  "owner-" + B.OWNERS[s["epic"]].lower().replace(" ", "-")]
+                  "owner-" + B.owner(s).lower().replace(" ", "-")]
         if s.get("cr"):
             labels += ["change-request", s["cr"].lower()]
         rows.append({"Issue Id": s["id"], "Parent Id": s["epic"], "Issue Type": "Story", "Summary": f"{s['id']} {s['title']}",
-                     "Epic Name": "", "Description": story_text(s) + f"\n\nOwner: {B.OWNERS[s['epic']]}", "Owner": B.OWNERS[s["epic"]], "Priority": PRIORITY[s["priority"]],
+                     "Epic Name": "", "Description": story_text(s) + f"\n\nOwner: {B.owner(s)}", "Owner": B.owner(s), "Priority": PRIORITY[s["priority"]],
                      "Story Points": str(s["points"]), "Sprint": SPRINT[s["sprint"]]["name"], "Component": EPIC[s["epic"]]["module"],
                      "Labels": labels})
         for i, t in enumerate(default_tasks(s), start=1):
-            rows.append({"Issue Id": f"{s['id']}-T{i}", "Parent Id": s["id"], "Issue Type": "Sub-task", "Summary": t, "Owner": B.OWNERS[s["epic"]],
+            rows.append({"Issue Id": f"{s['id']}-T{i}", "Parent Id": s["id"], "Issue Type": "Sub-task", "Summary": t, "Owner": B.owner(s),
                          "Epic Name": "", "Description": f"Sub-task of {s['id']} {s['title']}", "Priority": PRIORITY[s["priority"]],
                          "Story Points": "", "Sprint": SPRINT[s["sprint"]]["name"], "Component": EPIC[s["epic"]]["module"],
                          "Labels": [s["id"].lower()]})

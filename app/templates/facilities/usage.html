@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block title %}Room usage{% endblock %}
 {% block content %}
-<div class="toolbar"><h1>Room &amp; lab usage <small class="muted">{{ start }} → {{ end }}</small></h1></div>
+<div class="toolbar"><h1>Room &amp; lab usage <small class="muted">{{ start }} to {{ end }}</small></h1></div>
 <div class="card">
   <form method="get" class="inline">
     <span class="muted">From</span> <input type="date" name="from" value="{{ start }}">
@@ -18,7 +18,7 @@
     <td>{{ '%.1f'|format(r.hours) }}</td>
     <td style="min-width:150px">{{ '%.1f'|format(u) }}%<div class="progress"><i style="width:{{ [u, 100]|min }}%"></i></div></td>
     <td>{{ '%.0f'|format(r.occupancy * 100) }}%</td>
-    <td>{% if r.open_issues %}<span class="badge b-open">{{ r.open_issues }} open</span>{% else %}—{% endif %}</td></tr>
+    <td>{% if r.open_issues %}<span class="badge b-open">{{ r.open_issues }} open</span>{% else %}-{% endif %}</td></tr>
   {% else %}<tr><td colspan="9" class="muted">No active rooms.</td></tr>{% endfor %}
 </table></div>
 <div class="card"><h2>Hours by purpose</h2>

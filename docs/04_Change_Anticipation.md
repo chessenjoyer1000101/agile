@@ -22,7 +22,7 @@ The database side of change anticipation is described in [05_Database_Architectu
 | **Sprint Review as change intake** | Every review ends by asking stakeholders: "what would you change?" Answers become change requests (CR-xx) with impact analysis. |
 | **Continuous refinement** | Weekly refinement re-orders the backlog. Items keep a backlog id (US-xx), so history stays traceable even when they are re-prioritised. |
 | **Small, vertical stories** | Stories are ≤ 8 points and vertical (DB + backend + UI + tests), so each can be re-planned on its own. |
-| **Automated tests as a change safety-net** | 49 tests, one per rule and story, run in CI. A change that breaks an earlier story is caught immediately. |
+| **Automated tests as a change safety-net** | 64 tests, one per rule and story, run in CI. A change that breaks an earlier story is caught immediately. |
 
 ## 2. Volatility assessment
 
@@ -88,7 +88,7 @@ Rules:
 | CR-09 | Sprint 4 review | Media department | Room type "Recording Studio", resource type "Vehicle" | Lookup values | Accept | US-66 | 1 pt | **No** |
 | CR-10 | Sprint 2 planning | Students' union | Online & hybrid course delivery | Was anticipated in Sprint 0 design (`delivery_mode`, LMS epic) | Already covered | US-27, US-29 | 0 | No |
 | CR-11 | Sprint 3 review | Parents' committee | Parents with several children / two guardians per child | Was anticipated (`guardian_link` M:N) | Already covered | US-49 | 0 | No |
-| CR-12 | Sprint 4 review | Finance | Online fee payment | Large; needs payment provider | **Deferred** to icebox (FB-04) | — | 13 pts (est.) | Yes (future) |
+| CR-12 | Sprint 4 review | Finance | Online fee payment | Large; needs payment provider | **Deferred** to icebox (FB-04) | - | 13 pts (est.) | Yes (future) |
 
 **Outcome.** Twelve change requests arrived. Eleven were absorbed with **zero schema changes** at a total cost of 13 story points, about 5% of the delivered scope. One large request was consciously deferred. Without the anticipation built into the design, CR-01 to CR-09 alone would have needed nine schema migrations and code/UI changes in every module.
 

@@ -1,8 +1,3 @@
-"""Demo data for the University Management System.
-
-Run through `flask --app run init-db` (applies migrations first).
-All demo accounts use the password:  password
-"""
 from datetime import date, datetime, timedelta
 
 from werkzeug.security import generate_password_hash
@@ -65,7 +60,7 @@ def seed(conn):
 
     lk = lambda cat, code: _id(conn, "SELECT id FROM lookup WHERE category=? AND code=?", (cat, code))
 
-    # ---------------- Facilities ----------------
+    # Facilities
     c.execute("INSERT INTO building(code, name, address) VALUES ('MAIN','Main Building','Campus North'),"
               " ('SCI','Science Complex','Campus East')")
     b_main = _id(conn, "SELECT id FROM building WHERE code='MAIN'")
@@ -148,7 +143,7 @@ def seed(conn):
     c.execute("INSERT INTO resource_allocation(resource_id, target_type, user_id, quantity, allocated_by, due_back) VALUES (?,?,?,?,?,?)",
               (res["LAP-DELL"], "staff", uid["prof.smith"], 1, uid["facilities"], (today + timedelta(days=120)).isoformat()))
 
-    # ---------------- Staff (base) ----------------
+    # Staff (base)
     staff = {}
     for i, (u, st, d, title, office) in enumerate([
             ("prof.smith", "professor", "CS", "Professor of Software Engineering", "SCI-305"),
@@ -162,7 +157,7 @@ def seed(conn):
         staff[u] = c.lastrowid
     c.execute("INSERT INTO eav_value_varchar(attribute_id, entity_id, value) VALUES (?,?,?)", (attr("staff", "orcid"), staff["prof.smith"], "0000-0002-1825-0097"))
 
-    # ---------------- Curriculum ----------------
+    # Curriculum
     c.execute("INSERT INTO term(code, name, start_date, end_date, is_current) VALUES (?,?,?,?,1)",
               (f"FALL{today.year}", f"Fall {today.year}", f"{today.year}-09-15", f"{today.year + 1}-01-20"))
     term = c.lastrowid
@@ -232,7 +227,7 @@ def seed(conn):
     c.execute("INSERT INTO submission(assessment_id, student_id, content) VALUES (?,?,?)",
               (a1, stu["student.youssef"], "Backlog attached as text: ..."))
 
-    # ---------------- Staff module ----------------
+    # Staff module
     for u, day, s, e, loc in [("prof.smith", 0, "10:00", "12:00", "SCI-305"), ("prof.smith", 2, "13:00", "14:00", "SCI-305"),
                               ("prof.nour", 1, "11:00", "13:00", "SCI-310"), ("ta.omar", 3, "09:00", "11:00", "SCI-120")]:
         c.execute("INSERT INTO office_hour(staff_id, day_of_week, start_time, end_time, location) VALUES (?,?,?,?,?)",
@@ -264,7 +259,7 @@ def seed(conn):
                   (staff[u], _id(conn, "SELECT id FROM benefit WHERE code='health'"), "family"))
     c.execute("INSERT INTO staff_benefit(staff_id, benefit_id) VALUES (?,?)", (staff["prof.smith"], _id(conn, "SELECT id FROM benefit WHERE code='pension'")))
 
-    # ---------------- Community ----------------
+    # Community
     c.execute("INSERT INTO guardian_link(parent_user_id, student_id, relationship, is_verified) VALUES (?,?,'parent',1)",
               (uid["parent.ahmed"], stu["student.sara"]))
     c.execute("INSERT INTO conversation(subject, kind, student_id, created_by) VALUES (?,?,?,?)",
@@ -296,7 +291,7 @@ def seed(conn):
         c.execute("INSERT INTO event(title, category_id, location, start_at, end_at, is_deadline, capacity, organizer_id) VALUES (?,?,?,?,?,?,?,?)",
                   (title, lk("event_category", cat), loc, s, e, dl, cap, uid["registrar"]))
 
-    # ---------------- Pure EAV demo entities ----------------
+    # Pure EAV demo entities
     def eav_entity(type_code, values):
         tid = _id(conn, "SELECT id FROM eav_entity_type WHERE code=?", (type_code,))
         c.execute("INSERT INTO eav_entity(entity_type_id, created_by) VALUES (?,?)", (tid, uid["admin"]))

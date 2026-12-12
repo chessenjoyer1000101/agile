@@ -1,4 +1,3 @@
-"""Every page renders for every role (no server errors)."""
 import re
 
 import pytest

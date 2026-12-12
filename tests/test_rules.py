@@ -1,4 +1,3 @@
-"""Business rules enforced by the database (see docs/05_Database_Architecture.md, section 5)."""
 import sqlite3
 
 import pytest
@@ -130,3 +129,31 @@ def test_migrations_are_idempotent(conn):
 
     assert migrate(conn) == []
     assert one(conn, "SELECT COUNT(*) FROM schema_migration") == 7
+
+
+@pytest.mark.parametrize("rule, kind, sql", [
+    ("BR-10", "CHECK", "UPDATE room SET capacity = 0 WHERE code = 'M-101'"),
+    ("BR-17", "UNIQUE", "INSERT INTO admission_application(applicant_name, email, program_id)"
+                        " SELECT applicant_name, email, program_id FROM admission_application"
+                        " WHERE status IN ('submitted', 'under_review') LIMIT 1"),
+    ("BR-30", "UNIQUE", "INSERT INTO term(code, name, start_date, end_date, is_current)"
+                        " VALUES ('T-NEXT', 'Next term', '2027-02-01', '2027-06-01', 1)"),
+    ("BR-31", "CHECK", "UPDATE course SET credits = 13 WHERE code = 'CS101'"),
+    ("BR-31", "UNIQUE", "UPDATE course SET code = 'CS201' WHERE code = 'CS101'"),
+    ("BR-32", "CHECK", "INSERT INTO course_prerequisite SELECT id, id FROM course WHERE code = 'CS101'"),
+    ("BR-37", "CHECK", "UPDATE learning_content SET url = NULL, body = NULL"),
+    ("BR-50", "CHECK", "UPDATE office_hour SET day_of_week = 7"),
+    ("BR-50", "CHECK", "UPDATE office_hour SET end_time = start_time"),
+    ("BR-52", "UNIQUE", "INSERT INTO performance_review(staff_id, reviewer_id, period, teaching_score, research_score, service_score)"
+                        " SELECT staff_id, reviewer_id, period, 3, 3, 3 FROM performance_review LIMIT 1"),
+    ("BR-60", "CHECK", "UPDATE conversation SET student_id = NULL WHERE kind = 'parent_teacher'"),
+    ("BR-64", "CHECK", "UPDATE announcement SET expires_at = datetime(publish_at, '-1 day')"),
+    ("BR-65", "CHECK", "UPDATE event SET end_at = datetime(start_at, '-1 hour') WHERE end_at IS NOT NULL"),
+])
+def test_declarative_rules(conn, rule, kind, sql):
+    raises(conn, kind, sql)
+
+
+def test_br02_soft_deleted_user_is_inactive(conn):
+    conn.execute("UPDATE app_user SET deleted_at = datetime('now') WHERE username = 'ta.omar'")
+    assert one(conn, "SELECT is_active FROM app_user WHERE username = 'ta.omar'") == 0

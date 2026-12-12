@@ -1,4 +1,3 @@
-"""Shared domain services (grading, transcripts, access checks)."""
 from flask import g
 
 from .db import query
@@ -18,9 +17,6 @@ def grade_points(letter):
 
 
 def section_progress(student_id, section_id, released_only=True):
-    """Weighted running percentage for a student in a section.
-
-    Returns (percent_of_graded_weight, graded_weight, contribution)."""
     rows = query(
         "SELECT a.weight_percent, a.max_score, s.score FROM assessment a"
         " JOIN submission s ON s.assessment_id = a.id AND s.student_id = ?"
@@ -55,7 +51,6 @@ def transcript(student_id):
 
 
 def can_view_student(student_id):
-    """Registrar/admin, the student, their verified guardians and the student's teachers."""
     from .auth import has_role
 
     if has_role("registrar"):
@@ -75,7 +70,6 @@ def can_view_student(student_id):
 
 
 def teaches_section(section_id):
-    """Instructor or TA of a section (or admin)."""
     from .auth import has_role
 
     if has_role():  # admin

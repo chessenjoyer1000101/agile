@@ -1,24 +1,3 @@
-"""Create the whole backlog in Jira Cloud through the REST API.
-
-Creates: sprints on the Scrum board, epics, stories (child of their epic),
-sub-tasks (child of their story), icebox stories; puts every issue into its
-sprint, sets story points and assigns each story / sub-task to its owner
-(if a Jira user with that display name exists on the site). Idempotent: issues are tagged with a label
-"ums-<backlog id>" and skipped if they already exist.
-
-Usage
------
-    export JIRA_URL=https://<your-site>.atlassian.net
-    export JIRA_EMAIL=<your Atlassian e-mail>
-    export JIRA_API_TOKEN=<token from https://id.atlassian.com/manage-profile/security/api-tokens>
-    export JIRA_PROJECT_KEY=SCRUM          # an existing Scrum (software) project
-    python jira/push_to_jira.py --dry-run  # show what would be created
-    python jira/push_to_jira.py            # create everything
-
-Optional: JIRA_BOARD_ID (auto-detected), JIRA_STORY_POINTS_FIELD (auto-detected,
-e.g. customfield_10016), --no-subtasks, --no-sprints.
-Only the Python standard library is used.
-"""
 import argparse
 import base64
 import json
@@ -62,7 +41,6 @@ class Jira:
 
 
 def create_issue(jira, fields):
-    """POST an issue; if Jira rejects optional fields (not on the create screen), drop them and retry."""
     optional = {"priority", "assignee", "labels"} | {k for k in fields if k.startswith("customfield_")}
     while True:
         try:
@@ -81,7 +59,6 @@ def create_issue(jira, fields):
 
 
 def adf(text):
-    """Plain text -> Atlassian Document Format (required by REST API v3)."""
     content = []
     for para in text.split("\n\n"):
         lines = para.split("\n")

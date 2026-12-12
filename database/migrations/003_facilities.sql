@@ -1,10 +1,8 @@
--- =====================================================================
 -- Migration 003 - Facilities module (Sprint 1)
 --   * Classroom & laboratory management (rooms, bookings, maintenance)
 --   * Administrative office automation (students, programs, admissions,
 --     transcript requests)
 --   * Resource allocation (equipment, licences, ... -> departments/staff/students)
--- =====================================================================
 
 CREATE TABLE building (
     id       INTEGER PRIMARY KEY,

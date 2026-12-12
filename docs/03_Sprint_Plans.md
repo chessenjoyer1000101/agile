@@ -1,4 +1,4 @@
-# Sprint Plans, Reviews and Retrospectives — University Management System (UMS)
+# Sprint Plans, Reviews and Retrospectives - University Management System (UMS)
 
 > Generated from `scrum/backlog.py`. Sprints are 2 weeks (10 working days). Events: Sprint Planning (day 1), Daily Scrum (15 min), Backlog Refinement (Wednesday), Sprint Review and Retrospective (day 10).
 
@@ -6,24 +6,24 @@
 
 | Role | Member | Responsibilities |
 |---|---|---|
-| Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog, accepts stories, decides on change requests; develops the platform & EAV engine (E0) and the Staff module (E7-E9) |
-| Scrum Master + Developer | Galal Shoeib | Facilitates events, removes impediments, keeps Jira and the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
-| Developer | Ahmed Hesham | Develops the Curriculum module (E4-E6), parent-to-teacher and student-to-staff communication (E10-E11), UI and test automation |
+| Product Owner + Developer | AbdulRahman AlSaeed | Owns and orders the Product Backlog with Ahmed, accepts stories, decides on change requests; develops the platform (E0), the Staff module (E7-E9) and student-to-staff communication (E11) |
+| Scrum Master + Developer | Galal Shoeib | Facilitates events, removes impediments, keeps the burndown accurate; develops the Facilities module (E1-E3) and announcements & events (E12) |
+| Developer | Ahmed Hesham | Designs and builds the EAV model (US-05 to US-07); writes the backlog and runs Jira with the PO; develops the Curriculum module (E4-E6), parent-to-teacher communication (E10), UI and test automation |
 
 ## Release plan
 
 | Sprint | Dates | Goal (short) | Committed pts | Velocity |
 |---|---|---|---|---|
-| 0 | 2026-09-28 → 2026-10-09 | Walking skeleton | 40 | 40 |
-| 1 | 2026-10-12 → 2026-10-23 | Facilities module | 58 | 58 |
-| 2 | 2026-10-26 → 2026-11-06 | Curriculum module | 57 | 57 |
-| 3 | 2026-11-09 → 2026-11-20 | Staff module | 42 | 42 |
-| 4 | 2026-11-23 → 2026-12-04 | Community module | 38 | 38 |
-| 5 | 2026-12-07 → 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 28 |
+| 0 | 2026-09-28 -> 2026-10-09 | Walking skeleton | 40 | 40 |
+| 1 | 2026-10-12 -> 2026-10-23 | Facilities module | 58 | 58 |
+| 2 | 2026-10-26 -> 2026-11-06 | Curriculum module | 57 | 57 |
+| 3 | 2026-11-09 -> 2026-11-20 | Staff module | 42 | 42 |
+| 4 | 2026-11-23 -> 2026-12-04 | Community module | 38 | 38 |
+| 5 | 2026-12-07 -> 2026-12-18 | Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0. | 28 | 25 so far |
 
-Total delivered: **263 points** — average velocity **43.8 points/sprint**.
+Delivered in the 5 finished sprints: **235 points** - average velocity **47.0 points/sprint**. Sprint 5 is the current sprint.
 
-## UMS Sprint 0 (2026-09-28 → 2026-10-09)
+## UMS Sprint 0 (2026-09-28 -> 2026-10-09)
 
 **Sprint goal:** Walking skeleton: repository, CI, authentication with multi-role access, versioned migrations and a working EAV engine so that every later module can be extended without schema changes.
 
@@ -37,9 +37,9 @@ Total delivered: **263 points** — average velocity **43.8 points/sprint**.
 | US-02 | Secure login and role-based access | 5 | AbdulRahman AlSaeed | 4 | Done |
 | US-03 | Users with multiple roles | 3 | AbdulRahman AlSaeed | 4 | Done |
 | US-04 | Versioned database migrations | 3 | AbdulRahman AlSaeed | 4 | Done |
-| US-05 | EAV engine with typed values | 8 | AbdulRahman AlSaeed | 4 | Done |
-| US-06 | EAV attribute designer | 5 | AbdulRahman AlSaeed | 4 | Done |
-| US-07 | Custom entity types (pure EAV) with generic screens | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-05 | EAV engine with typed values | 8 | Ahmed Hesham | 4 | Done |
+| US-06 | EAV attribute designer | 5 | Ahmed Hesham | 4 | Done |
+| US-07 | Custom entity types (pure EAV) with generic screens | 5 | Ahmed Hesham | 4 | Done |
 | US-08 | Admin-managed lookup lists | 2 | AbdulRahman AlSaeed | 4 | Done |
 | US-09 | Audit log and in-app notifications | 3 | AbdulRahman AlSaeed | 4 | Done |
 | US-10 | Role-based dashboard | 3 | AbdulRahman AlSaeed | 4 | Done |
@@ -50,7 +50,7 @@ Total delivered: **263 points** — average velocity **43.8 points/sprint**.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 36 | 32 | 28 | 24 | 20 | 16 | 12 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -62,7 +62,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 - **To improve:** Stories were too big at first (EAV = 13 pts) - split into engine/designer/custom types.
 - **Action item:** Split any story > 8 pts during refinement; refinement session every Wednesday.
 
-## UMS Sprint 1 (2026-10-12 → 2026-10-23)
+## UMS Sprint 1 (2026-10-12 -> 2026-10-23)
 
 **Sprint goal:** Facilities module: staff and students can find free rooms, book them without double-booking, report maintenance; the registrar digitises student records, admissions and transcripts; resources are allocated with stock control.
 
@@ -92,7 +92,7 @@ Demoed login for all roles, adding a custom attribute to Room from the EAV desig
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 52 | 46 | 41 | 35 | 29 | 23 | 17 | 12 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -104,7 +104,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 - **To improve:** Late merge conflicts in seed data.
 - **Action item:** Each developer owns a seed section; merge to main at least daily.
 
-## UMS Sprint 2 (2026-10-26 → 2026-11-06)
+## UMS Sprint 2 (2026-10-26 -> 2026-11-06)
 
 **Sprint goal:** Curriculum module: a student can see core subjects, choose electives respecting prerequisites, follow LMS content, take auto-graded quizzes and securely view released grades.
 
@@ -135,7 +135,7 @@ Registrar processed a real admission end-to-end (apply -> accept -> student acco
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 51 | 46 | 40 | 34 | 28 | 23 | 17 | 11 | 6 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -147,7 +147,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 - **To improve:** Quiz UX tested late.
 - **Action item:** Invite one real student to every Sprint Review; UI review on day 7.
 
-## UMS Sprint 3 (2026-11-09 → 2026-11-20)
+## UMS Sprint 3 (2026-11-09 -> 2026-11-20)
 
 **Sprint goal:** Staff module: a single directory of academic staff with office hours and courses, TA duty tracking, performance & research tracking, and self-service payroll, leave and benefits integrated with HR.
 
@@ -175,7 +175,7 @@ Professor ran a quiz with the CS305 class; grades released and visible only to e
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 38 | 34 | 29 | 25 | 21 | 17 | 13 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -187,7 +187,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 - **To improve:** Leave-balance rule had an edge case with generated columns.
 - **Action item:** Every business rule gets an automated DB test before the story is Done.
 
-## UMS Sprint 4 (2026-11-23 → 2026-12-04)
+## UMS Sprint 4 (2026-11-23 -> 2026-12-04)
 
 **Sprint goal:** Community module: parents follow their child's progress and message teachers securely; students message staff, request meetings and ask questions in a forum; everyone receives targeted announcements and event information.
 
@@ -200,9 +200,9 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 | US-49 | Link and verify parents | 3 | Ahmed Hesham | 4 | Done |
 | US-50 | Parent portal: child progress | 5 | Ahmed Hesham | 4 | Done |
 | US-51 | Secure parent-teacher messaging | 5 | Ahmed Hesham | 4 | Done |
-| US-52 | Student-staff messaging | 3 | Ahmed Hesham | 4 | Done |
-| US-53 | Request meetings with professors | 5 | Ahmed Hesham | 4 | Done |
-| US-54 | Q&A and academic guidance forum | 5 | Ahmed Hesham | 4 | Done |
+| US-52 | Student-staff messaging | 3 | AbdulRahman AlSaeed | 4 | Done |
+| US-53 | Request meetings with professors | 5 | AbdulRahman AlSaeed | 4 | Done |
+| US-54 | Q&A and academic guidance forum | 5 | AbdulRahman AlSaeed | 4 | Done |
 | US-55 | Targeted announcements | 5 | Galal Shoeib | 4 | Done |
 | US-56 | Events and deadlines calendar | 5 | Galal Shoeib | 4 | Done |
 | US-57 | Urgent notifications | 2 | Galal Shoeib | 4 | Done |
@@ -213,7 +213,7 @@ HR imported the monthly payroll CSV from the HR system; staff saw their payslips
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 34 | 30 | 27 | 23 | 19 | 15 | 11 | 8 | 4 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
@@ -225,7 +225,7 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 - **To improve:** Announcement targeting rules were ambiguous.
 - **Action item:** Write acceptance criteria as Given/When/Then for all rule-heavy stories.
 
-## UMS Sprint 5 (2026-12-07 → 2026-12-18)
+## UMS Sprint 5 (2026-12-07 -> 2026-12-18)
 
 **Sprint goal:** Absorb all change requests collected in reviews without schema changes, expose the REST API, harden with automated tests and release v1.0.
 
@@ -246,7 +246,7 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 | US-66 | CR-09 New room and resource types | 1 | All | 3 | Done |
 | US-67 | REST API for integrations | 5 | All | 4 | Done |
 | US-68 | Automated test suite | 5 | All | 4 | Done |
-| US-69 | Documentation and release v1.0 | 3 | All | 4 | Done |
+| US-69 | Documentation and release v1.0 | 3 | All | 4 | In progress |
 
 ### Burndown (ideal remaining story points per day)
 
@@ -254,15 +254,13 @@ Parent persona tested the portal; message privacy verified. Student Affairs aske
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ideal | 25 | 22 | 20 | 17 | 14 | 11 | 8 | 6 | 3 | 0 |
 
-_Actual burndown: export from the Jira sprint report (Reports → Burndown chart)._
+_The actual burndown is in the Jira sprint report (Reports -> Burndown chart)._
 
 ### Sprint Review
 
-All 9 change requests delivered as data-only migration 007 (zero DDL). 49 automated tests green in CI. v1.0 released to stakeholders.
+Current sprint; the review is on 2026-12-18. Done so far: all 9 change requests delivered as data-only migration 007 (zero DDL), the REST API, and 64 automated tests green in CI. Still open: US-69, final documentation and the v1.0 release.
 
 ### Retrospective
 
-- **Went well:** Change anticipation paid off: CRs cost 1-3 points each instead of schema rework.
-- **To improve:** Documentation was left to the end.
-- **Action item:** For the next release add docs to the Definition of Done of every story.
+_Planned for 2026-12-18, after the Sprint Review._
 

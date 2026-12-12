@@ -1,20 +1,3 @@
-"""EAV (Entity-Attribute-Value) service.
-
-Gives every module the ability to attach admin-defined attributes to its
-entities (hybrid storage) and lets administrators create completely new
-entity types that have no physical table at all (pure EAV storage).
-
-Public API
-----------
-entity_type(code)                    -> row
-attributes(type_code, active_only)   -> list of attribute rows (+ options)
-get_values(type_code, entity_id)     -> {code: python value}
-get_display(type_code, entity_id)    -> [(label, display text)]
-validate(type_code, form)            -> (clean dict, errors dict)
-save_values(type_code, entity_id, clean)
-search(type_code, attribute_code, op, value) -> [entity_id]
-create_entity(type_code, user_id) / list_entities(type_code)
-"""
 import re
 from datetime import datetime
 
@@ -44,9 +27,7 @@ class EAVError(ValueError):
     pass
 
 
-# ---------------------------------------------------------------------------
 # Metadata
-# ---------------------------------------------------------------------------
 def entity_type(code):
     row = get_db().execute("SELECT * FROM eav_entity_type WHERE code = ?", (code,)).fetchone()
     if row is None:
@@ -82,7 +63,6 @@ def attributes(type_code, active_only=True):
 
 
 def define_attribute(type_code, code, label, frontend_input, **opts):
-    """Create a new attribute at runtime - no schema change required."""
     if frontend_input not in INPUT_TO_BACKEND:
         raise EAVError(f"Unsupported input type '{frontend_input}'")
     if not re.fullmatch(r"[a-z][a-z0-9_]{1,39}", code or ""):
@@ -109,9 +89,7 @@ def define_attribute(type_code, code, label, frontend_input, **opts):
     return attr_id
 
 
-# ---------------------------------------------------------------------------
 # Reading values
-# ---------------------------------------------------------------------------
 def _convert_out(attr, raw):
     if raw is None:
         return None
@@ -157,7 +135,6 @@ def get_display(type_code, entity_id, list_only=False):
 
 
 def bulk_display(type_code, entity_ids):
-    """{entity_id: {attribute_code: display}} for the list-visible attributes (one query per type table)."""
     attrs = [a for a in attributes(type_code) if a["is_visible_in_list"]]
     result = {eid: {} for eid in entity_ids}
     if not attrs or not entity_ids:
@@ -173,11 +150,8 @@ def bulk_display(type_code, entity_ids):
     return attrs, result
 
 
-# ---------------------------------------------------------------------------
 # Validation & writing
-# ---------------------------------------------------------------------------
 def _parse(attr, raw):
-    """Convert a raw form string into the typed python value (or raise EAVError)."""
     fi = attr["frontend_input"]
     if fi == "boolean":
         return 1 if str(raw).lower() in ("1", "on", "true", "yes") else 0
@@ -235,7 +209,6 @@ def _parse(attr, raw):
 
 
 def validate(type_code, form, entity_id=None):
-    """Validate submitted form data (keys prefixed with eav__). Returns (clean, errors)."""
     clean, errors = {}, {}
     db = get_db()
     for attr in attributes(type_code):
@@ -262,7 +235,6 @@ def validate(type_code, form, entity_id=None):
 
 
 def save_values(type_code, entity_id, clean):
-    """Upsert typed values; None deletes the value."""
     db = get_db()
     by_code = {a["code"]: a for a in attributes(type_code, active_only=False)}
     for code, value in clean.items():
@@ -280,7 +252,6 @@ def save_values(type_code, entity_id, clean):
 
 
 def set_value(type_code, entity_id, code, raw):
-    """Convenience: validate + save a single attribute from a raw string."""
     attr = next((a for a in attributes(type_code) if a["code"] == code), None)
     if attr is None:
         raise EAVError(f"Unknown attribute '{code}'")
@@ -297,14 +268,17 @@ def history(type_code, entity_id):
         " ORDER BY h.id DESC", (type_code, entity_id)).fetchall()
 
 
-# ---------------------------------------------------------------------------
-# Searching (attribute-based filtering of entities)
-# ---------------------------------------------------------------------------
+# Search
 def search(type_code, attribute_code, op, value):
     attr = next((a for a in attributes(type_code) if a["code"] == attribute_code), None)
     if attr is None or op not in SEARCH_OPS:
         raise EAVError("invalid search")
-    if op == "like":
+    if attr["frontend_input"] == "select":
+        if op == "like":
+            op = "eq"
+            value = next((o["label"] for o in attr["options"] if str(value).lower() in o["label"].lower()), value)
+        typed = _option_id(attr, value)
+    elif op == "like":
         typed = f"%{value}%"
     else:
         typed = _parse(attr, value) if attr["frontend_input"] != "boolean" else (
@@ -315,9 +289,15 @@ def search(type_code, attribute_code, op, value):
     return [r["entity_id"] for r in rows]
 
 
-# ---------------------------------------------------------------------------
+def _option_id(attr, value):
+    text = str(value).strip().lower()
+    for o in attr["options"]:
+        if text in (str(o["id"]), o["code"].lower(), o["label"].lower()):
+            return o["id"]
+    raise EAVError(f"'{value}' is not an option of {attr['label']}")
+
+
 # Pure EAV entities
-# ---------------------------------------------------------------------------
 def create_entity(type_code, user_id=None):
     et = entity_type(type_code)
     if et["storage"] != "eav":

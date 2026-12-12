@@ -1,10 +1,8 @@
--- =====================================================================
 -- Migration 007 - Sprint 5 change requests absorbed WITHOUT any DDL
 --
 -- Every statement below is plain data (INSERT). No table was created or
 -- altered: this demonstrates the change-anticipation design (EAV + lookups).
 -- See docs/04_Change_Anticipation.md for the change request log.
--- =====================================================================
 
 -- CR-01  Facilities wants to know which rooms have smart boards / accessibility features
 INSERT INTO eav_attribute (entity_type_id, code, label, backend_type, frontend_input, is_visible_in_list, sort_order, help_text)

@@ -1,5 +1,3 @@
-"""Administration: users & roles, lookups, EAV attribute designer, custom
-(pure EAV) entity types and records, audit log and schema status."""
 import re
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
@@ -11,9 +9,7 @@ from ..db import audit, get_db, query
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 
 
-# =========================================================================
 # Users & roles
-# =========================================================================
 @bp.route("/users", methods=["GET", "POST"])
 @roles_required()
 def users():
@@ -47,9 +43,7 @@ def users():
     return render_template("admin/users.html", rows=rows, roles=query("SELECT * FROM role ORDER BY name"))
 
 
-# =========================================================================
-# Lookups (admin-extensible code lists)
-# =========================================================================
+# Lookups
 @bp.route("/lookups", methods=["GET", "POST"])
 @roles_required()
 def lookups():
@@ -72,9 +66,7 @@ def lookups():
     return render_template("admin/lookups.html", cats=cats)
 
 
-# =========================================================================
 # EAV designer
-# =========================================================================
 @bp.route("/eav", methods=["GET", "POST"])
 @roles_required()
 def eav_types():
@@ -147,9 +139,7 @@ def eav_attributes(type_code):
     return render_template("admin/eav_attributes.html", et=et, attrs=attrs, usage=usage, inputs=list(eav.INPUT_TO_BACKEND))
 
 
-# =========================================================================
-# Custom (pure EAV) entities - generic CRUD driven entirely by metadata
-# =========================================================================
+# Custom EAV records
 @bp.route("/records/<type_code>")
 @login_required
 def records(type_code):
@@ -199,9 +189,7 @@ def record_form(type_code, entity_id=None):
                            history=eav.history(type_code, entity_id) if entity_id else [])
 
 
-# =========================================================================
 # Audit & schema
-# =========================================================================
 @bp.route("/audit")
 @roles_required()
 def audit_log():

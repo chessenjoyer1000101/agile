@@ -1,12 +1,3 @@
-"""Staff module (Sprint 3).
-
-* Professor & TA management: staff directory (contact, office hours,
-  assigned courses), staff records, TA duties board.
-* Performance tracking: performance reviews, public research publications,
-  professional development activities.
-* Payroll & HR integration: payslips, CSV payroll import from the HR system,
-  leave requests with entitlement balance and approval, benefits.
-"""
 import csv
 import io
 from datetime import date
@@ -34,9 +25,7 @@ def _can_manage(staff_id):
     return has_role("hr") or (g.get("staff") and g.staff["id"] == staff_id)
 
 
-# =========================================================================
 # Directory & profiles
-# =========================================================================
 @bp.route("/directory")
 @login_required
 def directory():
@@ -140,9 +129,7 @@ def office_hours(staff_id):
     return redirect(url_for("staff.profile", staff_id=staff_id))
 
 
-# =========================================================================
 # TA duties
-# =========================================================================
 @bp.route("/ta", methods=["GET", "POST"])
 @roles_required("professor", "ta")
 def ta_board():
@@ -183,9 +170,7 @@ def ta_board():
     return render_template("staff/ta_board.html", duties=duties, my_sections=my_sections, section_tas=section_tas, assisting=assisting)
 
 
-# =========================================================================
 # Performance tracking
-# =========================================================================
 @bp.route("/performance", methods=["GET", "POST"])
 @login_required
 def performance():
@@ -263,9 +248,7 @@ def development():
     return render_template("staff/development.html", rows=rows)
 
 
-# =========================================================================
 # Payroll & HR
-# =========================================================================
 @bp.route("/payroll", methods=["GET", "POST"])
 @login_required
 def payroll():
@@ -275,7 +258,7 @@ def payroll():
             abort(403)
         f = request.form
         if request.files.get("csv_file") and request.files["csv_file"].filename:
-            # HR-system integration: import a payroll export (employee_number,period,gross,allowances,deductions,paid_on)
+            # CSV columns: employee_number,period,gross,allowances,deductions,paid_on
             text = request.files["csv_file"].read().decode("utf-8-sig")
             imported, errors = 0, []
             for i, row in enumerate(csv.DictReader(io.StringIO(text)), start=2):

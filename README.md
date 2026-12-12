@@ -1,4 +1,4 @@
-# University Management System (UMS) — Agile Software Engineering Project
+# University Management System (UMS)
 
 A university management system built with **Scrum**. It is a centralised web platform covering four product areas: **Facilities, Curriculum, Staff and Community**. The database is built for change: an **EAV (Entity-Attribute-Value) model**, data-driven code lists and versioned migrations.
 
@@ -11,7 +11,7 @@ A university management system built with **Scrum**. It is a centralised web pla
 ```bash
 pip install -r requirements.txt
 python run.py                       # creates + migrates + seeds instance/ums.sqlite3, serves http://localhost:5000
-python -m pytest -q                 # 49 automated tests
+python -m pytest -q                 # 64 automated tests
 ```
 
 Other commands:
@@ -46,7 +46,7 @@ The public admission form is at `/facilities/admissions/apply`.
 | **Git repository** (2) | This repository: clear structure, history committed per sprint/module, CI (`.github/workflows/ci.yml`), PR template, [CONTRIBUTING.md](CONTRIBUTING.md), branch & commit conventions in [docs/08_Teamwork.md](docs/08_Teamwork.md#4-git-workflow) |
 | **Complete backlog description for all sprints** (3) | [docs/02_Product_Backlog.md](docs/02_Product_Backlog.md): 14 epics, 69 user stories (role/goal/benefit, acceptance criteria, points, MoSCoW priority, tasks, implementation link), DoR & DoD. [docs/03_Sprint_Plans.md](docs/03_Sprint_Plans.md): 6 sprints with goal, capacity, sprint backlog, burndown, review and retrospective |
 | **Change anticipation in backlog** (3) | [docs/04_Change_Anticipation.md](docs/04_Change_Anticipation.md): *Anticipated change / Design response* on every story, volatility per epic, 15% change buffer, change process, **change-request log (12 CRs)**, backlog evolution, icebox of anticipated items |
-| **Complete implementation of the requirements** (3) | All 12 features of the 4 modules work in the app (table below), covered by 49 tests |
+| **Complete implementation of the requirements** (3) | All 12 features of the 4 modules work in the app (table below), covered by 64 tests |
 | **Change anticipation in database architecture, covering all the rules** (3) | [docs/05_Database_Architecture.md](docs/05_Database_Architecture.md): ER diagrams, normalisation (BCNF), entity/referential/domain integrity, **all 40+ business rules with their enforcement mechanism and test**, change-anticipation matrix, migration strategy. Migration `007` delivers 9 CRs with **zero DDL** |
 | **All backlog items added to Jira** (3) | Live board: [SCRUM project on Jira](https://chessaccountako1.atlassian.net/jira/software/projects/SCRUM/boards/1) (6 sprints, 14 epics, 79 stories, 267 sub-tasks, pushed with the script below). [jira/jira_import.csv](jira/jira_import.csv) (360 issues: epics, stories, sub-tasks, sprints, points, labels) and [jira/push_to_jira.py](jira/push_to_jira.py) (REST API); guide in [docs/07_Jira_Guide.md](docs/07_Jira_Guide.md) |
 | **Implement the EAV model** (5) | [docs/06_EAV_Model.md](docs/06_EAV_Model.md), `database/migrations/002_eav.sql` (typed value tables, 8 integrity rules in triggers, history, unified view), `app/eav.py` (service), EAV designer UI, dynamic forms/lists/filters in every module, pure-EAV entity types with generic CRUD, REST API, `tests/test_eav.py` |
@@ -81,13 +81,13 @@ app/                    Flask application
   modules/              facilities | curriculum | staff | community | admin | api | main
   templates/, static/   Jinja templates (one macro renders any EAV attribute set), CSS
 database/
-  migrations/001..007   versioned schema (one per sprint) — 007 = change requests, data only
+  migrations/001..007   versioned schema (one per sprint), 007 = change requests, data only
   seed.py               demo data
 scrum/backlog.py        single source of truth of the Product Backlog
 scrum/generate.py       → docs/02, docs/03, jira/jira_import.csv, jira/backlog.json
 jira/                   Jira CSV import + REST API push script
 docs/                   vision, backlog, sprints, change anticipation, DB architecture, EAV, Jira, teamwork
-tests/                  49 pytest tests (rules, EAV, workflows, every page × every role)
+tests/                  64 pytest tests (rules, EAV, workflows, every page × every role)
 ```
 
 ## Documentation

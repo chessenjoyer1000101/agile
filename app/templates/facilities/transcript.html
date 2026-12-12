@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block title %}Transcript{% endblock %}
 {% block content %}
-<p class="noprint"><button onclick="window.print()">🖨 Print / save as PDF</button></p>
+<p class="noprint"><button onclick="window.print()">Print / save as PDF</button></p>
 <div class="transcript">
   <h1 style="text-align:center">Official Academic Transcript</h1>
   <dl class="eav-display"><dt>Student</dt><dd>{{ st.full_name }}</dd><dt>Student number</dt><dd>{{ st.student_number }}</dd>
@@ -8,6 +8,6 @@
   <table><tr><th>Term</th><th>Code</th><th>Course</th><th>Credits</th><th>Grade</th><th>Points</th></tr>
   {% for l in lines %}<tr><td>{{ l.term }}</td><td>{{ l.code }}</td><td>{{ l.title }}</td><td>{{ l.credits }}</td><td>{{ l.letter_grade or ('In progress' if l.status == 'enrolled' else '') }}</td><td>{{ l.grade_points if l.grade_points is not none else '' }}</td></tr>{% endfor %}</table>
   <p><b>Cumulative GPA:</b> {{ gpa if gpa is not none else 'n/a' }} &nbsp; <b>Credits earned:</b> {{ earned }} / {{ st.total_credits_required }}</p>
-  <p class="muted">Generated automatically by the University Management System — Registrar's Office.</p>
+  <p class="muted">Generated automatically by the University Management System - Registrar's Office.</p>
 </div>
 {% endblock %}

@@ -6,15 +6,15 @@
   {% if teacher %}<a class="btn" href="{{ url_for('curriculum.assessment_new', section_id=sec.id) }}">+ Assessment</a>{% endif %}</div>
 <p>{{ badge(sec.delivery_mode) }} Instructor: <b>{{ sec.instructor or 'TBA' }}</b> · {{ sec.schedule or '' }} {% if sec.room_code %}· room {{ sec.room_code }}{% endif %} · {{ sec.enrolled }}/{{ sec.capacity }} enrolled
   {% if tas %} · TAs: {% for t in tas %}{{ t.full_name }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
-{% if my_progress %}<div class="card">My running grade (released items): <b>{{ my_progress[0] if my_progress[0] is not none else '—' }}%</b> over {{ my_progress[1] }}% of the course weight · <a href="{{ url_for('curriculum.grades') }}">all grades</a></div>{% endif %}
+{% if my_progress %}<div class="card">My running grade (released items): <b>{{ my_progress[0] if my_progress[0] is not none else '-' }}%</b> over {{ my_progress[1] }}% of the course weight · <a href="{{ url_for('curriculum.grades') }}">all grades</a></div>{% endif %}
 <div class="grid-2">
   <div>
     <div class="card" id="content"><h2>Learning content</h2>
       {% if member %}
-        {% for c in content %}<div class="content-item"><div>{{ {'video':'🎬','audio':'🎧','document':'📄','link':'🔗','text':'📝'}[c.content_type] }} {% if c.week_no %}<span class="muted">W{{ c.week_no }}</span> {% endif %}
+        {% for c in content %}<div class="content-item"><div><span class="muted">{{ c.content_type|capitalize }}</span> {% if c.week_no %}<span class="muted">W{{ c.week_no }}</span> {% endif %}
           {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }}</a>{% else %}<b>{{ c.title }}</b>{% endif %}
           {% if c.body %}<br><small>{{ c.body }}</small>{% endif %}</div>
-          {% if teacher %}<form method="post" action="{{ url_for('curriculum.content_delete', content_id=c.id) }}" class="inline"><button class="small secondary" title="Remove">✕</button></form>{% endif %}</div>
+          {% if teacher %}<form method="post" action="{{ url_for('curriculum.content_delete', content_id=c.id) }}" class="inline"><button class="small secondary" title="Remove">Remove</button></form>{% endif %}</div>
         {% else %}<p class="muted">No content yet.</p>{% endfor %}
         {% if teacher %}<details><summary>Add content</summary><form method="post" action="{{ url_for('curriculum.content_add', section_id=sec.id) }}" class="stack">
           <div class="row"><label><span>Title *</span><input name="title" required></label><label><span>Type</span><select name="content_type"><option>document</option><option>video</option><option>audio</option><option>link</option><option>text</option></select></label>
@@ -32,13 +32,13 @@
     {% if roster %}<div class="card"><h2>Roster &amp; progress</h2>
       <div class="table-wrap"><table><tr><th>Student</th><th>Status</th><th>Running %</th><th>Weighted points</th><th>Final</th></tr>
       {% for r in roster %}{% set p = progress[r.sid] %}<tr><td><a href="{{ url_for('facilities.student_detail', student_id=r.sid) }}">{{ r.full_name }}</a> <small class="muted">{{ r.student_number }}</small></td><td>{{ badge(r.status) }}</td>
-        <td>{{ p[0] if p[0] is not none else '—' }}</td><td>{{ p[2] }} / {{ p[1] }}</td><td>{{ r.letter_grade or '' }} {% if r.final_percent is not none %}({{ r.final_percent }}%){% endif %}</td></tr>{% endfor %}</table></div>
+        <td>{{ p[0] if p[0] is not none else '-' }}</td><td>{{ p[2] }} / {{ p[1] }}</td><td>{{ r.letter_grade or '' }} {% if r.final_percent is not none %}({{ r.final_percent }}%){% endif %}</td></tr>{% endfor %}</table></div>
       {% if teacher %}<form method="post" action="{{ url_for('curriculum.finalize', section_id=sec.id) }}" onsubmit="return confirm('Compute and publish final grades?')"><button>Compute &amp; publish final grades</button></form>{% endif %}
     </div>{% endif %}
   </div>
   <div class="card"><h2>LMS integration</h2>
-    {% if lms %}<dl class="eav-display"><dt>Provider</dt><dd>{{ lms.provider }}</dd><dt>External id</dt><dd>{{ lms.external_course_id or '—' }}</dd>
-      <dt>Course page</dt><dd>{% if lms.course_url %}<a href="{{ lms.course_url }}" target="_blank" rel="noopener">open in LMS ↗</a>{% else %}—{% endif %}</dd>
+    {% if lms %}<dl class="eav-display"><dt>Provider</dt><dd>{{ lms.provider }}</dd><dt>External id</dt><dd>{{ lms.external_course_id or '-' }}</dd>
+      <dt>Course page</dt><dd>{% if lms.course_url %}<a href="{{ lms.course_url }}" target="_blank" rel="noopener">open in LMS</a>{% else %}-{% endif %}</dd>
       <dt>Sync</dt><dd>{{ 'enabled' if lms.sync_enabled else 'disabled' }}</dd><dt>Last sync</dt><dd>{{ lms.last_synced_at or 'never' }}</dd></dl>
     {% else %}<p class="muted">Not connected to an external LMS.</p>{% endif %}
     {% if teacher %}

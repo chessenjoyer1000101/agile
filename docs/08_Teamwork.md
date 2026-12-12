@@ -1,4 +1,4 @@
-# Teamwork — Scrum Team Charter & Working Agreement
+# Teamwork: Scrum Team Charter & Working Agreement
 
 > Team of three. Roles and epic ownership are also recorded in `scrum/backlog.py` (`TEAM`, `OWNERS`) and appear in the sprint backlogs and on every Jira story (label `owner-…`).
 
@@ -6,13 +6,13 @@
 
 | Role | Member | Responsibilities | Main ownership (story points) |
 |---|---|---|---|
-| Product Owner + Developer | AbdulRahman AlSaeed | Owns the vision and the Product Backlog; orders it by value; writes and accepts stories; represents stakeholders; decides on change requests. Develops the platform & EAV engine (E0) and the Staff module (E7–E9) | `app/eav.py`, `002_eav.sql`, `app/modules/staff.py`, `005_staff.sql` (82 pts) |
-| Scrum Master + Developer | Galal Shoeib | Facilitates all events; coaches Scrum; removes impediments; keeps Jira and the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
-| Developer | Ahmed Hesham | Develops the Curriculum module (E4–E6), parent-to-teacher and student-to-staff communication (E10–E11), UI and test automation | `app/modules/curriculum.py`, `004_curriculum.sql`, `app/modules/community.py`, `tests/` (83 pts) |
+| Product Owner + Developer | AbdulRahman AlSaeed | Owns the vision and the Product Backlog with Ahmed; orders it by value; accepts stories; represents stakeholders; decides on change requests. Develops the platform (E0), the Staff module (E7–E9) and student-to-staff communication (E11) | `app/auth.py`, `app/db.py`, `app/modules/staff.py`, `005_staff.sql` (77 pts) |
+| Scrum Master + Developer | Galal Shoeib | Facilitates all events; coaches Scrum; removes impediments; keeps the burndown accurate; runs retrospectives. Develops the Facilities module (E1–E3) and announcements & events (E12) | `app/modules/facilities.py`, `003_facilities.sql`, events/announcements (70 pts) |
+| Developer | Ahmed Hesham | Designs and builds the EAV model (US-05 to US-07). Writes the backlog descriptions and runs Jira with the PO. Develops the Curriculum module (E4–E6), parent-to-teacher communication (E10), UI and test automation | `app/eav.py`, `002_eav.sql`, `app/modules/curriculum.py`, `004_curriculum.sql`, `tests/` (88 pts) |
 
-Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone — a second member reviews the PR first.
+Epic E13 (change requests, API, release hardening, 28 pts) is shared by all three. In a three-person team the PO and SM roles are combined with development; the PO never accepts their own stories alone, a second member reviews the PR first.
 
-Ownership means "first point of contact", not exclusivity. Everyone reviews and changes everyone's code (collective ownership). EAV, migrations and tests are shared by all.
+Ownership means "first point of contact", not exclusivity. Everyone reviews and changes everyone's code (collective ownership). Migrations and tests are shared by all.
 
 ## 2. Scrum events
 
@@ -60,25 +60,27 @@ Review and retrospective outcomes for every sprint are in [03_Sprint_Plans.md](0
 
 | Deliverable | AbdulRahman (PO) | Galal (SM) | Ahmed |
 |---|---|---|---|
-| Product backlog & priorities | **A/R** | C | C |
+| Product backlog & story descriptions | **A/R** | C | **R** |
 | Sprint plans & burndown | C | **A/R** | C |
 | Facilities module | A | **R** | C |
 | Curriculum module | A | C | **R** |
-| Staff module + EAV engine | **A/R** | C | C |
+| EAV model (engine, designer, custom types) | A | C | **R** |
+| Staff module | **A/R** | C | C |
 | Community module | A | R (events) | **R** |
 | UI & automated tests | A | R | **R** |
 | Database architecture | **A/R** | R | R |
-| Jira hygiene | C | **A/R** | R |
-| Documentation | A | R | R |
+| Jira (import and hygiene) | **A/R** | C | **R** |
+| Team charter & documentation | **A/R** | R | **R** |
 
 R = responsible, A = accountable, C = consulted, I = informed.
 
 ## 7. Contribution log
 
-Fill this in at the end of each sprint (story points completed per member, from Jira). It gives evidence of balanced teamwork.
+Story points of the stories each member owned, taken from the backlog (`scrum/backlog.py`, `OWNERS`). Sprint 5 (28 pts: change requests, REST API and release) was shared by all three.
 
-| Member | S0 | S1 | S2 | S3 | S4 | S5 | Total | Reviews done |
-|---|---|---|---|---|---|---|---|---|
-| AbdulRahman AlSaeed (PO) | | | | | | | | |
-| Galal Shoeib (SM) | | | | | | | | |
-| Ahmed Hesham | | | | | | | | |
+| Member | S0 | S1 | S2 | S3 | S4 | S5 | Owned total |
+|---|---|---|---|---|---|---|---|
+| AbdulRahman AlSaeed (PO) | 22 | - | - | 42 | 13 | shared | 77 |
+| Galal Shoeib (SM) | - | 58 | - | - | 12 | shared | 70 |
+| Ahmed Hesham | 18 | - | 57 | - | 13 | shared | 88 |
+| **Team** | 40 | 58 | 57 | 42 | 38 | 28 | **263** |
